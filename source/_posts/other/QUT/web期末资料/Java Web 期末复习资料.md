@@ -8,7 +8,15 @@ cover:
 reprint: false
 ---
 
-v1版本
+2026年期末javaweb考试资料 v1版本
+
+资料来源：
+- 教材（9787302661696）
+- PPT
+- https://www.bilibili.com/opus/867461786095321104 2023年java web资料
+- 长江长江雨课堂 java web作业1和作业2
+
+内容由 deepseek v4.1 falsh 生成，可能有幻觉
 
 # Java Web 期末复习：从零到考试
 

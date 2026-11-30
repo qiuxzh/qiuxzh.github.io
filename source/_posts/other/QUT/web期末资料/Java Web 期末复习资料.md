@@ -1,75 +1,198 @@
 ---
 title: Java Web 期末复习资料
 date: 2026-11-26
-updated: 2026-11-26
-tag:
-  - Java Web
+updated: 2026-11-30
 categories:
   - QUT
 cover:
 reprint: false
 ---
-注：本篇资料由 AI 整理。
 
-# Java Web 期末复习资料
+v1版本
 
-## 目录
+# Java Web 期末复习：从零到考试
 
-| 章 | 内容 | 预计分值 |
+## 目录与重要程度
+
+| 章 | 内容 | 重要程度 |
 | --- | --- | --- |
-| [第一章](#第一章-java-web-开发环境) | B/S、HTTP、Tomcat、Artifact，附作业一、作业二的单选题与简答 | 选择 3–4 分，简答 6 分 |
-| [第二章](#第二章-jsp-语法) | 四种元素、声明与程序片、指令与动作 | 选择 1 分，分析 4 分 |
-| [第三章](#第三章-jsp-内置对象) | 九个内置对象、四种作用域 | 不单独出题 |
-| [第四章](#第四章-jsp-与-javabean) | JavaBean 规范、useBean、get/setProperty | 选择 1 分，分析 4 分 |
-| [第五章](#第五章-servlet) | 部署、生命周期、转发重定向、Cookie、Session、MVC | 简答 12 分，分析 8 分，设计 40 分 |
-| [第六章](#第六章-过滤器-filter) | Filter 的作用、接口、编码过滤器 | 选择 1 分 |
-| [第十章](#第十章-ajax) | Ajax 概念、XMLHttpRequest、请求与响应 | 选择 1 分 |
-| [程序分析题](#程序分析题) | 说输出、补代码、找错三类 | 20 分 |
-| [高频简答](#高频简答) | 20 道简答的标准答法 | 30 分 |
-| [数字与口诀](#数字与口诀) | 考前速记 | —— |
-| [附：实验二速查](#附实验二速查) | 注册、登录、注销的 URL 与跳转 | 设计题 40 分 |
+| 第 0 章 | Web 基础、环境、第一个 JSP | 次要 |
+| 第 1 章 | HTTP、Tomcat | 常考 |
+| 第 2 章 | JSP 语法 | 常考 |
+| 第 3 章 | 内置对象 | 不单独考 |
+| 第 4 章 | JavaBean | 常考 |
+| 第 5 章 | Servlet、Cookie/Session、MVC | 重点 |
+| 第 6 章 | Filter | 次要 |
+| 第 7 章 | Ajax | 次要 |
+| 第 8 章 | 设计题：用户模块 | 重点 |
+| 第 9 章 | 题库 | 工具 |
+| 第 10 章 | 高频简答 | 工具 |
 
-## 考试结构与范围
+题型与分值：单选 10 题 10 分、简答 5 题 30 分、程序分析 4 题 20 分、程序设计 3 题 40 分。
 
-| 大题 | 题型 | 题量 | 分值 | 主要来源 |
-| --- | --- | --- | --- | --- |
-| 一 | 单选题 | 10 题 | 10 分（每题 1 分） | 第 1、2、4、5、6、10 章的基本概念 |
-| 二 | 简答题 | 5 题 | 30 分 | 第 1 章环境与 HTTP、第 5 章 Servlet 与 MVC、第 2/4 章语法 |
-| 三 | 程序分析题 | 4 题 | 20 分 | 给代码说结果、补全代码，集中在第 2、5 章 |
-| 四 | 程序设计题 | 3 题 | 40 分 | 实验二用户模块（注册、登录、注销）的 MVC 写法 |
+章节编号和教材不一致，对照一下：资料第 0 章是补的 Web 基础，教材没有；资料第 1–6 章对应教材第 1–6 章；资料第 7 章 Ajax 是教材第 10 章；资料第 8–10 章是自编的设计题、题库和简答，不对应教材。
 
-范围为第 1–6 章加第 10 章。第 1 章只出选择题和简答题；第 6 章、第 10 章各出 1 个选择题；第 3 章不单独出题，但会出现在分析题和设计题里；第 5 章分值最重。
+## 不在范围的内容
+
+本次范围是教材第 1–6 章和第 10 章，第 7–9 章不考。下面这些正文会出现，属于背景内容：
+
+- SQL 语法。建表语句看懂字段和主键即可；SQL 与 JDBC 属于教材第 9 章，不在本次范围。
+- JDBC 的 API。DriverManager、PreparedStatement、ResultSet 是环境代码，设计题写 DAO 时写清方法名和 SQL 思路即可。
+- 项目目录、Maven 依赖、Tomcat 安装步骤。这些属于环境搭建内容。
+- XML 语法。XML 不属于教材第 1–6 章和第 10 章的范围，但 2023 年那张卷子考过；看到题按四条规则做即可。
+
+## 阅读约定
+
+- 重要程度是资料自己标的复习建议，不是官方评定：**重点** 是设计题或简答题的主要来源；**常考** 是选择或分析里会出现；**次要** 只出 1 个选择；**不单独考** 表示嵌在别的题里；**工具** 是题库和背诵，不产生新考点。
+- 节标题后的【选择】【简答】【分析】【设计】是资料自己标的复习标签，不是官方题型分布。
+- 代码统一用 Jakarta 命名空间（`jakarta.servlet.*`），对应 Tomcat 10 及以上；Tomcat 9 及以前把包名换成 `javax.servlet.*`，写法一样。
+- 代码里的 import 有时省略。
+- 例号沿用课本，中间跳号是因为只挑了部分例子，没出现的编号不用管。
+- “容器”指 Tomcat，“请求”指 HttpServletRequest，“响应”指 HttpServletResponse。
 
 ---
 
-## 第一章 Java Web 开发环境
+## 第 0 章 从零开始【基础｜次要】
 
-### B/S 与 C/S
+本章是后面每一章的基础。看不懂 Servlet 和 JSP 的人，多半是这里缺了几块：不知道浏览器和服务器怎么说话，不知道表单提交后参数去了哪，不知道项目怎么跑起来。
 
-C/S（Client/Server，客户机/服务器）要装专用客户端，客户端承担一部分运算和界面显示，升级时每台机器都得换。B/S（Browser/Server，浏览器/服务器）把客户端统一成浏览器，业务逻辑和数据都放在服务器上，改一次服务器全体用户立即生效。B/S 的短板是受浏览器能力限制、界面不如桌面程序丰富。
+### 0.1 输入网址之后发生了什么
 
-判断题的落点：B/S 主要通过浏览器与服务器交互；不需要安装专门客户端；不限定操作系统；动态页面仍然需要服务器参与。
+在地址栏输入 `http://localhost:8080/demo/login.html` 回车，浏览器做了四件事：
 
-### 静态资源与动态资源
+1. 把地址拆成协议、主机、端口、路径四段；
+2. 按主机和端口找到服务器，建立连接；
+3. 发一条 HTTP 请求，说“我要 /demo/login.html”；
+4. 收到服务器返回的 HTML，解析标签，画出页面。
 
-静态资源指 HTML、CSS、图片、音视频这类文件，服务器找到文件原样返回，内容不随请求变化。动态资源指 Servlet、JSP 这类程序，服务器要执行代码、访问数据库，把生成的结果拼成 HTML 再返回。浏览器不能直接执行 Servlet，也不能直接解析 JSP 源码。JSP 最终也是由服务器翻译、编译成 Servlet 后运行的。
+服务器那边也做四件事：找到这个资源，如果是静态文件就原样返回，如果是 JSP 或 Servlet 就先执行、把结果拼成 HTML，再返回（Servlet 是写在服务器端的 Java 程序，第 5 章讲，这里只要知道它和 JSP 一样由服务器执行）。
 
-### URL 的组成
+地址四段的含义：
 
-以 `http://localhost:8080/demo/login.html` 为例：
-
-| 部分 | 内容 | 含义 |
+| 部分 | 例子 | 含义 |
 | --- | --- | --- |
-| 协议 | `http` | 应用层协议，超文本传输协议 |
-| 主机 | `localhost` | 主机名；localhost 就是本机，等价于 `127.0.0.1`，不是 Internet 上任意一台机器 |
-| 端口 | `8080` | Tomcat 的默认端口；HTTP 协议本身的默认端口是 80，浏览器访问 80 时省略不写 |
-| 资源路径 | `/demo/login.html` | `demo` 是 Web 应用名（上下文路径），`login.html` 是应用内的页面 |
+| 协议 | `http` | 浏览器和服务器之间说话的格式 |
+| 主机 | `localhost` | 哪台机器，localhost 就是本机，等于 127.0.0.1 |
+| 端口 | `8080` | 机器上的哪个程序在听，Tomcat 默认 8080 |
+| 路径 | `/demo/login.html` | 要哪个资源，demo 是应用名，后面是应用内的文件 |
 
-### HTTP 请求消息
+**静态资源和动态资源**的区别就在这里：HTML、图片、CSS 是静态资源，服务器找到就返回，内容不变；JSP、Servlet 是动态资源，服务器要先执行 Java 代码，可能查数据库，再把结果写成 HTML 返回。浏览器只认 HTML、CSS、JavaScript，它不会执行 Servlet，也看不懂 JSP 源码。
 
-一次 HTTP 交互分四步：浏览器与服务器建立连接；浏览器发送请求；服务器处理并返回响应；浏览器解析响应、渲染页面，连接关闭或保持。
+### 0.2 第一个 HTML 页面
 
-请求消息由请求行、消息头、空行、实体（请求体）组成：
+新建一个文本文件，改名 `hello.html`，写：
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>第一个页面</title>
+</head>
+<body>
+    <h1>你好，Web</h1>
+    <p>这是一个静态页面。</p>
+</body>
+</html>
+```
+
+`<!DOCTYPE html>` 告诉浏览器这是 HTML5；`<head>` 里放页面信息，`<title>` 是标签页上的字；`<body>` 里放看得见的内容；`<h1>` 是一级标题，`<p>` 是段落。`meta charset="UTF-8"` 管中文编码，不写可能乱码。
+
+把这个文件放进 Tomcat 的 `webapps` 下某个应用目录，浏览器访问 `http://localhost:8080/应用名/hello.html` 就能看到。这一步跑通，说明服务器和浏览器已经能通信了。
+
+### 0.3 表单：把数据交给服务器
+
+静态页面只能看，不能收数据。要收数据，用表单：
+
+```html
+<form action="login" method="post">
+    用户名：<input type="text" name="username"/>
+    密码：<input type="password" name="password"/>
+    <input type="submit" value="登录"/>
+</form>
+```
+
+`action` 是提交给谁，`method` 是怎么提交，`name` 是这份数据的名字。点“登录”后，浏览器把两个输入框的值按 `name=value` 拼起来，发给 action 指定的地址。
+
+`method` 只有两个常用值：
+
+- `get`（不写时的默认值）：参数拼在地址后面，变成 `login?username=admin&password=123`，地址栏能看见；
+- `post`：参数放在请求体里，地址栏看不见。
+
+服务器端要拿到这两个值，用 `request.getParameter("username")` 和 `getParameter("password")`，括号里的名字必须和 input 的 `name` 一模一样。这是后面所有登录、注册功能的起点。
+
+### 0.4 环境三件套
+
+**JDK**：Java 运行和编译的前提。装完配置 `JAVA_HOME`，指向 JDK 安装目录。
+
+**Tomcat**：Web 服务器，也是 Servlet 容器。解压即安装，`bin/startup.bat` 启动，`bin/shutdown.bat` 停止。默认端口 8080，改端口动 `conf/server.xml` 里的 Connector。启动闪退，先查两件事：8080 被占用、`JAVA_HOME` 没配。
+
+**IDEA**：写代码、调试、部署。Web 项目要配两样东西：Project Structure 里的 Web 模块（让 IDEA 认识 `web` 目录），以及 Artifact（把编译结果、页面、依赖 jar 打包成可部署的成品）。运行时在 Run Configuration 里把 Artifact 加到 Tomcat 的 Deployment 下。
+
+装好之后先搭一个能跑的最小项目，后面所有例子都往里放：
+
+```
+demo/
+├── hello.html
+├── hello.jsp
+└── WEB-INF/
+    ├── web.xml
+    └── classes/
+```
+
+`WEB-INF/web.xml` 的最小骨架：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+</web-app>
+```
+
+把整个 demo 目录放进 `webapps`，启动 Tomcat，访问 `http://localhost:8080/demo/hello.html`。能看到页面，说明环境通了；404 就查目录名、端口和文件名。IDEA 里目录结构不一样：页面在 `src/main/webapp`，web.xml 在 `src/main/webapp/WEB-INF`，部署时由 Artifact 映射成上面的结构。
+
+### 0.5 第一个 JSP
+
+JSP 就是在 HTML 里嵌 Java。新建 `hello.jsp`：
+
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>第一个 JSP</title></head>
+<body>
+<%
+    String name = "Web";
+    out.print("你好，" + name);
+%>
+</body>
+</html>
+```
+
+`<%@ page ... %>` 是页面指令，管编码和语言；`<% ... %>` 里写 Java 代码，`out.print` 把内容写进页面。访问 `http://localhost:8080/应用名/hello.jsp`，看到“你好，Web”。
+
+第一次访问 JSP 会慢一点，因为 Tomcat 要先把它翻译成 Java、编译成 class，再执行。翻译出来的文件放在 `work` 目录，这也是 work 目录存在的原因。
+
+**访问不到时按顺序查**：Tomcat 起了没有；应用名对不对；文件是不是放在 `webapps` 对应目录下；端口是不是 8080；路径大小写。404 是找不到资源，500 是代码执行时抛了异常，两者的排查方向完全不同。
+
+### 0.6 本章要点
+
+本章涉及：B/S 与 C/S 的区别、URL 四段、静态资源与动态资源的区别、localhost 是什么、Tomcat 默认端口、work 目录放什么、JSP 第一次访问为什么慢。
+
+一个网页从输入地址到显示中间发生了什么，0.1 已按四步说明。
+
+---
+
+## 第 1 章 HTTP 与 Tomcat【选择·简答｜常考】
+
+按老师给的范围，第 1 章只出选择题和简答题。这一章名词多：报文结构、状态码、头字段、Tomcat 目录，每一部分的名字都要分清。
+
+### 1.1 请求报文长什么样
+
+浏览器发给服务器的这段文本叫 HTTP 请求消息，由四部分组成：请求行、消息头、空行、请求体。
 
 ```http
 POST /demo/login HTTP/1.1
@@ -81,606 +204,800 @@ Content-Length: 27
 username=admin&password=123
 ```
 
-请求行在第一行，三部分用空格隔开：请求方式、请求资源（URI）、HTTP 版本。消息头是若干“名称: 值”，空行之后是请求体。GET 请求通常没有请求体，参数拼在 URL 后面。
+**请求行**在第一行，三部分用空格隔开：
 
-### HTTP 响应消息
+- 请求方式：GET、POST、PUT、DELETE 等，最常用前两个；
+- 请求资源：`/demo/login`，注意不含协议、主机、端口；
+- HTTP 版本：`HTTP/1.1`。
 
-响应消息由状态行、消息头、空行、响应体组成：
+**消息头**从第二行开始，一行一个，格式是“名称: 值”。常见的有 Host（访问的主机）、User-Agent（浏览器信息）、Content-Type（请求体的类型）、Content-Length（请求体的字节数）、Referer（从哪个页面跳过来的）、Cookie（浏览器带回来的 Cookie）。
+
+**空行**只有回车换行，用来分隔消息头和请求体。
+
+**请求体**放真正要提交的数据，POST 的表单参数就在这里。GET 请求通常没有请求体，参数拼在请求行的资源路径后面。
+
+### 1.2 响应报文长什么样
+
+服务器返回的文本叫 HTTP 响应消息，同样是四部分：状态行、消息头、空行、响应体。
 
 ```http
 HTTP/1.1 200 OK
 Content-Type: text/html;charset=UTF-8
-Content-Length: 1024
+Content-Length: 38
+Set-Cookie: rememberUser=zhangsan; Max-Age=604800
 
-<html>...</html>
+<html><body>登录成功</body></html>
 ```
 
-状态行同样是三部分：HTTP 版本、状态码、状态描述。常见状态码：
+**状态行**三部分：HTTP 版本、状态码、状态描述。状态描述只是给人看的，程序只认状态码。
 
-| 状态码 | 含义 | 典型场景 |
+**状态码**按第一位分五类：
+
+| 开头 | 含义 | 常见值 |
 | --- | --- | --- |
-| 200 | 请求成功 | 页面正常返回 |
-| 301 / 302 | 永久 / 临时重定向 | 资源换了地址，浏览器自动再发一次请求 |
-| 404 | 资源未找到 | 路径写错、文件不存在 |
-| 500 | 服务器内部错误 | Servlet 抛异常、代码报错 |
+| 1xx | 请求已收到，继续处理 | 100 |
+| 2xx | 成功 | 200 |
+| 3xx | 重定向，客户端要再走一步 | 301 永久、302 临时 |
+| 4xx | 客户端请求有错 | 404 资源不存在、405 方法不允许 |
+| 5xx | 服务器端出错 | 500 代码异常 |
 
-1xx 表示信息，2xx 成功，3xx 重定向，4xx 客户端错误，5xx 服务器错误。
+404 和 500 的排查方向相反：404 先查路径和部署，500 去翻异常栈。
 
-### GET 与 POST
+**响应头**常见的有 Content-Type（响应体类型和编码）、Content-Length（响应体字节数）、Set-Cookie（让浏览器存 Cookie）、Location（重定向到哪）、Refresh（定时刷新或跳转）。
+
+**响应体**是浏览器真正要解析的内容：HTML、图片、JSON 都行。
+
+### 1.3 几个必须认识的头字段
+
+**Referer**：告诉服务器“用户是从哪个页面点过来的”。网站用它做防盗链：图片只允许本站页面引用，别的站点直接贴链接，Referer 不是本站就拒绝。
+
+**Content-Type**：说明消息体的类型。请求里常见 `application/x-www-form-urlencoded`，表示表单编码；响应里常见 `text/html;charset=UTF-8`，表示 HTML 加 UTF-8 编码。上传文件时是 `multipart/form-data`。
+
+**Set-Cookie / Cookie**：服务器用响应头 `Set-Cookie` 下发，浏览器之后用请求头 `Cookie` 回传。方向不能反。
+
+**Location**：配合 302 使用，告诉浏览器“去这个新地址”。重定向的底层就是它。
+
+### 1.4 GET 与 POST 的区别
 
 | 对比项 | GET | POST |
 | --- | --- | --- |
 | 参数位置 | 拼在 URL 后面，地址栏可见 | 放在请求体里，地址栏不可见 |
-| 数据量 | 有限制（约 1KB） | 基本没有限制，可传大数据 |
-| 安全性 | 明文显示，不适合传密码 | 相对隐蔽，但仍需 HTTPS 才真正安全 |
-| 触发方式 | 地址栏回车、超链接、表单 method 默认值 | 表单 method 明确写成 post |
-| 幂等/缓存 | 一般可缓存、可重复请求 | 一般不可缓存 |
+| 数据量 | 有限制，约 1KB | 基本没有限制 |
+| 安全性 | 明文显示，不能传密码 | 相对隐蔽，但仍要 HTTPS |
+| 缓存 | 可以被浏览器缓存 | 一般不缓存 |
+| 触发方式 | 地址栏回车、超链接、表单默认 | 表单写 `method="post"` |
 
-触发 GET 的典型动作：在浏览器地址栏输入 URL 回车、点击 `<a>` 超链接、表单 method 不写或写 `get`。触发 POST 的典型动作：表单 `method="post"`。问“错误的是”的那道题选“HTTP 请求方式只有 GET 和 POST”，因为还有 PUT、DELETE、HEAD 等。
+浏览器什么时候发 GET：地址栏输入地址回车、点普通超链接、表单不写 method 或写 `get`。什么时候发 POST：表单明确写 `method="post"`。
 
-### Tomcat
+HTTP 的请求方式不止这两种，还有 PUT、DELETE、HEAD、OPTIONS。“请求方式只有 GET 和 POST”这句话是错的。
 
-Tomcat 是开源的 Web 应用服务器（Servlet 容器），负责接收 HTTP 请求、运行 Servlet 和 JSP、把响应返回浏览器。它不负责管理项目依赖（那是 Maven），也不负责存数据（那是 MySQL）。
+### 1.5 Tomcat 的目录与部署
 
-解压版 Tomcat 解压即安装，不需要运行安装程序；启动靠 `bin` 下的 `startup.bat`。启动闪退最常见两个原因：8080 端口被占用；没有配置 `JAVA_HOME`（Tomcat 自身是 Java 程序，找不到 JDK 就起不来）。
+Tomcat 是 Servlet 容器，负责接收请求、运行 Servlet 和 JSP、返回响应。它的安装目录：
 
-安装目录：
-
-| 目录 | 作用 |
+| 目录 | 放什么 |
 | --- | --- |
-| `bin` | 启动、停止脚本，如 startup.bat、shutdown.bat |
-| `conf` | 配置文件，`server.xml` 改端口，`web.xml` 配全局默认 |
-| `lib` | Tomcat 运行所需的 jar 包 |
-| `webapps` | Web 应用的默认发布目录，项目放进来就能访问 |
-| `work` | JSP 编译后生成的 Servlet 源文件和字节码（.java、.class） |
-| `logs` | 运行日志 |
+| `bin` | 启动、停止脚本，startup.bat、shutdown.bat |
+| `conf` | 配置，server.xml 改端口，web.xml 是全局配置 |
+| `lib` | Tomcat 和所有应用共用的 jar |
+| `webapps` | 默认发布目录，应用放这里就能访问 |
+| `work` | JSP 翻译出的 .java 和编译出的 .class |
+| `logs` | 日志，启动失败先看这里 |
 
-改端口的文件是 `conf/server.xml`，找到 `<Connector port="8080" .../>` 改 `port`。默认访问地址是 `http://localhost:8080`。
+把应用发布到 Tomcat，常见三种方式：把整个应用目录复制进 `webapps`；把项目打成 war 包放进 `webapps`，启动时自动解压；在 IDEA 里配 Artifact 和 Deployment，由 IDEA 把产物放到 Tomcat 的运行目录。
 
-### JDK、IDEA、MySQL、Maven
+改端口的文件是 `conf/server.xml`，找到 `<Connector port="8080" .../>` 改数字。改完要重启 Tomcat。默认访问地址 `http://localhost:8080`。
 
-| 工具 | 作用 |
-| --- | --- |
-| JDK | Java 开发工具包，提供 javac、java、JRE 和类库，是编译运行 Java 代码的前提 |
-| Tomcat | Web 应用服务器，运行 Servlet/JSP，处理 HTTP 请求 |
-| IDEA | 集成开发环境，写代码、调试、配置 Artifact 并部署到 Tomcat |
-| MySQL | 关系型数据库，存业务数据 |
-| Maven | 项目构建与依赖管理工具，负责下载 jar、编译、打包（war） |
+### 1.6 问答示例
 
-IDEA 里的 Artifact 是“项目经过构建、打包后可用于部署的成品”，Web 项目通常配成 `Web Application: Exploded`，IDEA 把编译输出、`web` 目录、依赖 jar 组装到 Tomcat 的运行目录。它不是数据库表，也不是源码目录。
+**“简述 HTTP 请求与响应的交互过程”**：浏览器和服务器建立 TCP 连接；浏览器发送请求消息；服务器解析请求、找到资源或执行程序；服务器返回响应消息；浏览器解析响应、加载图片 CSS JS、渲染页面；HTTP/1.0 关闭连接，HTTP/1.1 默认保持连接。
 
-### 本章易错点
+**“请求消息由哪几部分组成”**：请求行、消息头、空行、请求体。请求行写方式、资源、版本；消息头传附加信息；空行分隔；请求体放 POST 数据。
 
-- 在地址栏输入地址回车，或者点一个普通超链接，发出的都是 GET。表单不写 method 也是 GET，写了 `method="post"` 才是 POST。
-- 一个页面里嵌两张图片，浏览器要发 3 次请求：HTML 一次，两张图各一次。把整页当成一次请求是最常见的失分点。
-- 请求行是请求消息的第一行，写的是方式、资源路径、版本号。表单参数不在这行，POST 的参数在实体内容里，GET 的跟着 URL。
-- 看到 404 先查路径和部署名，看到 500 去翻 Servlet 的异常栈。404 是服务器上找不到这个资源，500 是代码跑到一半抛了异常。
-- 改端口动的是 Tomcat 的 conf/server.xml，里面有 Connector 的 port 属性。web.xml 归每个 Web 应用自己管，写的是 Servlet 映射、欢迎页、会话超时。
-- work 目录里是 JSP 翻译出来的 .java 和编译好的 .class，删掉会重新生成。项目源码在 webapps 下，两者不要混。
-- 双击 startup.bat 窗口一闪就没，通常是没设 JAVA_HOME，或者 8080 被别的程序占了。控制台没打出 Server startup in，就是没起来。
-- IDEA 部署到 Tomcat 的是 Artifact，也就是编译打包后的 war 或 exploded 目录。把 src 当部署内容，服务器上根本没有 class 文件。
+**“响应消息由哪几部分组成”**：状态行、消息头、空行、响应体。状态行写版本、状态码、描述；消息头传附加信息；响应体是真正的 HTML 或数据。
 
-### 作业一（10 道选择）
+**“Tomcat 各目录的作用”**：按 1.5 的表答，至少写出 bin、conf、lib、webapps、work 五个。
 
-**1.** 下列关于 B/S 架构的描述正确的是（ ）。
-A. 使用应用程序之前必须安装专门的客户端软件
-B. 主要通过浏览器与服务器进行交互
-C. 只能运行在 Windows 操作系统上
-D. 动态超文本标记语言不需要服务器参与
+### 1.7 易错点
 
-**答案：B。** B/S 的客户端就是浏览器，不用装专用软件；与操作系统无关；动态页面必须由服务器处理。
-
-**2.** 页面 `index.html` 中有两个 `<img>`，分别指向 `/image01.jpg` 和 `/image02.jpg`。浏览器请求该页面时，会向服务器发出（ ）次请求。
-A. 1　B. 2　C. 3　D. 4
-
-**答案：C。** HTML 文档本身 1 次，两张图片各 1 次，共 3 次。图片不会随 HTML 一起返回。
-
-**3.** HTTP 协议默认使用的端口号是（ ）。
-A. 21　B. 80　C. 443　D. 8080
-
-**答案：B。** 80 是 HTTP 默认端口，443 是 HTTPS，21 是 FTP，8080 是 Tomcat 的默认端口，不是 HTTP 协议的默认端口。
-
-**4.** 关于 HTTP 请求消息，下列说法正确的是（ ）。
-A. 请求消息的第一行是实体内容
-B. 请求行位于 HTTP 请求消息的第一行
-C. 请求消息一定没有消息头
-D. 请求行只包含请求方式
-
-**答案：B。** 请求行在第一行，包含请求方式、请求资源、HTTP 版本三部分；请求体在最后，消息头通常都有。
-
-**5.** 当服务器找不到客户端请求的资源时，通常返回的 HTTP 状态码是（ ）。
-A. 200　B. 301　C. 404　D. 500
-
-**答案：C。** 200 成功，301 永久重定向，404 资源不存在，500 服务器内部错误。
-
-**6.** 下面选项中，（ ）头字段可以实现防盗链。
-A. Location　B. Refresh　C. Referer　D. If-Modified-Since
-
-**答案：C。** Referer 记录请求来源页面，服务器据此判断是不是本站点的链接；Location 配合重定向，Refresh 定时刷新，If-Modified-Since 用于缓存协商。
-
-**7.** 下列关于 POST 请求的说法中，正确的是（ ）。
-A. form 表单的 method 属性设置为 "POST"
-B. form 表单的 method 属性没有设置，采用 POST 方式为默认值
-C. 在 `<a>` 标签中的超链接
-D. 在浏览器的地址栏中发出的请求
-
-**答案：A。** 表单 method 默认是 GET，不是 POST；超链接和地址栏都是 GET。
-
-**8.** 下面关于 HTTP 协议中 GET 与 POST 请求的说法中，错误的是（ ）。
-A. GET 方式传输数据大小有限制
-B. POST 方式可以传输大数据
-C. GET 方式会将请求信息在地址栏上显示，POST 不会
-D. HTTP 协议请求方式只有 GET 和 POST
-
-**答案：D。** 除 GET、POST 外还有 PUT、DELETE、HEAD、OPTIONS 等。
-
-**9.** 当用户直接在浏览器地址栏中输入 URL 并访问某个资源时，浏览器通常采用的 HTTP 请求方式是（ ）。
-A. POST　B. GET　C. PUT　D. DELETE
-
-**答案：B。** 地址栏回车、超链接、默认表单提交都是 GET。
-
-**10.** 关于动态 Web 资源的描述，正确的是（ ）。
-A. 浏览器可以直接执行 Servlet
-B. 浏览器可以直接解析 JSP 源代码
-C. 动态资源通常需要服务器处理后再发送给浏览器
-D. 动态资源和静态资源没有区别
-
-**答案：C。** 浏览器只认 HTML/CSS/JS，Servlet 和 JSP 都由服务器执行或翻译后输出 HTML。
-
-### 作业二（10 道选择）
-
-**1.** 在本地计算机上进行 Web 应用开发和测试时，localhost 通常表示（ ）。
-A. 远程数据库服务器　B. 本地主机　C. Internet 上的任意一台计算机　D. Maven 中央仓库
-
-**答案：B。** localhost 是本机回环地址，对应 127.0.0.1。
-
-**2.** 关于 Tomcat 的安装，下列说法正确的是（ ）。
-A. 只能通过修改 Java 源代码完成安装
-B. 压缩包形式的 Tomcat 可以通过解压完成安装
-C. 必须安装到 C 盘
-D. 安装 Tomcat 后不需要 JDK
-
-**答案：B。** 解压版解压即用；路径随意；Tomcat 依赖 JDK/JRE 运行。
-
-**3.** 在 Java Web 开发环境中，Tomcat 的主要作用是（ ）。
-A. 管理 Java 项目依赖　B. 保存应用数据　C. 运行 Web 应用　D. 编写 Java 代码
-
-**答案：C。** 依赖管理是 Maven，存数据是 MySQL，写代码是 IDEA。
-
-**4.** 下面关于 Tomcat 服务器描述，正确的是（ ）。
-A. Tomcat 是一个开源的免费的 web 服务器，它支持 JavaEE 所有规范
-B. Tomcat 安装后默认端口 80
-C. Tomcat 启动时需要配置 JAVA_HOME 环境变量
-D. Tomcat 启动时必须配置 CATALINA_HOME 环境变量
-
-**答案：C。** Tomcat 只实现了 Java EE 中 Servlet、JSP 等 Web 相关规范，不是全部；默认端口 8080；CATALINA_HOME 通常由启动脚本自行推断，不是必须手工配置。
-
-**5.** 下列选项中，修改 Tomcat 端口号的文件是（ ）。
-A. conf.xml　B. context.xml　C. server.xml　D. service.xml
-
-**答案：C。** 改 `conf/server.xml` 里 Connector 的 port。
-
-**6.** 下面选项中，在 Tomcat 上发布 Web 应用时，默认在什么目录（ ）。
-A. webapps　B. conf　C. bin　D. work
-
-**答案：A。** conf 放配置，bin 放脚本，work 放 JSP 编译产物。
-
-**7.** Tomcat 安装目录中的 work 目录主要用于存放（ ）。
-A. 数据库文件　B. Tomcat 的配置文件　C. JSP 编译生成的 Servlet 源文件和字节码文件　D. 用户上传的图片和文档
-
-**答案：C。** JSP 第一次被访问时翻译成 `.java`、编译成 `.class`，都放在 work 下。
-
-**8.** 在本机启动 Tomcat 后，通过下列哪个地址可以访问默认的 8080 端口（ ）。
-A. `http://localhost:8080`　B. `http://localhost:80`　C. `https://localhost:8080`　D. `http://127.0.0.1:443`
-
-**答案：A。** 协议、主机、端口都要对。
-
-**9.** 在 IDEA 中配置 Tomcat 并发布 Web 项目时，下列说法正确的是（ ）。
-A. IDEA 运行 Web 项目时，始终直接将开发源码目录作为最终部署项目
-B. Artifact 是 MySQL 数据库中的一种数据类型
-C. 只要创建了 Java 项目，就不需要进行 Web 模块和部署配置
-D. IDEA 可以通过配置 Artifact，将项目部署到 Tomcat 的运行目录中
-
-**答案：D。** IDEA 先构建 Artifact，再把产物交给 Tomcat 运行。
-
-**10.** 在 IDEA 中，Artifact 主要可以理解为（ ）。
-A. 数据库表　B. 项目的源代码目录　C. 项目经过构建、打包后可用于部署的成品　D. Tomcat 的配置文件
-
-**答案：C。** 典型配置是 `Web Application: Exploded`，输出目录里是 classes、lib 和页面资源。
-
-### 第一章简答题
-
-**1. 简述 JDK、Tomcat、IDEA、MySQL、Maven 在 Java Web 开发中的作用。**
-
-JDK 是 Java 开发工具包，提供编译器 javac、运行器 java、JRE 和标准类库，Java 代码能编译、能运行全靠它。
-
-Tomcat 是 Web 应用服务器，也是 Servlet 容器。它监听端口、接收 HTTP 请求，按 `web.xml` 或注解的映射找到对应的 Servlet，调用其方法，把响应写回浏览器；JSP 也由它翻译、编译、执行。
-
-IDEA 是集成开发环境，负责写代码、断点调试、管理项目结构，并通过 Artifact 把项目构建成可部署的形态，配置到 Tomcat 上运行。
-
-MySQL 是关系型数据库，持久化业务数据（用户、图书、订单等），Java 程序通过 JDBC 访问。
-
-Maven 是项目构建与依赖管理工具。`pom.xml` 里声明依赖坐标，Maven 自动下载 jar、统一编译、打包成 war，还能管理多模块项目。
-
-**2. 简述 Tomcat 安装目录中 bin、conf、lib、webapps 子目录的作用。**
-
-bin 放启动和停止脚本，Windows 下是 `startup.bat`、`shutdown.bat`，Linux 下是 `.sh`。
-
-conf 放配置文件：`server.xml` 配端口、连接器、虚拟主机；`web.xml` 是全局部署描述符；`context.xml` 配上下文；`tomcat-users.xml` 配管理账号。
-
-lib 放 Tomcat 运行所需以及所有 Web 应用共享的 jar 包。
-
-webapps 是默认的 Web 应用发布目录。把一个应用目录或 war 包放进去，Tomcat 启动时自动部署，应用名就是目录名或 war 包名。
-
-补充：work 存 JSP 编译产物，logs 存日志，temp 存临时文件。
-
-**3. 简述 HTTP 请求与 HTTP 响应的基本交互过程，并说明请求消息和响应消息的主要组成部分。**
-
-交互过程：浏览器先与服务器建立 TCP 连接；浏览器把请求封装成 HTTP 请求消息发过去；服务器解析请求、定位资源、执行程序，生成 HTTP 响应消息；浏览器接收响应，解析 HTML 并加载其中引用的图片、CSS、JS，渲染页面；HTTP/1.0 下连接关闭，HTTP/1.1 默认保持连接，可以复用。
-
-请求消息四部分：请求行（请求方式、请求资源、HTTP 版本，如 `GET /index.html HTTP/1.1`）；消息头（Host、User-Agent、Referer、Content-Type 等）；空行；请求体（POST 提交的表单数据）。
-
-响应消息四部分：状态行（HTTP 版本、状态码、状态描述，如 `HTTP/1.1 200 OK`）；消息头（Content-Type、Content-Length、Set-Cookie 等）；空行；响应体（HTML、图片、JSON 等）。
-
-**4. 用户输入 `http://localhost:8080/demo/login.html`。**
-
-（1）各部分含义：`http` 是应用层协议；`localhost` 是主机名，表示本机，等价于 127.0.0.1；`8080` 是 Tomcat 的端口；`/demo/login.html` 是资源路径，demo 为 Web 应用名，login.html 为应用内的页面。
-
-（2）浏览器用 HTTP 协议与服务器交互，请求方式是 GET，地址栏直接访问只可能发 GET。
-
-（3）服务器正常返回页面时状态码是 200。若页面被移到新地址，可能返回 301；资源不存在返回 404；服务器代码异常返回 500。
+- 请求行在第一行，不是请求体；请求行只有方式、资源、版本三部分。
+- 一个页面里嵌两张图片，浏览器要发 3 次请求：HTML 一次，两张图各一次。
+- 表单不写 method 默认 GET，不是 POST。
+- 404 是资源找不到，500 是代码出错。
+- 改端口动 conf/server.xml，不是 web.xml。
+- work 放 JSP 编译产物，不是源码。
+- 启动闪退先查 JAVA_HOME 和 8080 占用。
 
 ---
 
-## 第二章 JSP 语法
+## 第 2 章 JSP 语法【选择·分析｜常考】
 
-### JSP 页面的四种基本元素
+本章内容是选择题和程序分析题的基础。分析 JSP 代码，要能说出一段页面在多次访问下的输出和原因。JSP 会被翻译成一个 Servlet，声明在方法外，程序片在方法里，分析都要从这里入手。
 
-在 HTML 静态页面文件中加入和 Java 相关的动态元素，就构成了一个 JSP 页面。一个 JSP 页面通常由以下 4 种基本元素组成：
+### 2.1 为什么会有 JSP
 
-1. 普通的 HTML 标记（模板元素），负责页面结构和静态内容；
+最早写动态页面只能用 Servlet，在 Java 代码里一行行拼 HTML：
+
+```java
+out.println("<html><body>");
+out.println("<h1>你好</h1>");
+out.println("</body></html>");
+```
+
+页面一复杂，引号、转义、标签全混在一起，改一个表格要翻几十行 Java。JSP 把这件事反过来：页面主体还是 HTML，需要动态的地方嵌一小段 Java。
+
+```jsp
+<h1>你好</h1>
+<%
+    String name = request.getParameter("name");
+    out.print("欢迎，" + name);
+%>
+```
+
+所以 JSP 的全称是 Java Server Pages，本质是“带 Java 代码的 HTML”。它建立在 Servlet 规范之上，最终还是会变成 Servlet 执行。
+
+### 2.2 JSP 是怎么跑起来的
+
+第一次访问一个 JSP 时，Tomcat 做三步：
+
+1. 把 `.jsp` 翻译成 `.java`，放在 `work` 目录；
+2. 用 javac 把 `.java` 编译成 `.class`；
+3. 加载这个类，创建对象，执行它的 `_jspService()` 方法。
+
+翻译出来的类继承 `HttpJspBase`，而 `HttpJspBase` 继承 `HttpServlet`，所以“JSP 就是一个 Servlet”。页面里的 HTML 被翻译成 `out.write("...")`，Java 代码被原样搬进 `_jspService()` 方法。
+
+第二次访问不再翻译和编译，直接执行已有的 class，所以第一次慢、后面快。改了 JSP 文件，Tomcat 会重新翻译。
+
+### 2.3 一个 JSP 页面由什么组成
+
+一个 JSP 页面通常由四种基本元素组成：
+
+1. 普通的 HTML 标记（也叫模板元素），负责页面结构和静态内容；
 2. JSP 注释；
-3. Java 脚本元素，包括声明、Java 程序片和 Java 表达式；
-4. JSP 标记，例如指令标记、动作标记和自定义标记。
+3. Java 脚本元素，包括声明、程序片、表达式；
+4. JSP 标记，包括指令标记、动作标记、自定义标记。
 
-答题时把“四种元素”和“各自作用”对应写出来即可，别把“脚本元素”拆成三种当成三种元素。脚本元素是第三种，里面才分声明、程序片、表达式。
+答“四种元素”时写这四条，再各补一句作用。“脚本元素”是一种，里面才分三种，别答成六种。
 
-### 两种注释
+### 2.4 两种注释
 
-HTML 注释：`<!-- 注释内容 -->`。JSP 引擎照常处理它，如果注释里有 JSP 代码也会执行；处理完发给客户端，浏览器查看源代码时能看到。
+HTML 注释：`<!-- 注释内容 -->`。JSP 引擎照常处理它，注释里有 JSP 代码也会执行；处理完发给浏览器，查看源代码能看到。
 
-JSP 注释：`<%-- 注释内容 --%>`。JSP 引擎把它当真正的注释，编译时直接忽略，浏览器里看不到，也不会出现在生成的 Servlet 源文件中。
+JSP 注释：`<%-- 注释内容 --%>`。JSP 引擎把它当真正的注释，翻译时直接丢掉，浏览器里看不到，翻译出的 Servlet 里也没有。
 
-考法：给一段含两种注释的页面，问浏览器源代码里能看到哪一条。
+浏览器源代码里能看到的是 HTML 注释。
 
-### Java 程序片
+### 2.5 程序片：写在方法里的 Java【分析｜重点】
 
-格式 `<% Java 代码 %>`。一个页面可以有任意多段，按顺序执行。程序片里声明的变量是局部变量，只在当前请求的线程里有效。
+格式 `<% Java 代码 %>`。一个页面可以有多段，按顺序执行。程序片里声明的变量是局部变量，只在本次请求的线程里有效。
 
-当多个用户请求一个 JSP 页面时，JSP 引擎为每个用户启动一个线程，不同的线程会分别执行该 JSP 页面中的 Java 程序片，程序片中的局部变量会在不同的线程中被分配不同的内存空间，因此一个用户对 JSP 页面中局部变量操作的结果不会影响到其他用户。
-
-例 2-2 里 `int n = 0; n++;` 写在程序片里，5 个用户各自看到 `n = 1`。
-
-### JSP 声明
-
-格式 `<%! 变量或方法的定义 %>`。声明的变量是 JSP 页面的成员变量，声明的方法是成员方法。
-
-成员变量在整个 JSP 页面内都有效（与书写位置无关），因为 JSP 引擎在将 JSP 页面转译成 Java 文件时将这些变量作为类的成员变量，这些变量的内存空间直到服务器关闭才释放，因此多个用户共享 JSP 页面的成员变量，任何用户对 JSP 页面成员变量操作的结果都会影响到其他用户。
-
-这句话解释了“为什么声明能跨请求累加”：声明被翻译到 `_jspService()` 方法外面，成为 Servlet 类的成员；程序片被翻译到 `_jspService()` 方法里面，每次请求都是一个新方法的栈帧。
-
-### 例 2-3：成员变量与局部变量的差别
+例 2-2：
 
 ```jsp
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>example2_3.jsp</title>
+<meta charset="UTF-8">
+<title>example2_2.jsp</title>
 </head>
-<%!
-    int n = 0;
-    int add(int x, int y) {
-        return x + y;
-    }
-%>
 <body>
 <%
-    int m = 0;
-    n++;
-    m++;
-    int result = add(1, 2);
-    out.print("成员变量 n 的值为:" + n + "<br>");
-    out.print("局部变量 m 的值为:" + m + "<br>");
-    out.print("1 + 2 = " + result + "<br>" + "<br>");
-    out.print("第" + n + "个用户");
+int n = 0;
+n++;
+out.print("n = " + n);
 %>
 </body>
 </html>
 ```
 
-3 个用户依次访问，浏览器里看到：
+这段代码翻译到 `_jspService()` 里，大致变成：
 
-| 用户 | 成员变量 n | 局部变量 m | 1 + 2 | 末尾一句 |
+```java
+public void _jspService(HttpServletRequest request, HttpServletResponse response) {
+    out.write("<html>...");
+    int n = 0;
+    n++;
+    out.print("n = " + n);
+    out.write("</body></html>");
+}
+```
+
+每次请求都调用一次这个方法，`n` 是方法里的局部变量，每次重新从 0 开始，所以 5 个用户看到的都是 `n = 1`。一个用户的自加不会影响另一个用户，因为两人在两个不同的线程里，各自有一份 `n`。
+
+（代码里的 `out` 是 JSP 内置对象，负责往页面写内容，第三章细讲。）
+
+### 2.6 声明：写在类里的成员【分析｜重点】
+
+格式 `<%! 变量或方法的定义 %>`。声明里的变量是 JSP 页面对应 Servlet 类的成员变量，方法是成员方法。
+
+例 2-3：
+
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>example2_3.jsp</title>
+</head>
+<%!
+int n = 0;
+int add(int x, int y) {
+    return x + y;
+}
+%>
+<body>
+<%
+int m = 0;
+n++;
+m++;
+int result = add(1, 2);
+out.print("成员变量 n 的值为:" + n + "<br>");
+out.print("局部变量 m 的值为:" + m + "<br>");
+out.print("1 + 2 = " + result + "<br>" + "<br>");
+out.print("第" + n + "个用户");
+%>
+</body>
+</html>
+```
+
+翻译后，`n` 和 `add()` 在 `_jspService()` 外面，成为类的成员；`m` 在方法里面，是局部变量：
+
+```java
+public class example2_3_jsp extends HttpJspBase {
+    int n = 0;                       // 声明：成员变量
+    int add(int x, int y) { return x + y; }
+
+    public void _jspService(...) {
+        int m = 0;                   // 程序片：局部变量
+        n++;
+        m++;
+        ...
+    }
+}
+```
+
+3 个用户依次访问：
+
+| 用户 | n（成员，共享） | m（局部，独享） | 1 + 2 | 末尾一句 |
 | --- | --- | --- | --- | --- |
 | 第 1 个 | 1 | 1 | 3 | 第 1 个用户 |
 | 第 2 个 | 2 | 1 | 3 | 第 2 个用户 |
 | 第 3 个 | 3 | 1 | 3 | 第 3 个用户 |
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 330" role="img" aria-label="例2-3中成员变量与局部变量在三个用户之间的差别">
-  <rect width="860" height="330" fill="#fdfbf6"></rect>
-  <text x="30" y="40" font-size="14" fill="#1b1d21">同一个 JSP 页面，三个用户并发访问</text>
-  <text x="30" y="60" font-size="11.5" fill="#6d747e">成员变量 n 在 Servlet 对象里只有一份，局部变量 m 每个线程各有一份</text>
-  <rect x="30" y="84" width="240" height="196" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="48" y="110" font-size="12" fill="#6d747e">JSP 页面翻译出的 Servlet 对象</text>
-  <rect x="48" y="126" width="204" height="56" rx="6" fill="#fbeee7" stroke="#b4552d" stroke-width="1.5"></rect>
-  <text x="150" y="150" font-size="13" fill="#8f3d1c" text-anchor="middle">成员变量 n</text>
-  <text x="150" y="170" font-size="11" fill="#b4552d" text-anchor="middle">三个线程共用一份，累加到 3</text>
-  <text x="48" y="208" font-size="11.5" fill="#6d747e">n++ 依次执行：1 → 2 → 3</text>
-  <text x="48" y="228" font-size="11.5" fill="#6d747e">释放时机：服务器关闭</text>
-  <text x="48" y="250" font-size="11.5" fill="#6d747e">对应 &lt;%! %&gt; 声明</text>
-  <rect x="302" y="84" width="164" height="196" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="384" y="110" font-size="12" fill="#6d747e" text-anchor="middle">线程 1</text>
-  <rect x="318" y="126" width="132" height="56" rx="6" fill="#e9f2f6" stroke="#2f6f8f" stroke-width="1.5"></rect>
-  <text x="384" y="150" font-size="13" fill="#1f4d64" text-anchor="middle">局部变量 m</text>
-  <text x="384" y="170" font-size="11" fill="#2f6f8f" text-anchor="middle">m = 1</text>
-  <text x="384" y="250" font-size="11.5" fill="#6d747e" text-anchor="middle">对应 &lt;% %&gt; 程序片</text>
-  <rect x="486" y="84" width="164" height="196" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="568" y="110" font-size="12" fill="#6d747e" text-anchor="middle">线程 2</text>
-  <rect x="502" y="126" width="132" height="56" rx="6" fill="#e9f2f6" stroke="#2f6f8f" stroke-width="1.5"></rect>
-  <text x="568" y="150" font-size="13" fill="#1f4d64" text-anchor="middle">局部变量 m</text>
-  <text x="568" y="170" font-size="11" fill="#2f6f8f" text-anchor="middle">m = 1</text>
-  <text x="568" y="250" font-size="11.5" fill="#6d747e" text-anchor="middle">每次请求重新分配</text>
-  <rect x="670" y="84" width="164" height="196" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="752" y="110" font-size="12" fill="#6d747e" text-anchor="middle">线程 3</text>
-  <rect x="686" y="126" width="132" height="56" rx="6" fill="#e9f2f6" stroke="#2f6f8f" stroke-width="1.5"></rect>
-  <text x="752" y="150" font-size="13" fill="#1f4d64" text-anchor="middle">局部变量 m</text>
-  <text x="752" y="170" font-size="11" fill="#2f6f8f" text-anchor="middle">m = 1</text>
-  <text x="752" y="250" font-size="11.5" fill="#6d747e" text-anchor="middle">请求结束即销毁</text>
-  <text x="30" y="308" font-size="11.5" fill="#8a8175">答题时先分清变量声明在 &lt;%! %&gt; 还是 &lt;% %&gt; 里，再判断共享还是独占。</text>
-</svg>
+n 的内存空间属于 Servlet 对象，而 Servlet 对象只有一个，所有请求的线程共用它，所以 n 一直累加；n 的释放要等服务器关闭。m 属于每次请求的线程，方法执行完就没了。
 
-分析题的答法固定成三步：先指出 n 是成员变量、m 是局部变量；再说明成员变量属于 Servlet 对象、所有线程共享，局部变量属于线程、每次请求重建；最后按访问顺序列出每人的输出。只写“n 是共享的”拿不到分，要把 1、2、3 的结果写出来。
+分析这类代码的答法是：先说 n 是成员变量、m 是局部变量；再说成员变量属于对象、被所有线程共享，局部变量属于线程、每次请求重建；最后按访问顺序写出每人的结果。
 
-### Java 表达式
+### 2.7 表达式：直接输出一个值
 
-格式 `<%= 表达式 %>`。表达式必须能求值，服务器算出结果，转成字符串输出到页面。
+格式 `<%= 表达式 %>`。服务器算出表达式的值，转成字符串写进页面。
 
-两条限制：`<%= %>` 里不能写语句，不能以分号结尾；`<%=` 是一个整体，`<%` 和 `=` 之间不能有空格。
+```jsp
+<%= 1 + 2 %>
+<%= request.getParameter("name") %>
+```
 
-### page 指令
+两条限制：里面不能写语句，末尾不能加分号；`<%=` 是一个整体，`<%` 和 `=` 之间不能有空格。
 
-语法 `<%@ page 属性="值" %>`，可以一条写多个属性，也可以分多条写。常用属性四个：
+表达式和程序片的区别：程序片用来写逻辑（声明变量、循环、判断），表达式用来输出值。输出一句话用表达式更短，写循环必须用程序片。
+
+### 2.8 page 指令：给整个页面定规矩
+
+格式 `<%@ page 属性="值" %>`，可以一条写多个属性，也可以分多条写。四个常用属性：
 
 | 属性 | 作用 |
 | --- | --- |
-| `contentType` | 响应给浏览器的 MIME 类型和字符集，如 `text/html;charset=UTF-8`；一个页面只能有一个值 |
-| `import` | 引入包中的类，可以出现多次、指定多个值 |
+| `contentType` | 响应给浏览器的类型和字符集，如 `text/html;charset=UTF-8` |
+| `import` | 引入包中的类，可以出现多次 |
 | `language` | 脚本语言，只能是 java |
-| `pageEncoding` | JSP 文件本身的存储编码 |
+| `pageEncoding` | JSP 文件本身存盘时用的编码 |
+| `errorPage` | 本页出错时转到哪个页面处理 |
+| `isErrorPage` | 本页是不是错误处理页，true 才能用 exception |
 
-两者的分工是：`contentType` 里的 charset 是服务器发给浏览器时网页内容的编码；`pageEncoding` 是 JSP 文件存盘时用的编码。两者都存在时以 pageEncoding 决定 JSP 的编码，pageEncoding 不存在才看 charset，都没有则用 ISO-8859-1。
+exception 对象只有在本页写了 `isErrorPage="true"` 时才存在，普通页面里用它，翻译阶段就会报找不到符号。
 
-### include 指令：静态嵌入
+`contentType` 里的 charset 是“发给浏览器的内容用什么编码”，`pageEncoding` 是“这个文件在硬盘上用什么编码”。两个都写 UTF-8 最稳。两者都存在时，JSP 源文件的编码由 pageEncoding 决定；pageEncoding 不写才看 charset；都不写默认 ISO-8859-1，中文会乱。
 
-语法 `<%@ include file="文件的URL" %>`。作用是把 JSP、HTML 或其他文本文件静态嵌入当前页面。
+### 2.9 include 指令：编译时把文件拼进来
 
-所谓静态嵌入就是“先包含后处理”：编译阶段先把两个文件合并成一个新的 JSP 页面，再整体翻译成 Java、编译、运行。所以合并后必须语法合法，例 2-4 中两个页面的 page 指令不能指定不同的 contentType，否则合并后同一个属性出现两个值，直接语法错误。
+格式 `<%@ include file="文件的URL" %>`。作用是把另一个 JSP、HTML 或文本文件静态嵌入当前页面。
 
-### include 动作：动态嵌入
+“静态”的意思是先包含、后处理：编译阶段就把两个文件合成一个 JSP，再整体翻译成一个 Servlet。所以合并后必须语法合法，两个页面的 page 指令不能给 contentType 指定不同的值，否则合并后同一个属性出现两个值，直接报错。
 
-语法 `<jsp:include page="文件的URL"/>`，可以带子标记。
+例 2-4 的两个文件：
 
-所谓动态嵌入就是“先处理后包含”：翻译时并不合并两个页面，两个 JSP 各自翻译、各自编译；运行到 include 动作那一行，才去执行被包含页面的字节码，把它的输出插进来。所以两个页面的 contentType 可以不同，灵活性高，代价是执行速度稍慢。
+```jsp
+<%-- example2_4.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>example2_4.jsp</title>
+</head>
+<body>
+静态嵌入 example2_4_1.jsp 之前
+<br>
+<%@ include file="example2_4_1.jsp" %>
+<br>
+静态嵌入 example2_4_1.jsp 之后
+</body>
+</html>
+```
+
+```jsp
+<%-- example2_4_1.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>example2_4_1.jsp</title>
+</head>
+<body>
+<font color="red" size=4>example2_4_1.jsp 文件的内容</font>
+</body>
+</html>
+```
+
+浏览器里看到的顺序是：静态嵌入 example2_4_1.jsp 之前，然后是一行红色的“example2_4_1.jsp 文件的内容”，最后是“静态嵌入 example2_4_1.jsp 之后”。两个文件在编译时合成一个 Servlet，所以改被包含的文件，所有引用它的页面一起变。实际项目里被包含的通常是片段（页头、导航、页脚），不会像这里一样带整份 html 文档；带了浏览器也能容错显示，但嵌套的 html 标签不合规范。
+
+### 2.10 include 动作：运行时把结果插进来
+
+格式 `<jsp:include page="文件的URL"/>`。它和指令的区别是“先处理后包含”：两个 JSP 各自翻译、各自编译，运行到这一行时，才去执行被包含的页面，把它的输出插进来。
+
+所以两个页面的 contentType 可以不同，灵活性高，代价是慢一点。
+
+例 2-7：
+
+```jsp
+<%-- example2_7.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>example2_7.jsp</title>
+</head>
+<body>
+加载 computer.jsp 页面计算矩形的面积<br><br>
+<jsp:include page="computer.jsp">
+    <jsp:param value="10" name="length"/>
+    <jsp:param value="6" name="width"/>
+</jsp:include>
+</body>
+</html>
+```
+
+```jsp
+<%-- computer.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>computer.jsp</title>
+</head>
+<body>
+<%
+String m = request.getParameter("length");
+String n = request.getParameter("width");
+double a = Double.parseDouble(m);
+double b = Double.parseDouble(n);
+out.print("我是被加载的页面，负责计算矩形的面积" + "<br>");
+out.print("给我传递的矩形的长度是:" + a + ",宽度是:" + b + "<br>");
+out.print("矩形的面积是:" + a * b);
+%>
+</body>
+</html>
+```
+
+`<jsp:param>` 是 include 的子标记，用“名字-值”对传参数。接收方用 `request.getParameter("length")` 取，取到的永远是字符串，要自己 `Double.parseDouble` 转数字。
+
+页面显示的顺序是：外层页面那句“加载 computer.jsp 页面计算矩形的面积”，接着是 computer.jsp 的三行输出（我是被加载的页面、传进来的长和宽、面积 60）。
+
+对比记忆：
 
 | 对比项 | include 指令 | include 动作 |
 | --- | --- | --- |
-| 语法 | `<%@ include file="..." %>` | `<jsp:include page="..." />` |
-| 时机 | 编译阶段，先包含后处理 | 运行阶段，先处理后包含 |
-| 是否合并源文件 | 合并成一个 JSP 再翻译 | 各自翻译，运行时调用 |
+| 写法 | `<%@ include file="..." %>` | `<jsp:include page="..." />` |
+| 时机 | 编译时合并，先包含后处理 | 运行时调用，先处理后包含 |
+| 源文件 | 合成一个 JSP | 各自独立 |
 | contentType | 必须一致 | 可以不同 |
-| 效率 | 快 | 稍慢 |
-| 适用 | 页头、导航栏等固定结构 | 内容随请求变化、需要独立执行的部分 |
+| 速度 | 快 | 稍慢 |
 
-### forward 与 param 动作
+### 2.11 forward 与 param
 
-`<jsp:forward page="目标页面"/>`：从该标记处停止当前页面的执行，转去执行 page 指定的页面。转发发生在服务器内部，浏览器地址栏仍是第一次请求的地址，请求对象还是同一个，request 里存的数据能带过去。
+`<jsp:forward page="目标页面"/>`：从这一行停止当前页面，转去执行目标页面。转发在服务器内部完成，浏览器地址栏不变，还是同一个请求，request 里的数据能带过去。
 
-`<jsp:param name="参数名" value="参数值"/>`：不能单独用，只能作为 include、forward 的子标记，以“名字-值”对的形式给目标页面传参数。目标页面用 `request.getParameter("参数名")` 接收。
+`<jsp:param>` 也可以挂在 forward 下面，给目标页面传参数。
 
-例 2-7 中 `<jsp:include page="computer.jsp">` 下挂两个 param 传长和宽，computer.jsp 里 `request.getParameter("length")` 取到字符串，再 `Double.parseDouble` 转成数字算面积。
+forward 和后面的 Servlet 转发是同一件事，只是写法不同：JSP 用动作标记，Servlet 用 `RequestDispatcher`。
 
-### 本章易错点
+### 2.12 分析 JSP 输出的思路
 
-- 声明 `<%! %>` 里的变量是成员变量，不是“全局变量”；它的作用域是整个页面，生命周期到服务器关闭。
-- 程序片和表达式都在 `_jspService()` 方法内，不能在其中再定义方法。
-- 表达式末尾不能加分号；`<%=` 中间不能有空格。
+分析一段 JSP 的输出时，按三步走：
+
+1. 分清变量在哪：`<%! %>` 里是成员变量，所有用户共享；`<% %>` 里是局部变量，每个用户一份。
+2. 按执行顺序算：程序片从上到下执行，表达式在出现的位置输出。
+3. 写出每个用户的结果，再补一句原因。
+
+只写“n 是共享的”不够，要把第 1、2、3 个用户分别看到什么写出来。
+
+### 2.13 易错点
+
+- 声明里的变量是成员变量，不是“全局变量”；生命周期到服务器关闭。
+- 程序片和表达式都在 `_jspService()` 里，不能再定义方法。
+- 表达式末尾不能加分号，`<%=` 中间不能有空格。
 - include 指令是编译期合并，include 动作是运行期调用，别写反。
-- forward 之后当前页面剩下的代码不会执行，但之前的输出可能已经进了缓冲区。考试只问“还会不会执行”。
+- forward 之后当前页面剩下的代码不再执行。
 
 ---
 
-## 第三章 JSP 内置对象
+## 第 3 章 JSP 内置对象【不单独考】
 
-本章不单独出题，但 request 和 session 会出现在程序分析题、程序设计题里，必须会用。其余对象知道名字和一句话作用即可。
+按老师给的范围，本章不单独出题。request 和 session 在转发、会话这些内容里反复用到；其余七个对象知道名字和作用即可。
 
-### 九个内置对象与四类划分
+### 3.1 九个对象，四类
 
-不需要声明和实例化、可以直接在程序片和表达式里使用的对象，叫 JSP 内置对象。JSP 共有 9 个，分 4 类：
+不需要声明、不需要 new，在 JSP 页面里直接就能用的对象，叫内置对象。一共九个，分四类：
 
 | 类别 | 对象 | 作用 |
 | --- | --- | --- |
-| 与输入输出有关 | request | 封装客户端发来的请求 |
-| | response | 封装服务器对客户端的响应 |
-| | out | 把处理结果输出到客户端 |
-| 与上下文有关 | session | 浏览器与服务器一次会话的上下文 |
+| 输入输出 | request | 封装客户端发来的请求 |
+| | response | 封装服务器返回的响应 |
+| | out | 往页面写内容 |
+| 上下文 | session | 一次会话的上下文 |
 | | application | 整个 Web 应用的上下文 |
-| | pageContext | 当前 JSP 页面的上下文 |
-| 与 Servlet 有关 | page | 当前 JSP 翻译成的 Servlet 对象本身 |
-| | config | 该 Servlet 的 ServletConfig 对象 |
-| 与错误有关 | exception | 处理页面抛出的异常 |
+| | pageContext | 当前页面的上下文 |
+| Servlet | page | 当前 JSP 翻译成的 Servlet 对象 |
+| | config | 该 Servlet 的 ServletConfig |
+| 错误 | exception | 页面抛出的异常 |
 
-### request 对象
+记法：输入输出三个（request、response、out），上下文三个（session、application、pageContext），Servlet 两个（page、config），错误一个（exception）。
 
-类型 `jakarta.servlet.http.HttpServletRequest`。客户端请求一个 JSP 页面时，服务器把这次请求的所有信息封装进 request。
+常用方法至少要记住这几个：
 
-最常用的四个方法：
-
-| 方法 | 作用 |
+| 对象 | 常用方法 |
 | --- | --- |
-| `String getParameter(String name)` | 取一个参数的值，返回字符串 |
-| `String[] getParameterValues(String name)` | 取同名参数的多个值（复选框） |
-| `void setAttribute(String key, Object obj)` | 把对象存进 request 域 |
-| `Object getAttribute(String key)` | 从 request 域取对象，取不到返回 null |
+| application | `getInitParameter`、`getRealPath`、`setAttribute` |
+| config | `getServletName`、`getServletContext`、`getInitParameter` |
+| pageContext | `findAttribute`、`getRequest`、`getSession` |
+| out | `print`、`println`、`write`，和 response.getWriter() 写的是同一个响应 |
 
-例 3-1：表单里 `<input type="text" name="userName"/>`，提交到 getValue.jsp，用 `request.getParameter("userName")` 取值。表单的 action 和 input 的 name 是两回事，getParameter 里的名字必须和 name 属性一致。
+### 3.2 request：拿参数、存数据
 
-例 3-2：三个复选框同名 `cities`，用 `getParameterValues("cities")` 得到字符串数组，再遍历。一个都不勾时返回 null，直接 `.length` 会抛 NullPointerException，要先判空。
+request 的类型是 `jakarta.servlet.http.HttpServletRequest`。客户端发来的所有信息都封在它里面。
 
-request 域的生命周期是一次请求。典型用法是“Servlet 处理完，把结果 setAttribute 进 request，再 forward 到 JSP 显示”，JSP 里用 getAttribute 取出来。重定向就不行，因为那是两次请求，request 已经换了。
+**拿参数**，两个方法：
 
-中文乱码：POST 表单在取参数之前调用 `request.setCharacterEncoding("UTF-8")`，且每个接收参数的页面都要写。GET 方式改这个没用，要在 server.xml 的 Connector 上加 `URIEncoding="UTF-8"`。更省事的办法是写成过滤器统一处理，这正是第六章 Filter 的用途。
+```java
+String getParameter(String name)        // 取一个值
+String[] getParameterValues(String name) // 取多个值，比如复选框
+```
 
-### session 对象
+例 3-1，提交页和接收页：
 
-HTTP 是无状态协议：客户端请求、服务器响应，连接关闭，服务器不保留这次连接的信息。要记住“这个用户登录过”，就得靠会话技术。session 对象指客户端与服务器的一次会话，从连上这个 Web 应用开始，到断开（或超时）为止，类型 `jakarta.servlet.http.HttpSession`。
+```jsp
+<%-- example3_1.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>example3_1.jsp</title></head>
+<body>
+<form action="getValue.jsp">
+    <input type="text" name="userName"/>
+    <input type="submit" value="提交"/>
+</form>
+</body>
+</html>
+```
 
-服务器为每个用户自动创建一个 session 对象，分配一个唯一的 session ID，`getId()` 可取。同一个用户在同一个 Web 应用里只有一个 session，访问其他页面不会重新分配；关掉浏览器再打开，会新建一个。同一个用户访问不同的 Web 应用，session 也不同。
+```jsp
+<%-- getValue.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>getValue.jsp</title></head>
+<body>
+<%
+String name = request.getParameter("userName");
+out.println(name);
+%>
+</body>
+</html>
+```
 
-存取数据三个方法：`setAttribute(String key, Object obj)` 存，`getAttribute(String key)` 取，`removeAttribute(String key)` 删。key 相同会覆盖旧对象。
+表单的 action 决定提交给谁，input 的 name 决定参数叫什么。`getParameter("userName")` 里的名字必须和 name 属性一字不差，写错了拿到 null。
 
-超时：用户一段时间不请求，session 就“发呆”，超过时限自动失效。Tomcat 默认 30 分钟，改 `conf/web.xml` 里的 `<session-timeout>30</session-timeout>`；也可以 `session.setMaxInactiveInterval(int seconds)` 单独设，单位是秒。设成 0 或负数表示永不过期。
+例 3-2，同名复选框：
 
-### 四种作用域
+```jsp
+<form action="getValues.jsp">
+    选择你去过的城市: <br/>
+    <input type="checkbox" name="cities" value="北京"/>北京
+    <input type="checkbox" name="cities" value="上海"/>上海
+    <input type="checkbox" name="cities" value="西安"/>西安
+    <input type="submit" value="提交"/>
+</form>
+```
 
-| 作用域 | 对应对象 | 范围 | 典型用途 |
+```jsp
+<%
+String[] yourCities = request.getParameterValues("cities");
+if (yourCities != null) {
+    for (int i = 0; i < yourCities.length; i++) {
+        out.println(yourCities[i] + "<br>");
+    }
+}
+%>
+```
+
+三个复选框同名，提交后是一个数组。一个都不勾时返回 null，直接取 `.length` 会抛 NullPointerException，所以要先判空。这是最常见的空指针来源。
+
+域就是一组键值对的存放范围，一共四个，3.5 逐个讲。
+
+**存数据**，两个方法：
+
+```java
+void setAttribute(String key, Object obj)  // 存
+Object getAttribute(String key)            // 取，没有返回 null
+```
+
+request 域的生命周期是一次请求。典型用法是 Servlet 处理完，把结果 `setAttribute` 进 request，再 forward 到 JSP，JSP 用 `getAttribute` 取出来显示。重定向不行，因为重定向是两次请求，request 已经换了。
+
+### 3.3 中文乱码
+
+乱码的根源是编码和解码用了不同的码表。三种场景，三种解法：
+
+- POST 参数：在取参数之前调用 `request.setCharacterEncoding("UTF-8")`。必须在第一次 `getParameter` 之前，取过参数再设无效。
+- GET 参数：老版本 Tomcat 在 `conf/server.xml` 的 Connector 上加 `URIEncoding="UTF-8"`；Tomcat 8 以后默认就是 UTF-8。
+- 响应内容：`response.setContentType("text/html;charset=UTF-8")`。
+
+每个 Servlet 都写一遍太烦，可以写一个编码过滤器，在第六章。
+
+### 3.4 session：记住这个用户
+
+HTTP 是无状态协议：请求完、响应完，服务器就不记得刚才来的是谁。要“记住用户登录过”，只能靠会话。
+
+session 对象代表客户端与服务器的一次会话，类型 `jakarta.servlet.http.HttpSession`。服务器为每个用户创建一个，分配一个唯一 ID，`getId()` 能取到。
+
+```java
+session.setAttribute("user", user);   // 存
+Object o = session.getAttribute("user"); // 取
+session.removeAttribute("user");      // 删
+session.invalidate();                 // 让会话立即失效，注销用
+```
+
+同一个用户在同一个应用里只有一个 session，换页面不会重新分配；关掉浏览器再打开，浏览器不再带原来的 JSESSIONID，用户看到的效果就是重新登录。
+
+超时：用户一段时间不请求，session 自动失效。Tomcat 默认 30 分钟，改 `conf/web.xml` 的 `<session-timeout>`，单位是分钟；也可以用 `session.setMaxInactiveInterval(秒)` 单独设，单位是秒。设成 0 或负数表示永不过期。
+
+（session 的底层靠 Cookie 传一个叫 JSESSIONID 的编号，第五章 5.9 细讲。）
+
+### 3.5 四种作用域
+
+| 作用域 | 对象 | 范围 | 典型用途 |
 | --- | --- | --- | --- |
-| page | pageContext | 当前 JSP 页面，页面执行完即失效 | 页面内临时变量 |
-| request | request | 一次请求，转发时数据可带走 | Servlet 把结果交给 JSP 显示 |
-| session | session | 一次会话，跨多个请求和页面 | 保存登录用户 |
-| application | application | 整个 Web 应用，服务器关闭才失效 | 全局配置、访问计数、在线人数 |
+| page | pageContext | 当前页面 | 页面内临时变量 |
+| request | request | 一次请求 | Servlet 把结果交给 JSP |
+| session | session | 一次会话 | 保存登录用户 |
+| application | application | 整个应用 | 全局配置、访问计数 |
 
-判断该用哪个：只给本次请求用就 request；要跨请求记住“谁登录了”就 session；所有用户共享就 application。
+范围从小到大：page < request < session < application。判断用哪个：只给本次请求用 request；要跨请求记住“谁登录了”用 session；所有用户共享用 application。
 
-### 本章易错点
+### 3.6 易错点
 
-- request 是“一次请求”，forward 能带走数据，sendRedirect 带不走。
-- session 的 key 是字符串，取出来是 Object，要强转。
-- session 超时单位是分钟（web.xml）或秒（setMaxInactiveInterval），别混。
-- 复选框取值用 getParameterValues，不是 getParameter。
+- request 只活一次请求，forward 能带走数据，sendRedirect 带不走。
+- session 取出来是 Object，要强转。
+- session 超时单位：web.xml 是分钟，setMaxInactiveInterval 是秒。
+- 复选框用 getParameterValues，不是 getParameter。
+- 乱码设置必须在 getParameter 之前。
 
 ---
 
-## 第四章 JSP 与 JavaBean
+## 第 4 章 JSP 与 JavaBean【选择·分析｜常考】
 
-### JavaBean 是什么
+本章围绕四个动作：useBean 创建或查找对象，setProperty 设属性，getProperty 取属性，外加 JavaBean 的编写规范。
 
-JavaBean 是一个可重复使用的软件组件，是遵循一定标准、用 Java 语言编写的一个类，该类的一个实例称为一个 JavaBean，简称 bean。特点：可重用、升级方便、不依赖平台。分两类：业务 bean 封装业务逻辑、数据库操作；数据 bean 封装数据。
+### 4.1 为什么要把 Java 代码挪出去
 
-在 JSP 里大量掺杂 Java 程序片和 HTML 会让页面难维护，JSP + JavaBean 把“数据的表示”和“数据的处理”分开，代码也能复用。
+JSP 里可以直接写程序片，但业务一复杂，页面里全是查库、判断、循环，HTML 被冲得七零八落。JavaBean 的思路是把数据和业务封装成一个普通 Java 类，JSP 只负责显示，逻辑交给类。
 
-### 编写规范
+比如计算矩形面积，不要在 JSP 里写公式，而是写一个 Rectangle 类，JSP 创建它、设置长宽、取面积。这样类可以被别的页面复用，页面也干净。
 
-编写一个 JavaBean 就是写一个 Java 类（必须带包名），并遵守以下规则：
+### 4.2 JavaBean 的编写规范
 
-1. 成员变量 name 必须提供 `getName()` 和 `setName()`：方法名以 get/set 为前缀，后缀是首字母大写的成员变量名。
-2. boolean 类型的成员变量，允许用 is 代替 get/set，例如 `isMale()`。
-3. 类中方法的访问权限必须是 public。
-4. 如果有构造方法，必须提供一个无参数的构造方法。
+JavaBean 就是一个 Java 类，但要遵守四条：
 
-第 4 条最容易漏。JSP 引擎用 `class` 指定的类创建 bean 时调用的是无参构造；只写了带参构造、没写无参构造，运行时报错。
+1. 必须带包名，不能放在默认包。
+2. 属性私有（private），通过 public 的 getXxx 和 setXxx 访问；boolean 属性可以用 isXxx。
+3. 方法必须是 public。
+4. 如果写了构造方法，必须再提供一个无参构造。
 
-例 4-1 的 Rectangle：两个私有属性 length、width，一个无参构造（默认长 20、宽 10），四个 getter/setter，外加 `computerArea()` 和 `computerLength()` 两个业务方法。注意业务方法不算属性，getProperty 取不到它，要在程序片里直接调用。
+第 4 条最容易漏。JSP 引擎用 `class` 指定的类创建对象时调的是无参构造，只写了带参构造、没写无参的，运行时报错。
 
-### useBean 动作标记
+方法名的规则：属性叫 `length`，读方法叫 `getLength()`，写方法叫 `setLength(...)`，get/set 后面跟首字母大写的属性名。容器就是按这个名字找属性的。
 
-语法：
+### 4.3 例 4-1：一个标准 JavaBean
+
+```java
+package com.bean;
+
+public class Rectangle {
+    private double length;
+    private double width;
+
+    public Rectangle() {
+        length = 20;
+        width = 10;
+    }
+
+    public double getLength() {
+        return length;
+    }
+
+    public void setLength(double length) {
+        this.length = length;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double width) {
+        this.width = width;
+    }
+
+    public double computerArea() {
+        return length * width;
+    }
+
+    public double computerLength() {
+        return (length + width) * 2;
+    }
+}
+```
+
+逐块看：包名 `com.bean` 是规范第一条；两个属性 private；无参构造把长宽默认成 20 和 10；四个 getter/setter 对应两个属性；`computerArea` 和 `computerLength` 是业务方法，算面积和周长。
+
+注意业务方法不算“属性”，`getProperty` 取不到它，只能在程序片里直接调用。
+
+### 4.4 useBean：创建或查找对象
+
+语法两种：
 
 ```jsp
 <jsp:useBean id="bean的名字" class="创建bean的类" scope="有效范围"/>
-<jsp:useBean id="bean的名字" type="创建bean的类" scope="有效范围"/>
+<jsp:useBean id="bean的名字" type="对象的类型" scope="有效范围"/>
 ```
 
 四个属性：
 
 | 属性 | 含义 |
 | --- | --- |
-| id | bean 的变量名，也是它在作用域里的 key |
-| class | 要实例化的类名；需要新建时用它，调无参构造 |
-| type | bean 的类型；查找已存在对象时用，不会新建。可以是准确类名、父类或接口 |
-| scope | 有效范围：page（默认）、request、session、application |
+| id | 对象的名字，也是它在作用域里的 key |
+| class | 要实例化的类，需要新建时用 |
+| type | 对象的类型，查找已有对象时用，不会新建；只写 type 又找不到对象时直接抛异常 |
+| scope | 存在哪个域：page（默认）、request、session、application |
 
-执行流程：Web 容器先在 pageContext 中按 id 和 scope 查找有没有这个对象；找到就把这个 bean 交给页面用；找不到才用 class 指定的类创建一个，放进对应作用域，再交给页面。
+执行流程：容器先按 id 和 scope 到对应域里找；找到就直接用；找不到才用 class 新建一个，放进域里再用。
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 300" role="img" aria-label="useBean 先查找后创建的流程">
-  <rect width="860" height="300" fill="#fdfbf6"></rect>
-  <text x="30" y="38" font-size="14" fill="#1b1d21">容器执行 &lt;jsp:useBean id="x" scope="..."&gt; 时的判断</text>
-  <rect x="30" y="66" width="196" height="62" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="128" y="92" font-size="12.5" fill="#1b1d21" text-anchor="middle">按 id 在 scope 中查找</text>
-  <text x="128" y="112" font-size="11" fill="#6d747e" text-anchor="middle">page / request / session / application</text>
-  <line x1="226" y1="97" x2="292" y2="97" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#u1)"></line>
-  <rect x="296" y="58" width="150" height="78" rx="8" fill="#eaf3ee" stroke="#3f7a5a"></rect>
-  <text x="371" y="84" font-size="13" fill="#2c5c42" text-anchor="middle">找到了</text>
-  <text x="371" y="104" font-size="11" fill="#4b7f61" text-anchor="middle">直接用这个对象</text>
-  <text x="371" y="122" font-size="11" fill="#4b7f61" text-anchor="middle">不会新建</text>
-  <rect x="296" y="176" width="150" height="78" rx="8" fill="#fbeee7" stroke="#b4552d"></rect>
-  <text x="371" y="202" font-size="13" fill="#8f3d1c" text-anchor="middle">没找到</text>
-  <text x="371" y="222" font-size="11" fill="#b4552d" text-anchor="middle">用 class 调无参构造新建</text>
-  <text x="371" y="240" font-size="11" fill="#b4552d" text-anchor="middle">放进 scope 再使用</text>
-  <line x1="128" y1="128" x2="128" y2="215" stroke="#b4552d" stroke-width="1.5"></line>
-  <line x1="128" y1="215" x2="292" y2="215" stroke="#b4552d" stroke-width="1.5" marker-end="url(#u2)"></line>
-  <rect x="500" y="130" width="330" height="70" rx="8" fill="#ffffff" stroke="#d8e4da"></rect>
-  <text x="518" y="154" font-size="11.5" fill="#3f7a5a">要点：useBean 只负责“取或建”，</text>
-  <text x="518" y="174" font-size="11.5" fill="#3f7a5a">不负责把请求参数写进属性，那是 setProperty。</text>
-  <text x="518" y="192" font-size="11" fill="#6d747e">scope 决定它存在哪个域，以及活多久。</text>
-  <defs>
-    <marker id="u1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-    <marker id="u2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b4552d"></path></marker>
-  </defs>
-</svg>
+例 4-2 用 Rectangle：
 
-### getProperty 动作标记
+```jsp
+<jsp:useBean id="rectangle" class="com.bean.Rectangle" scope="page"/>
+<p>矩形的长是：<%= rectangle.getLength() %>
+<p>矩形的宽是：<%= rectangle.getWidth() %>
+<p>矩形的面积是：<%= rectangle.computerArea() %>
+<p>矩形的周长是：<%= rectangle.computerLength() %>
+```
 
-语法 `<jsp:getProperty name="bean的名字" property="属性名"/>`。name 对应 useBean 的 id，property 对应成员变量名。这条指令等价于调用 `getXxx()`。
+因为没有同名对象，容器新建了一个，构造方法把长宽设成 20 和 10，所以页面显示 20、10、200、60。
 
-用之前必须先 useBean 拿到 bean。取的是 getter 能取到的属性；像 Rectangle 的 computerArea() 不是 getXxx 形式，getProperty 取不到。
+### 4.5 getProperty：取属性并输出
 
-例 4-3 的 NewRectangle 把面积、周长也做成了 `getRectangleArea()`、`getRectangleLength()`，于是能用 getProperty 输出。这说明：想让某个值能被 getProperty 读，就得给它配一个 get 方法。
+语法 `<jsp:getProperty name="bean的名字" property="属性名"/>`。name 对应 useBean 的 id，property 对应属性名。
 
-### setProperty 动作标记
+它等价于调用 getXxx()，所以只能取有 getter 的属性。例 4-3 把面积和周长也做成了 getter：
+
+```java
+package com.bean;
+
+public class NewRectangle {
+    double length;
+    double width;
+    double rectangleArea;
+    double rectangleLength;
+
+    public NewRectangle() {
+        length = 20;
+        width = 10;
+    }
+
+    public double getLength() { return length; }
+    public void setLength(double length) { this.length = length; }
+    public double getWidth() { return width; }
+    public void setWidth(double width) { this.width = width; }
+    public double getRectangleArea() { return length * width; }
+    public double getRectangleLength() { return 2 * (width + length); }
+}
+```
+
+```jsp
+<jsp:useBean id="pig" class="com.bean.NewRectangle" scope="page"/>
+<% pig.setLength(30); %>
+<% pig.setWidth(20); %>
+<p>矩形的长是:<jsp:getProperty property="length" name="pig"/>
+<p>矩形的宽是:<jsp:getProperty property="width" name="pig"/>
+<p>矩形的面积是:<jsp:getProperty property="rectangleArea" name="pig"/>
+<p>矩形的周长是:<jsp:getProperty property="rectangleLength" name="pig"/>
+```
+
+页面显示：长 30、宽 20、面积 600、周长 100。
+
+想让某个值能被 getProperty 读出来，就得给它配一个 get 方法。
+
+### 4.6 setProperty：给属性赋值
 
 三种写法：
 
-1. 用表达式或字符串赋值：
+**一、用字符串或表达式赋值**
 
 ```jsp
 <jsp:setProperty name="smallCar" property="tradeMark" value="宝马X6"/>
 <jsp:setProperty name="smallCar" property="number" value="<%= carNo %>"/>
 ```
 
-字符串会自动转成属性的类型；转不了会抛 NumberFormatException。
+字符串会自动转成属性的类型，转不了抛 NumberFormatException。
 
-2. 用表单参数批量赋值：`<jsp:setProperty name="smallCar" property="*"/>`。要求表单参数名和 bean 属性名完全相同，服务器自动匹配、自动转换类型。
+**二、用表单参数批量赋值**
 
-3. 指定参数名赋值：`<jsp:setProperty name="bean名" property="属性名" param="参数名"/>`。参数名和属性名可以不同。
+```jsp
+<jsp:setProperty name="smallCar" property="*"/>
+```
 
-### 例 4-4：三种标记一起用
+要求表单的 name 和 bean 的属性名完全相同，服务器自动匹配、自动转换类型。不一致就赋不上。
+
+**三、指定参数名赋值**
+
+```jsp
+<jsp:setProperty name="bean名" property="属性名" param="参数名"/>
+```
+
+参数名和属性名可以不同，适合表单字段名和类属性名对不上的情况。
+
+例 4-4 把三个标记一起用：
+
+```java
+package com.bean;
+
+public class Car {
+    String tradeMark;
+    String number;
+
+    public String getTradeMark() { return tradeMark; }
+    public void setTradeMark(String tradeMark) { this.tradeMark = tradeMark; }
+    public String getNumber() { return number; }
+    public void setNumber(String number) { this.number = number; }
+}
+```
 
 ```jsp
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <title>car.jsp</title>
-</head>
+<head><meta charset="UTF-8"><title>car.jsp</title></head>
 <body>
 <jsp:useBean id="smallCar" class="com.bean.Car" scope="page"/>
 <%
     String carNo = "京A8888";
 %>
+<%-- 用 setProperty 设置品牌 --%>
 <jsp:setProperty property="tradeMark" name="smallCar" value="宝马X6"/>
+<%-- 用表达式设置牌号 --%>
 <jsp:setProperty property="number" name="smallCar" value="<%= carNo %>"/>
 汽车的品牌是:<jsp:getProperty property="tradeMark" name="smallCar"/>
 <br>汽车的牌号是:<jsp:getProperty property="number" name="smallCar"/>
@@ -688,26 +1005,33 @@ JavaBean 是一个可重复使用的软件组件，是遵循一定标准、用 J
 </html>
 ```
 
-运行结果：品牌“宝马X6”，牌号“京A8888”。注意 value 用表达式时不能带引号包住整个表达式，`value="<%= carNo %>"` 里的引号属于属性值。
+运行结果是“宝马X6”和“京A8888”。注意 `value="<%= carNo %>"` 里的引号属于属性值，表达式本身不再加引号。
 
-### 本章易错点
+上面两个类的字段严格按规范应加 private，示例为了贴近原始代码没加。
 
-- 漏写无参构造 → 运行时实例化失败。
-- getProperty 的 property 写的是属性名，不是方法名；属性名大小写要和成员变量对应（首字母小写）。
-- `property="*"` 要求表单 name 与属性名完全一致，不一致就赋不上。
-- useBean 的 scope 与 setAttribute 的域必须一致，否则 JSP 里取不到 Servlet 放的对象。
+### 4.7 易错点
+
+- 漏写无参构造，运行时报错。
+- getProperty 的 property 是属性名，不是方法名。
+- `property="*"` 要求表单 name 和属性名完全一致。
+- useBean 的 scope 要和 setAttribute 的域一致，否则取不到。
+- 视图里取 Servlet 放好的对象，用 type 不用 class：用 class 会在找不到时偷偷新建一个，掩盖问题。
 
 ---
 
-## 第五章 Servlet
+## 第 5 章 Servlet【简答·分析·设计｜重点】
 
-这是全卷分量最重的一章：简答题、程序分析题、程序设计题都会落到这里。
+这一章覆盖部署方式、生命周期、转发与重定向、Cookie 与 Session、MVC；第 8 章的用户模块就建立在这些内容上。
 
-### Servlet 类与 Servlet 对象
+### 5.1 Servlet 是什么
 
-编写一个 Servlet 类，只要继承 `jakarta.servlet.http.HttpServlet`，并重写响应 HTTP 请求的方法即可。HttpServlet 实现了 Servlet 接口，它的子类习惯上称为一个 Servlet 类，子类创建的对象称为 Servlet 对象。
+Servlet 是运行在服务器端的 Java 小程序，负责接收请求、处理、返回响应。浏览器不执行它，是 Tomcat 执行它。
 
-Servlet 类必须有包名，不能放在默认包里。一个最小的 Servlet：
+它和 JSP 的关系：JSP 最终也会被翻译成 Servlet，所以“JSP 是 Servlet 的一种写法”。区别是 JSP 以页面为主、适合展示，Servlet 以代码为主、适合控制流程。
+
+写一个 Servlet 类，就是继承 `HttpServlet`，重写处理请求的方法。Tomcat 负责创建对象、调用方法，开发者只写业务。
+
+### 5.2 第一个 Servlet
 
 ```java
 package servlet;
@@ -734,11 +1058,21 @@ public class FirstServlet extends HttpServlet {
 }
 ```
 
-写完类还不能直接访问，必须先“部署”，把 URL 和这个类对应起来，否则服务器不知道哪个请求该交给它。
+逐段看：
 
-### 部署方式一：web.xml
+- `package servlet;`：规范要求 Servlet 放在包里，不要用默认包；默认包里的类不能被别的包 import，容易冲突。
+- `extends HttpServlet`：继承 HttpServlet，它已经实现了 Servlet 接口的大部分工作。
+- `service(...)`：处理请求的方法，参数是请求对象和响应对象。
+- `response.setContentType(...)`：告诉浏览器返回的是 HTML、编码是 UTF-8，不写中文会乱码。
+- `response.getWriter()`：拿到输出流，往浏览器写内容。
 
-`web.xml` 是 Web 应用的部署描述文件，放在 `web/WEB-INF/web.xml`，由 Web 服务器负责管理，内容是把用户请求的 URL 映射到 Servlet。在 `<web-app>` 根标记里加两组标记：
+注解在 `jakarta.servlet.annotation` 包，RequestDispatcher 在 `jakarta.servlet` 包，URLEncoder 在 `java.net` 包，照抄代码时记得 import。
+
+写完类还不能访问。Tomcat 不知道哪个 URL 对应这个类，必须先“部署”。
+
+### 5.3 部署方式一：web.xml
+
+web.xml 是 Web 应用的部署描述文件，放在 `web/WEB-INF/web.xml`。在 `<web-app>` 里加两组标记：
 
 ```xml
 <servlet>
@@ -751,17 +1085,18 @@ public class FirstServlet extends HttpServlet {
 </servlet-mapping>
 ```
 
-要点：
+- `<servlet-name>` 是这个 Servlet 的名字，同一个 web.xml 里不能重名。
+- `<servlet-class>` 是带包名的完整类名。
+- `<servlet-mapping>` 把名字和 URL 对上，`<url-pattern>` 是浏览器访问的路径。
+- 两处的 `<servlet-name>` 必须一模一样，写错一个就 404。
 
-- `<servlet>` 里的 `<servlet-name>` 是这个 Servlet 对象的名字，同一个 web.xml 里不能重名；`<servlet-class>` 是带包名的完整类名。
-- `<servlet-mapping>` 里的 `<servlet-name>` 必须和上面的一致；`<url-pattern>` 决定浏览器用什么地址访问。
-- 一个 `<servlet>` 对应一个 `<servlet-mapping>`。增加 Servlet 就再加一组。
+部署后访问 `http://localhost:8080/应用名/firstServlet`。
 
-部署后访问 `http://localhost:8080/ch5/firstServlet`。地址里 `ch5` 是应用名，`/firstServlet` 是 url-pattern。
+`<url-pattern>` 的匹配有优先级：精确匹配（`/abc`）最高，其次是最长路径匹配（`/abc/*`），再次是扩展名匹配（`*.do`），最后是默认匹配（`/`）。一个请求命中多条时，按这个顺序取第一条。
 
-### 部署方式二：@WebServlet 注解
+### 5.4 部署方式二：@WebServlet
 
-从 Servlet 3.0 开始可以用注解，不必再写 web.xml，开发简化了，但后期维护、调试成本会增加。所以建议把 `urlPatterns` 的值设成和类名一样，看到 URL 就知道是哪个类。
+从 Servlet 3.0 开始可以用注解，不必写 web.xml：
 
 ```java
 @WebServlet(name = "secondServlet", urlPatterns = {"/secondServlet"})
@@ -770,59 +1105,60 @@ public class SecondServlet extends HttpServlet { ... }
 
 常用属性：
 
-| 属性 | 类型 | 作用 | 等价于 |
-| --- | --- | --- | --- |
-| name | String | Servlet 的名字 | `<servlet-name>` |
-| value | String[] | URL 匹配模式 | `urlPatterns`，二者不能同时用 |
-| urlPatterns | String[] | URL 匹配模式 | `<url-pattern>` |
-| loadOnStartup | int | 加载顺序 | `<load-on-startup>` |
-| initParams | WebInitParam[] | 初始化参数 | `<init-param>` |
+| 属性 | 作用 | 等价于 |
+| --- | --- | --- |
+| name | Servlet 的名字 | `<servlet-name>` |
+| value | URL 模式 | urlPatterns，二者不能同时用 |
+| urlPatterns | URL 模式 | `<url-pattern>` |
+| loadOnStartup | 加载顺序 | `<load-on-startup>` |
+| initParams | 初始化参数 | `<init-param>` |
 
-简化写法 `@WebServlet("/secondServlet")`，只给一个路径时不用写属性名。所有属性都可选，但 value 和 urlPatterns 通常必须给一个，同时给时忽略 value。
+只给一个路径时可以简写成 `@WebServlet("/secondServlet")`。value 和 urlPatterns 给一个就行，同时给时忽略 value。
 
-注解和 web.xml 是等价的两种写法，选一种即可；同一个 Servlet 两处都配会冲突。
+两种方式功能等价，选一种。同一个 Servlet 两处都配会冲突。
 
-### 生命周期
+两者对比：web.xml 集中管理、改配置不用重新编译、能看全貌，但文件会越来越长；注解写在类上、开发快、就近维护，但分散，改完要重新编译。
+
+### 5.5 生命周期【简答·分析｜重点】
 
 Servlet 对象的生命周期分三个阶段：
 
-1. 初始化：Servlet 第一次被请求加载时，服务器创建 Servlet 对象，调用 `init()` 完成初始化。只调用一次。
-2. 响应请求：客户端每次请求，服务器启动一个新线程，在该线程中由 Servlet 对象调用 `service()` 响应。每个请求调用一次，多个客户端就是多个线程各自调用。
-3. 销毁：服务器关闭时，Servlet 对象调用 `destroy()`，对象消亡。只调用一次。
+1. 初始化：第一次被请求时，服务器创建对象，调用 `init()`，只一次。
+2. 服务：每次请求，服务器开一个新线程，在该线程里调用 `service()`，每个请求一次。
+3. 销毁：服务器关闭时调用 `destroy()`，只一次。
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 300" role="img" aria-label="Servlet 生命周期与三种方法的调用次数">
-  <rect width="860" height="300" fill="#fdfbf6"></rect>
-  <rect x="26" y="96" width="150" height="86" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="101" y="124" font-size="12" fill="#6d747e" text-anchor="middle">第一次请求</text>
-  <text x="101" y="150" font-size="14" fill="#1b1d21" text-anchor="middle">创建对象</text>
-  <text x="101" y="170" font-size="11" fill="#6d747e" text-anchor="middle">只发生一次</text>
-  <line x1="176" y1="139" x2="222" y2="139" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#l1)"></line>
-  <rect x="226" y="84" width="150" height="110" rx="8" fill="#fbeee7" stroke="#b4552d" stroke-width="1.6"></rect>
-  <text x="301" y="112" font-size="15" fill="#8f3d1c" text-anchor="middle">init()</text>
-  <text x="301" y="136" font-size="11.5" fill="#b4552d" text-anchor="middle">初始化，读初始化参数</text>
-  <text x="301" y="158" font-size="11.5" fill="#b4552d" text-anchor="middle">调用 1 次</text>
-  <text x="301" y="180" font-size="11" fill="#8f3d1c" text-anchor="middle">对象从此常驻内存</text>
-  <line x1="376" y1="139" x2="424" y2="139" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#l1)"></line>
-  <rect x="428" y="72" width="174" height="134" rx="8" fill="#e9f2f6" stroke="#2f6f8f" stroke-width="1.6"></rect>
-  <text x="515" y="100" font-size="15" fill="#1f4d64" text-anchor="middle">service()</text>
-  <text x="515" y="124" font-size="11.5" fill="#2f6f8f" text-anchor="middle">每次请求调用 1 次</text>
-  <text x="515" y="146" font-size="11.5" fill="#2f6f8f" text-anchor="middle">每个客户端一个新线程</text>
-  <text x="515" y="168" font-size="11.5" fill="#2f6f8f" text-anchor="middle">按请求方式转给</text>
-  <text x="515" y="188" font-size="11.5" fill="#2f6f8f" text-anchor="middle">doGet() / doPost()</text>
-  <line x1="602" y1="139" x2="650" y2="139" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#l1)"></line>
-  <rect x="654" y="84" width="160" height="110" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="734" y="112" font-size="15" fill="#1b1d21" text-anchor="middle">destroy()</text>
-  <text x="734" y="136" font-size="11.5" fill="#6d747e" text-anchor="middle">服务器关闭时调用</text>
-  <text x="734" y="158" font-size="11.5" fill="#6d747e" text-anchor="middle">调用 1 次</text>
-  <text x="734" y="180" font-size="11" fill="#8a8175" text-anchor="middle">之后对象不再可用</text>
-  <text x="26" y="250" font-size="11.5" fill="#8a8175">结论：init 一次，service 每次请求一次，destroy 一次。三者都在 Servlet 对象里，service 跑在各自的线程里。</text>
-  <text x="26" y="272" font-size="11.5" fill="#8a8175">分析题就让数这三行的打印次数，别把“次数”和“线程数”混了。</text>
-  <defs>
-    <marker id="l1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-  </defs>
-</svg>
+例 5-3：
 
-例 5-3 用 `@WebInitParam` 传两个参数，init 里读出来打印；service 里 `count++` 并打印“您是第几个客户端”。连续请求 3 次，控制台是：
+```java
+@WebServlet(name = "thirdServlet", urlPatterns = {"/thirdServlet"},
+        initParams = {@WebInitParam(name = "firstParam", value = "one"),
+                      @WebInitParam(name = "secondParam", value = "two")})
+public class ThirdServlet extends HttpServlet {
+
+    private static final long serialVersionUID = 1L;
+    private String first = null;
+    private String second = null;
+    private static int count = 0;
+
+    public void init(ServletConfig config) throws ServletException {
+        first = config.getInitParameter("firstParam");
+        second = config.getInitParameter("secondParam");
+        System.out.println("第一个参数值：" + first);
+        System.out.println("第二个参数值：" + second);
+    }
+
+    protected void service(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        count++;
+        System.out.println("您是第" + count + "个客户端请求该Servlet！");
+    }
+
+    public void destroy() {
+    }
+}
+```
+
+连续请求 3 次，控制台输出：
 
 ```
 第一个参数值：one
@@ -832,11 +1168,13 @@ Servlet 对象的生命周期分三个阶段：
 您是第3个客户端请求该Servlet！
 ```
 
-前两行只在第一次出现，因为 init 只执行一次；后面三行每次请求都出现。count 是 static 成员变量，属于类、被所有线程共享，所以能累加。
+前两行只出现一次，因为 init 只执行一次；后面三行每次请求都出现。count 是 static 成员变量，属于类、被所有线程共享，所以能累加。（这里只演示共享。真并发时 `count++` 会少记。）
 
-注意：如果只写 `public void init(ServletConfig config)` 而漏了 `super.init(config)`，后续调用 `getServletConfig()` 会拿不到配置。重写 init 时保留父类调用，或者干脆重写无参的 `init()`。
+回答生命周期的问题就按这个套路：init 一次、service 每次、destroy 一次；成员变量共享，局部变量独享。如果代码把 count 写成普通成员变量，结论一样，因为 Servlet 对象只有一个；写成方法里的局部变量，就不会累加。
 
-### 通过 JSP 页面访问 Servlet
+（例 5-3 的 init 没有调用 `super.init(config)`，实际写的时候要补，否则后面 `getServletConfig()` 拿不到配置；或者干脆重写无参的 init。）
+
+### 5.6 从页面访问 Servlet
 
 两种入口：表单和超链接。
 
@@ -847,18 +1185,74 @@ Servlet 对象的生命周期分三个阶段：
     <input type="submit" value="提交"/>
 </form>
 
-<a href="loginServlet?user=taipingle&pwd=zhenzuile">查看用户名和密码</a>
+<a href="loginServlet?user=zhangsan&pwd=123">查看用户名和密码</a>
 ```
 
-表单的 action、超链接的 href 都要和 `<url-pattern>` 或 `@WebServlet` 的值对上。表单 method 决定服务端收到的是 GET 还是 POST；超链接一定发 GET，参数直接拼在 URL 里。
+表单的 action、超链接的 href 都要和 `<url-pattern>` 或 `@WebServlet` 的值对上。表单的 method 决定服务端收到 GET 还是 POST；超链接一定是 GET，参数直接拼在 URL 上。
 
-例 5-4 的 LoginServlet 用 `request.getParameter("user")` 和 `getParameter("pwd")` 取值，判断用户名密码是否为空、是否正确，再用 `response.getWriter()` 输出结果。这段结构就是设计题里登录逻辑的雏形。
+例 5-4 是一个完整的登录页加 Servlet：
 
-### doGet 与 doPost
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>login.jsp</title></head>
+<body>
+<form action="loginServlet" method="post">
+<table>
+<tr>
+<td>用户名：</td>
+<td><input type="text" name="user"/></td>
+</tr>
+<tr>
+<td>密码：</td>
+<td><input type="password" name="pwd"/></td>
+</tr>
+<tr>
+<td><input type="submit" value="提交"/></td>
+<td><input type="reset" value="重置"/></td>
+</tr>
+</table>
+</form>
+</body>
+</html>
+```
 
-服务器收到 Servlet 请求时产生一个新线程，让 Servlet 对象调用 `service()`。service 先检查 HTTP 请求类型：是 get 就调用 `doGet()`，是 post 就调用 `doPost()`。所以 Servlet 里没必要重写 service，直接继承即可。
+```java
+@WebServlet(name = "loginServlet", urlPatterns = {"/loginServlet"})
+public class LoginServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
-实际开发中重写 doGet 或 doPost，响应更灵活。如果两种请求处理过程完全相同，可以只写一个，在另一个里调用它：
+    protected void service(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        String name = request.getParameter("user");
+        String password = request.getParameter("pwd");
+        out.println("<html><body>");
+        if (name == null || name.length() == 0) {
+            out.println("请输入用户名");
+        } else if (password == null || password.length() == 0) {
+            out.println("请输入密码");
+        } else if (name.length() > 0 && password.length() > 0) {
+            if (name.equals("zhangsan") && password.equals("lisi")) {
+                out.println("信息输入正确");
+            } else {
+                out.println("信息输入错误");
+            }
+        }
+        out.println("</body></html>");
+    }
+}
+```
+
+这段代码把登录的四个动作走全了：取参数、判空、比对、输出结果。第 8 章用户模块的登录逻辑就是它的扩展版，只是把“写死比对”换成“查数据库”。
+
+### 5.7 doGet 与 doPost
+
+服务器收到请求后，service() 先看请求方式：是 GET 就调用 doGet()，是 POST 就调用 doPost()。所以 Servlet 里不用重写 service，直接继承即可；要分别处理两种请求，就重写 doGet 和 doPost。
+
+如果两种请求处理完全一样，可以只写一个，在另一个里调用它：
 
 ```java
 protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -867,283 +1261,366 @@ protected void doGet(HttpServletRequest request, HttpServletResponse response)
 }
 ```
 
-例 5-5 用同一个 Servlet 处理两个表单：get 表单算周长，post 表单算面积。doGet 里读 length、width，`Double.parseDouble` 转换后算 `(m + n) * 2`；doPost 里同样读参数，算 `m * n`。两段代码结构一样，只是公式不同。
+例 5-5 用同一个 Servlet 处理两个表单：get 表单算周长，post 表单算面积。
 
-考点：给一个只重写了 doGet 的 Servlet，用 post 表单提交会怎样？HttpServlet 默认的 doPost 返回 405（方法不允许），页面报错。反过来只写 doPost、用 GET 访问，也一样。
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>inputLader.jsp</title></head>
+<body>
+<h2>输入矩形的长和宽，提交给Servlet(post方式)求面积：</h2>
+<form action="getLengthOrAreaServlet" method="post">
+长：<input type="text" name="length"/><br/>
+宽：<input type="text" name="width"/><br/>
+<input type="submit" value="提交"/>
+</form>
 
-### 重定向与转发
+<br/>
 
-两者都是“从一个页面跳到另一个页面”，但机制完全不同。
-
-重定向：`response.sendRedirect(String location)`。服务器返回 302 状态码和新的 Location 地址，浏览器收到后自动再发一次请求。于是浏览器做了至少两次访问：地址栏变成新地址；两次请求是两个 request 对象，原来 request 里存的数据全部失效；location 可以是任意 URL，甚至别的网站。
-
-转发：`request.getRequestDispatcher(String url).forward(request, response)`。服务器内部把同一个请求交给另一个资源处理，浏览器只发了一次请求。地址栏仍是第一次的地址；用的还是同一个 request，数据能带过去；目标只能是同一个 Web 应用内的资源。
-
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 340" role="img" aria-label="重定向与转发的请求次数和地址栏差别">
-  <rect width="860" height="340" fill="#fdfbf6"></rect>
-  <text x="30" y="36" font-size="14" fill="#1b1d21">重定向：两次请求，地址栏会变</text>
-  <rect x="30" y="52" width="120" height="54" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="90" y="84" font-size="12.5" fill="#1b1d21" text-anchor="middle">浏览器</text>
-  <line x1="150" y1="72" x2="214" y2="72" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#r1)"></line>
-  <text x="182" y="64" font-size="10.5" fill="#6d747e" text-anchor="middle">① 请求 A</text>
-  <rect x="218" y="44" width="150" height="70" rx="8" fill="#e9f2f6" stroke="#2f6f8f"></rect>
-  <text x="293" y="70" font-size="12" fill="#1f4d64" text-anchor="middle">服务器 A</text>
-  <text x="293" y="92" font-size="10.5" fill="#2f6f8f" text-anchor="middle">返回 302 + Location</text>
-  <line x1="218" y1="96" x2="154" y2="96" stroke="#b4552d" stroke-width="1.6" marker-end="url(#r2)"></line>
-  <text x="186" y="112" font-size="10.5" fill="#b4552d" text-anchor="middle">② 302</text>
-  <line x1="150" y1="122" x2="214" y2="122" stroke="#b4552d" stroke-width="1.6" marker-end="url(#r2)"></line>
-  <text x="182" y="138" font-size="10.5" fill="#b4552d" text-anchor="middle">③ 新请求 B</text>
-  <rect x="360" y="44" width="150" height="70" rx="8" fill="#e9f2f6" stroke="#2f6f8f"></rect>
-  <text x="435" y="70" font-size="12" fill="#1f4d64" text-anchor="middle">服务器 B</text>
-  <text x="435" y="92" font-size="10.5" fill="#2f6f8f" text-anchor="middle">处理并返回 B 页面</text>
-  <line x1="360" y1="79" x2="214" y2="79" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#r1)"></line>
-  <text x="286" y="66" font-size="10.5" fill="#2f6f8f" text-anchor="middle">④ 响应 B</text>
-  <text x="560" y="62" font-size="11.5" fill="#b4552d">地址栏显示 B 的地址</text>
-  <text x="560" y="82" font-size="11.5" fill="#6d747e">request 已换新，A 存的数据丢失</text>
-  <text x="560" y="102" font-size="11.5" fill="#6d747e">location 可以跳到别的网站</text>
-  <line x1="30" y1="160" x2="830" y2="160" stroke="#e4e0d6"></line>
-  <text x="30" y="192" font-size="14" fill="#1b1d21">转发：一次请求，地址栏不变</text>
-  <rect x="30" y="210" width="120" height="54" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="90" y="242" font-size="12.5" fill="#1b1d21" text-anchor="middle">浏览器</text>
-  <line x1="150" y1="230" x2="214" y2="230" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#r1)"></line>
-  <text x="182" y="222" font-size="10.5" fill="#6d747e" text-anchor="middle">① 仅此一次请求</text>
-  <rect x="218" y="200" width="240" height="82" rx="8" fill="#eaf3ee" stroke="#3f7a5a"></rect>
-  <text x="338" y="226" font-size="12" fill="#2c5c42" text-anchor="middle">服务器内部</text>
-  <text x="338" y="248" font-size="11" fill="#4b7f61" text-anchor="middle">Servlet A → forward → Servlet B</text>
-  <text x="338" y="268" font-size="11" fill="#4b7f61" text-anchor="middle">同一个 request 对象往下传</text>
-  <line x1="218" y1="242" x2="154" y2="242" stroke="#3f7a5a" stroke-width="1.6" marker-end="url(#r3)"></line>
-  <text x="186" y="258" font-size="10.5" fill="#3f7a5a" text-anchor="middle">② B 的输出</text>
-  <text x="500" y="226" font-size="11.5" fill="#3f7a5a">地址栏仍显示 A 的地址</text>
-  <text x="500" y="246" font-size="11.5" fill="#6d747e">request.setAttribute 的数据能取到</text>
-  <text x="500" y="266" font-size="11.5" fill="#6d747e">只能转到本应用内的资源</text>
-  <defs>
-    <marker id="r1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-    <marker id="r2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b4552d"></path></marker>
-    <marker id="r3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-  </defs>
-</svg>
-
-| 对比项 | 重定向 sendRedirect | 转发 forward |
-| --- | --- | --- |
-| 请求次数 | 2 次 | 1 次 |
-| 谁在跳 | 浏览器（客户端行为） | 服务器（服务器行为） |
-| 地址栏 | 变成新地址 | 不变 |
-| request 数据 | 丢失 | 保留 |
-| 目标范围 | 任意 URL | 本 Web 应用内 |
-| 写法 | `response.sendRedirect(...)` | `request.getRequestDispatcher(...).forward(...)` |
-| 速度 | 慢（多一次往返） | 快 |
-
-例 5-6 把两者放在一个 Servlet 里：用户名或密码为空，`response.sendRedirect("redirectForward.jsp")` 回登录页；数据完整，`RequestDispatcher dis = request.getRequestDispatcher("showServlet"); dis.forward(request, response);` 转给 ShowServlet 显示。
-
-选哪个：要跳转到别的站点、或者希望地址栏变化、或者要避免表单重复提交，用重定向；要把处理结果带着走、要让 URL 保持不变，用转发。MVC 里 Servlet 处理完给 JSP 显示，用转发。
-
-### Cookie
-
-HTTP 是无状态协议，服务器不记得上一次请求是谁发的。要“记住用户”，只能让浏览器每次请求都主动带上一段身份信息。这段信息就是 Cookie。
-
-Cookie 是服务器发给浏览器、由浏览器保存在客户端的一小段文本，以“名=值”的形式存在。流程：
-
-1. 浏览器第一次请求，服务器在响应头里加 `Set-Cookie: name=value`；
-2. 浏览器把这条 Cookie 按域名、路径存下来；
-3. 之后每次访问同一域名、路径匹配的请求，浏览器自动在请求头里加 `Cookie: name=value`；
-4. 服务器用 `request.getCookies()` 取出来，按名字找到想要的值。
-
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 360" role="img" aria-label="Cookie 的保存与回传流程">
-  <rect width="860" height="360" fill="#fdfbf6"></rect>
-  <text x="30" y="34" font-size="14" fill="#1b1d21">Cookie 存在浏览器里，每次请求自动带上</text>
-  <rect x="34" y="66" width="150" height="120" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="109" y="92" font-size="13" fill="#1b1d21" text-anchor="middle">浏览器</text>
-  <rect x="50" y="106" width="118" height="62" rx="6" fill="#fdf6e8" stroke="#c9a227"></rect>
-  <text x="109" y="128" font-size="10.5" fill="#8a6d1a" text-anchor="middle">Cookie 存储区</text>
-  <text x="109" y="148" font-size="10.5" fill="#8a6d1a" text-anchor="middle">rememberUser=qiuxz</text>
-  <text x="109" y="162" font-size="9.5" fill="#a08434" text-anchor="middle">按域名 + 路径保存</text>
-  <rect x="560" y="66" width="160" height="120" rx="8" fill="#e9f2f6" stroke="#2f6f8f"></rect>
-  <text x="640" y="92" font-size="13" fill="#1f4d64" text-anchor="middle">服务器</text>
-  <text x="640" y="118" font-size="10.5" fill="#2f6f8f" text-anchor="middle">new Cookie(name, value)</text>
-  <text x="640" y="138" font-size="10.5" fill="#2f6f8f" text-anchor="middle">response.addCookie(c)</text>
-  <text x="640" y="164" font-size="10.5" fill="#2f6f8f" text-anchor="middle">request.getCookies()</text>
-  <line x1="184" y1="100" x2="556" y2="100" stroke="#b4552d" stroke-width="1.7" marker-end="url(#c1)"></line>
-  <text x="370" y="90" font-size="11" fill="#b4552d" text-anchor="middle">① 第一次请求</text>
-  <line x1="556" y1="128" x2="184" y2="128" stroke="#3f7a5a" stroke-width="1.7" marker-end="url(#c2)"></line>
-  <text x="370" y="144" font-size="11" fill="#3f7a5a" text-anchor="middle">② 响应头 Set-Cookie: rememberUser=qiuxz</text>
-  <line x1="184" y1="166" x2="556" y2="166" stroke="#2f6f8f" stroke-width="1.7" marker-end="url(#c3)"></line>
-  <text x="370" y="182" font-size="11" fill="#2f6f8f" text-anchor="middle">③ 之后的请求，请求头自动带 Cookie</text>
-  <text x="34" y="228" font-size="11.5" fill="#6d747e">服务器只负责“发”和“读”，存由浏览器完成；关掉浏览器 Cookie 是否还在，取决于 MaxAge。</text>
-  <text x="34" y="250" font-size="11.5" fill="#6d747e">Cookie 里不要放密码等敏感信息，它是明文存在客户端的。</text>
-  <text x="34" y="286" font-size="11.5" fill="#8a8175">生命周期三档：MaxAge &gt; 0 存硬盘，到时间才失效；MaxAge &lt; 0 只存内存，关浏览器就没；MaxAge = 0 立即删除。</text>
-  <defs>
-    <marker id="c1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b4552d"></path></marker>
-    <marker id="c2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-    <marker id="c3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-  </defs>
-</svg>
-
-Java 端的用法：
+<h2>输入矩形的长和宽，提交给Servlet(get方式)求周长：</h2>
+<form action="getLengthOrAreaServlet" method="get">
+长：<input type="text" name="length"/><br/>
+宽：<input type="text" name="width"/><br/>
+<input type="submit" value="提交"/>
+</form>
+</body>
+</html>
+```
 
 ```java
-// 写：创建 Cookie，加到响应里
-Cookie cookie = new Cookie("rememberUser", URLEncoder.encode(username, "utf-8"));
-cookie.setMaxAge(7 * 24 * 60 * 60);   // 7 天，单位是秒
-cookie.setPath(request.getContextPath());
-response.addCookie(cookie);
+@WebServlet(name = "getLengthOrAreaServlet", urlPatterns = {"/getLengthOrAreaServlet"})
+public class GetLengthOrAreaServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
-// 删：同名 Cookie，MaxAge 设 0
-Cookie del = new Cookie("rememberUser", "");
-del.setMaxAge(0);
-del.setPath(request.getContextPath());
-response.addCookie(del);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        String l = request.getParameter("length");
+        String w = request.getParameter("width");
+        out.println("<html><body>");
+        double m = 0, n = 0;
+        try {
+            m = Double.parseDouble(l);
+            n = Double.parseDouble(w);
+            out.println("矩形的周长是:" + (m + n) * 2);
+        } catch (NumberFormatException e) {
+            out.println("请输入数字字符！");
+        }
+        out.println("</body></html>");
+    }
 
-// 读：请求里拿数组，按名字找
-Cookie[] cookies = request.getCookies();
-if (cookies != null) {
-    for (Cookie c : cookies) {
-        if ("rememberUser".equals(c.getName())) {
-            String name = URLDecoder.decode(c.getValue(), "utf-8");
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        String l = request.getParameter("length");
+        String w = request.getParameter("width");
+        out.println("<html><body>");
+        double m = 0, n = 0;
+        try {
+            m = Double.parseDouble(l);
+            n = Double.parseDouble(w);
+            out.println("矩形的面积是:" + m * n);
+        } catch (NumberFormatException e) {
+            out.println("请输入数字字符！");
+        }
+        out.println("</body></html>");
+    }
+}
+```
+
+两段结构一样，只是公式不同。try-catch 处理“用户输入的不是数字”，`Double.parseDouble` 遇到字母会抛 NumberFormatException。参数根本没传时 `l` 是 null，抛的是 NullPointerException，catch 接不住，要单独判空。
+
+只重写了 doGet 的 Servlet，用 POST 提交会怎样？HttpServlet 默认的 doPost 返回 405（方法不允许）。反过来只写 doPost、用 GET 访问，也一样。
+
+### 5.8 重定向与转发【简答·设计｜重点】
+
+两者都是“从一个页面跳到另一个页面”，机制完全不同。
+
+**重定向**：`response.sendRedirect(String location)`。服务器返回 302 和新的 Location，浏览器收到后自动再发一次请求。
+
+**转发**：`request.getRequestDispatcher(String url).forward(request, response)`。服务器内部把同一个请求交给另一个资源，浏览器只发了一次请求。
+
+例 5-6 把两者放在一个 Servlet 里：数据不完整就重定向回登录页，数据完整就转发给 ShowServlet 显示。
+
+```jsp
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>redirectForward.jsp</title></head>
+<body>
+<form action="redirectForwardServlet" method="post">
+<table>
+<tr>
+<td>用户名:</td>
+<td><input type="text" name="user"/></td>
+</tr>
+<tr>
+<td>密码:</td>
+<td><input type="password" name="pwd"/></td>
+</tr>
+<tr>
+<td><input type="submit" value="提交"/></td>
+<td><input type="reset" value="重置"/></td>
+</tr>
+</table>
+</form>
+</body>
+</html>
+```
+
+```java
+@WebServlet(name = "redirectForwardServlet", urlPatterns = {"/redirectForwardServlet"})
+public class RedirectForwardServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String name = request.getParameter("user");
+        String password = request.getParameter("pwd");
+        if (name == null || name.length() == 0) {
+            response.sendRedirect("redirectForward.jsp");
+        } else if (password == null || password.length() == 0) {
+            response.sendRedirect("redirectForward.jsp");
+        } else if (name.length() > 0 && password.length() > 0) {
+            RequestDispatcher dis = request.getRequestDispatcher("showServlet");
+            dis.forward(request, response);
         }
     }
 }
 ```
 
-`setMaxAge(int expiry)` 是 Cookie 的核心考点：正数表示多少秒后失效，存硬盘，关浏览器还在；负数表示只在浏览器内存里，关浏览器就没了（默认就是 -1）；0 表示立刻删除，通常用来清 Cookie。`setPath` 限定 Cookie 在哪个路径下生效，不设则默认是当前路径及其子路径。中文值要 `URLEncoder` 编码，否则可能乱码或抛异常。
+```java
+@WebServlet(name = "showServlet", urlPatterns = {"/showServlet"})
+public class ShowServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
-浏览器端看到的响应头长这样：
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
 
-```http
-HTTP/1.1 200 OK
-Set-Cookie: rememberUser=qiuxz; Max-Age=604800; Path=/exp2
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html; charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        out.println("您的用户名是:" + request.getParameter("user"));
+        out.println("<br>您的密码是:" + request.getParameter("pwd"));
+    }
+}
 ```
 
-### Session
+为什么失败用重定向、成功用转发：失败要回到一个干净的登录页，地址栏也回到登录页；成功要让 ShowServlet 读到同一个请求里的 user 和 pwd，只能用转发。
 
-Cookie 存的是“小纸条”，Session 存的是“服务器那边的档案”。用户第一次访问时，服务器创建 session 对象，分配一个唯一 ID；服务器通过 Cookie 把 `JSESSIONID` 发给浏览器；之后浏览器每次请求都带着这个 ID，服务器凭 ID 找回对应的 session 对象。
+| 对比项 | 重定向 | 转发 |
+| --- | --- | --- |
+| 请求次数 | 2 次 | 1 次 |
+| 谁在跳 | 浏览器 | 服务器内部 |
+| 地址栏 | 变成新地址 | 不变 |
+| request 数据 | 丢失 | 保留 |
+| 目标 | 任意 URL，可跨站 | 只能本应用内 |
+| 写法 | `sendRedirect` | `getRequestDispatcher(...).forward(...)` |
 
-session 对象指客户端与服务器端的一次会话，从客户端连到服务器端的一个 Web 应用程序开始，直到客户端与服务器端断开为止。类型 `jakarta.servlet.http.HttpSession`。
+底层区别：重定向是 302 加 Location，浏览器自己再发一次；转发是容器内部换一个资源处理，浏览器全程不知道。
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 330" role="img" aria-label="Session 用 JSESSIONID 找回服务器端对象">
-  <rect width="860" height="330" fill="#fdfbf6"></rect>
-  <rect x="30" y="60" width="170" height="190" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="115" y="86" font-size="13" fill="#1b1d21" text-anchor="middle">浏览器</text>
-  <rect x="46" y="102" width="138" height="56" rx="6" fill="#fdf6e8" stroke="#c9a227"></rect>
-  <text x="115" y="124" font-size="10.5" fill="#8a6d1a" text-anchor="middle">只存一个编号</text>
-  <text x="115" y="144" font-size="10.5" fill="#8a6d1a" text-anchor="middle">JSESSIONID=EF92…</text>
-  <text x="115" y="190" font-size="11" fill="#6d747e" text-anchor="middle">真正的数据不在浏览器</text>
-  <rect x="560" y="60" width="270" height="190" rx="8" fill="#e9f2f6" stroke="#2f6f8f"></rect>
-  <text x="695" y="86" font-size="13" fill="#1f4d64" text-anchor="middle">服务器内存中的会话表</text>
-  <rect x="578" y="102" width="234" height="54" rx="6" fill="#ffffff" stroke="#2f6f8f"></rect>
-  <text x="695" y="122" font-size="10.5" fill="#1f4d64" text-anchor="middle">EF92… → session 对象</text>
-  <text x="695" y="142" font-size="10.5" fill="#2f6f8f" text-anchor="middle">user = 邱宪政；创建时间；最后访问时间</text>
-  <rect x="578" y="166" width="234" height="54" rx="6" fill="#ffffff" stroke="#c8d6dd"></rect>
-  <text x="695" y="186" font-size="10.5" fill="#1f4d64" text-anchor="middle">A1B2… → 另一个用户的 session</text>
-  <text x="695" y="206" font-size="10.5" fill="#6d747e" text-anchor="middle">每个浏览器一个，互不干扰</text>
-  <line x1="200" y1="130" x2="556" y2="130" stroke="#2f6f8f" stroke-width="1.7" marker-end="url(#s1)"></line>
-  <text x="378" y="120" font-size="11" fill="#2f6f8f" text-anchor="middle">① 请求带 Cookie: JSESSIONID=EF92…</text>
-  <line x1="556" y1="158" x2="200" y2="158" stroke="#3f7a5a" stroke-width="1.7" marker-end="url(#s2)"></line>
-  <text x="378" y="176" font-size="11" fill="#3f7a5a" text-anchor="middle">② 服务器按编号找到对象，读写其中的属性</text>
-  <text x="30" y="286" font-size="11.5" fill="#6d747e">Session 依赖 Cookie 传编号，但数据本身留在服务器，所以比 Cookie 安全，能存对象。</text>
-  <defs>
-    <marker id="s1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-    <marker id="s2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-  </defs>
-</svg>
+`request.getContextPath()` 返回应用的上下文路径，通常就是 `/应用名`。路径写法有三种情况：
 
-Servlet 里拿 session 的两种写法：
+| 写在哪 | 以 / 开头 | 不以 / 开头 |
+| --- | --- | --- |
+| 转发 getRequestDispatcher | 从应用根算，`/userCenter` | 相对当前请求的目录 |
+| 重定向 sendRedirect | 从站点根算，要自己拼 `request.getContextPath()` | 相对当前请求的目录 |
+| 表单 action / 超链接 | 从站点根算，同样要拼 contextPath | 相对当前页面 |
+
+拿不准就一律拼 `request.getContextPath()`，从哪个页面进来都不会错。
+
+RequestDispatcher 除了 forward，还有 include：把另一个 Servlet 的输出插进当前响应，当前 Servlet 还能接着写。include 时 `getRequestURI()` 仍是原请求的 URI，查询串要到 `javax.servlet.include.query_string` 属性里取，`getQueryString()` 返回的还是原请求的查询串。
+
+选择原则：要跳外部、要地址栏变化、要避免表单重复提交，用重定向；要带着数据走、要隐藏跳转过程，用转发。MVC 里 Servlet 把结果交给 JSP 显示，用转发。
+
+### 5.9 Cookie：把信息存在浏览器【简答·设计｜重点】
+
+HTTP 是无状态的，服务器不记得上一次请求是谁发的。要“记住用户”，只能让浏览器每次请求主动带上一段信息，这段信息就是 Cookie。
+
+流程四步：服务器在响应头加 `Set-Cookie: name=value`；浏览器按域名和路径存下来；之后每次请求自动在请求头加 `Cookie: name=value`；服务器用 `request.getCookies()` 取出来按名字找。
+
+Java 端：
+
+```java
+// 写
+Cookie c = new Cookie("rememberUser", URLEncoder.encode("zhangsan", "utf-8"));
+c.setMaxAge(7 * 24 * 60 * 60);   // 7 天，单位秒
+c.setPath(request.getContextPath());
+response.addCookie(c);
+
+// 读
+Cookie[] cookies = request.getCookies();
+if (cookies != null) {
+    for (Cookie item : cookies) {
+        if ("rememberUser".equals(item.getName())) {
+            String name = URLDecoder.decode(item.getValue(), "utf-8");
+        }
+    }
+}
+
+// 删
+Cookie del = new Cookie("rememberUser", "");
+del.setMaxAge(0);
+del.setPath(request.getContextPath());
+response.addCookie(del);
+```
+
+`setMaxAge` 是三档开关：正数表示多少秒后失效，存硬盘，关浏览器还在；负数只在内存，关浏览器就没（默认 -1）；0 表示立即删除，用来清 Cookie。
+
+删除 Cookie 要三个条件同时满足：同名、同路径、MaxAge 为 0，少一个都删不掉。
+
+URLEncoder.encode 和 URLDecoder.decode 会抛 UnsupportedEncodingException，放在 Servlet 方法里（已经声明 IOException）或自己 try-catch。
+
+Cookie 存的是明文，不要放密码；单个 Cookie 约 4KB，数量也有限；中文要 URLEncoder，否则可能乱码或抛异常。
+
+### 5.10 Session：把信息存在服务器【简答·设计｜重点】
+
+Cookie 存在浏览器，Session 存在服务器。用户第一次访问，服务器创建 session 对象，分配唯一 ID，通过 Cookie 把 `JSESSIONID` 发给浏览器；之后浏览器每次带着这个 ID，服务器凭 ID 找回对应的 session。
+
+拿 session 的两种写法：
 
 ```java
 HttpSession session = request.getSession(true);  // 有就返回，没有就新建
 HttpSession session = request.getSession(false); // 有就返回，没有返回 null
 ```
 
-`true` 是默认值，`request.getSession()` 等同于 `getSession(true)`。判断用户是否登录，要用 `getSession(false)`，否则每个访客都会被建一个空会话。
+`true` 是默认值。判断用户是否登录要用 `getSession(false)`，否则每个访客都会被白建一个空会话，白占内存，判断前还要多做一次 null 检查。
 
-常用方法：
+常用方法：`setAttribute`、`getAttribute`、`removeAttribute`、`getId`、`invalidate`、`isNew`、`setMaxInactiveInterval`。
 
-| 方法 | 作用 |
-| --- | --- |
-| `setAttribute(String key, Object obj)` | 存对象，key 相同则覆盖 |
-| `getAttribute(String key)` | 取对象，没有返回 null |
-| `removeAttribute(String key)` | 删除 |
-| `getId()` | 取会话 ID |
-| `invalidate()` | 让当前会话立即失效（注销） |
-| `isNew()` | 是否刚创建、客户端还没确认 |
-| `setMaxInactiveInterval(int seconds)` | 最大空闲时间，单位秒；0 或负数表示永不过期 |
+例 5-7 用两个 Servlet 演示存和取：
 
-例 5-7 用两个 Servlet 演示：UseSessionServlet 取用户名，`request.getSession(true)` 拿到会话，`session.setAttribute("myName", name)` 存进去，页面显示 `session.getId()`；ShowNameServlet 里再 `getSession(true)`，`(String) session.getAttribute("myName")` 取出来显示。两个 Servlet 的会话 ID 相同，说明拿到的是同一个 session 对象。
+```jsp
+<%-- useSession.jsp --%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>useSession.jsp</title></head>
+<body>
+<form action="sendMyName" method="post">
+<table>
+<tr>
+<td>用户名：</td>
+<td><input type="text" name="user"/></td>
+</tr>
+<tr>
+<td><input type="submit" value="提交"/></td>
+</tr>
+</table>
+</form>
+</body>
+</html>
+```
 
-会话失效的三种情况：调用 `invalidate()`；超过最大空闲时间；浏览器关闭（更准确地说，浏览器不再携带原来的 JSESSIONID，服务器端的对象要等到超时才回收，但用户看到的效果就是重新登录）。
+```java
+@WebServlet(name = "useSession", urlPatterns = {"/sendMyName"})
+public class UseSessionServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
-### Cookie 与 Session 对比
+    public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+    }
+
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        String name = request.getParameter("user");
+        if (null == name || name.trim().length() == 0) {
+            response.sendRedirect("useSession.jsp");
+        } else {
+            HttpSession session = request.getSession(true);
+            session.setAttribute("myName", name);
+            out.println("<html><body>");
+            out.println("您请求的 Servlet 对象是:" + getServletName());
+            out.println("<br>您的会话 ID 是:" + session.getId());
+            out.println("<br>请单击请求另一个 Servlet:");
+            out.println("<br><a href='showMyName'>请求另一个 Servlet</a>");
+            out.println("</body></html>");
+        }
+    }
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+}
+```
+
+```java
+@WebServlet(name = "showName", urlPatterns = {"/showMyName"})
+public class ShowNameServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
+    public void init(ServletConfig config) throws ServletException {
+        super.init(config);
+    }
+
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        HttpSession session = request.getSession(true);
+        String name = (String) session.getAttribute("myName");
+        out.println("<html><body>");
+        out.println("您请求的 Servlet 对象是:" + getServletName());
+        out.println("<br>您的会话 ID 是:" + session.getId());
+        out.println("<br>您的会话中存储的用户名是:" + name);
+        out.println("</body></html>");
+    }
+
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        doPost(request, response);
+    }
+}
+```
+
+两个 Servlet 打出的会话 ID 相同，说明拿到的是同一个 session。页面跳转时浏览器一直带着 JSESSIONID，服务器就能找回它。
+
+会话失效的三种情况：调用 `invalidate()`；超过最大空闲时间；浏览器关闭后不再带原来的 JSESSIONID（服务器端对象要等超时才回收，但用户看到的效果是重新登录）。
+
+### 5.11 Cookie 与 Session 对比
 
 | 对比项 | Cookie | Session |
 | --- | --- | --- |
-| 存储位置 | 客户端浏览器 | 服务器内存（或持久化容器） |
-| 存什么 | 字符串，名值对 | 任意 Object |
-| 大小 | 单个约 4KB，数量有限 | 受服务器内存限制 |
-| 安全性 | 明文可见，可被篡改 | 只暴露 ID，相对安全 |
-| 生命周期 | 由 MaxAge 决定 | 一次会话，超时或 invalidate 结束 |
-| 跨应用 | 同域名下可共享 | 每个 Web 应用独立 |
-| 典型用途 | 记住用户名、购物车标识、免登录令牌 | 保存登录用户、权限、购物车 |
+| 存储位置 | 浏览器 | 服务器 |
+| 存什么 | 字符串键值对 | 任意对象 |
+| 大小 | 单个约 4KB | 受服务器内存限制 |
+| 安全 | 明文，可篡改 | 只暴露 ID |
+| 生命周期 | 由 MaxAge 决定 | 会话超时或 invalidate |
+| 跨应用 | 同域可共享 | 每个应用独立 |
 
-Cookie 是“客户端的小纸条”，Session 是“服务器端的档案柜”，Session 靠 Cookie 里的编号找柜子。
+会话跟踪不止这两种。四种常见方式：Cookie、Session、URL 重写（把 JSESSIONID 拼在链接上，`response.encodeURL("a.jsp")`）、隐藏表单域（`<input type="hidden" name="sid" value="...">`）。浏览器禁用 Cookie 时，URL 重写还能用。
 
-### MVC 模式
+### 5.12 MVC 模式【设计｜重点】
 
-MVC 是 Model、View、Controller 的缩写，分别代表 Web 应用中的三种职责：
+JSP Model 2 就是 JSP + Servlet + JavaBean 的 MVC 写法：JSP 只做视图，Servlet 做控制器，JavaBean 做模型。Model 1 则是把业务直接写在 JSP 里，页面一复杂就乱。
 
-- 模型（Model）：存储数据，以及处理用户请求的业务逻辑。
-- 视图（View）：向控制器提交数据，显示模型中的数据。
-- 控制器（Controller）：根据视图提出的请求，判断把请求和数据交给哪个模型处理，以及把处理后的结果交给哪个视图更新显示。
+MVC 把应用分成三块：
 
-在基于 Servlet 的 MVC 里，三种职责分别落到具体技术上：
+- 模型 Model：存数据、做业务，JavaBean 和普通 Java 类；
+- 视图 View：提交数据、显示数据，JSP；
+- 控制器 Controller：接请求、决定调用哪个模型、把结果交给哪个视图，Servlet。
 
 | 角色 | 实现 | 职责 |
 | --- | --- | --- |
-| 视图 View | 一个或多个 JSP 页面（也可以是 HTML） | 用表单收集数据提交给控制器；用 HTML 标记和 JavaBean 标记显示模型中的数据 |
-| 控制器 Controller | 一个或多个 Servlet | 接收请求、取参数、调用业务模型、把结果放进实体模型、转发给视图 |
-| 模型 Model | 实体模型：JavaBean；业务模型：普通 Java 类 | 实体模型存数据；业务模型做校验、计算、查库等业务逻辑 |
+| View | JSP | 表单收集数据；显示模型里的数据 |
+| Controller | Servlet | 取参数、调用业务、把结果放进模型、转发给视图 |
+| Model | JavaBean + 业务类 | 实体存数据；业务做校验、计算、查库 |
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 400" role="img" aria-label="JSP、Servlet、JavaBean 组成的 MVC 流程">
-  <rect width="860" height="400" fill="#fdfbf6"></rect>
-  <text x="30" y="36" font-size="14" fill="#1b1d21">一次登录请求在 MVC 三部分之间的走向</text>
-  <rect x="30" y="70" width="200" height="110" rx="8" fill="#e9f2f6" stroke="#2f6f8f" stroke-width="1.6"></rect>
-  <text x="130" y="98" font-size="14" fill="#1f4d64" text-anchor="middle">View 视图</text>
-  <text x="130" y="122" font-size="11.5" fill="#2f6f8f" text-anchor="middle">loginCheck.jsp</text>
-  <text x="130" y="144" font-size="11" fill="#6d747e" text-anchor="middle">表单收集用户名、密码</text>
-  <text x="130" y="164" font-size="11" fill="#6d747e" text-anchor="middle">登录成功页显示欢迎语</text>
-  <rect x="330" y="70" width="200" height="110" rx="8" fill="#fbeee7" stroke="#b4552d" stroke-width="1.6"></rect>
-  <text x="430" y="98" font-size="14" fill="#8f3d1c" text-anchor="middle">Controller 控制器</text>
-  <text x="430" y="122" font-size="11.5" fill="#b4552d" text-anchor="middle">LoginCheckServlet</text>
-  <text x="430" y="144" font-size="11" fill="#6d747e" text-anchor="middle">getParameter 取参数</text>
-  <text x="430" y="164" font-size="11" fill="#6d747e" text-anchor="middle">决定 forward 还是 redirect</text>
-  <rect x="630" y="70" width="200" height="110" rx="8" fill="#eaf3ee" stroke="#3f7a5a" stroke-width="1.6"></rect>
-  <text x="730" y="98" font-size="14" fill="#2c5c42" text-anchor="middle">Model 模型</text>
-  <text x="730" y="122" font-size="11.5" fill="#4b7f61" text-anchor="middle">User（实体）UserCheck（业务）</text>
-  <text x="730" y="144" font-size="11" fill="#6d747e" text-anchor="middle">User 存 name、pwd</text>
-  <text x="730" y="164" font-size="11" fill="#6d747e" text-anchor="middle">UserCheck 校验账号密码</text>
-  <line x1="230" y1="110" x2="326" y2="110" stroke="#2f6f8f" stroke-width="1.7" marker-end="url(#m1)"></line>
-  <text x="278" y="100" font-size="10.5" fill="#2f6f8f" text-anchor="middle">① 提交表单</text>
-  <line x1="530" y1="110" x2="626" y2="110" stroke="#3f7a5a" stroke-width="1.7" marker-end="url(#m2)"></line>
-  <text x="578" y="100" font-size="10.5" fill="#3f7a5a" text-anchor="middle">② 封装 + 调用</text>
-  <line x1="626" y1="140" x2="534" y2="140" stroke="#3f7a5a" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#m3)"></line>
-  <text x="578" y="156" font-size="10.5" fill="#3f7a5a" text-anchor="middle">③ 返回校验结果</text>
-  <path d="M430 180 L430 250 L130 250 L130 184" fill="none" stroke="#b4552d" stroke-width="1.7" marker-end="url(#m4)"></path>
-  <text x="280" y="242" font-size="10.5" fill="#b4552d" text-anchor="middle">④ 成功：request.setAttribute("user") + forward 到成功页</text>
-  <path d="M340 250 L250 250" fill="none" stroke="#8a8175" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m5)"></path>
-  <text x="292" y="286" font-size="10.5" fill="#8a8175" text-anchor="middle">失败：sendRedirect 回登录页</text>
-  <rect x="30" y="310" width="800" height="64" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="48" y="334" font-size="11.5" fill="#6d747e">判断口诀：用户能看见、负责输入和展示的是 View；接收请求、决定下一步的是 Controller；</text>
-  <text x="48" y="356" font-size="11.5" fill="#6d747e">存数据、查数据库、做校验的是 Model。题目问“某段代码属于哪一部分”，照这三句对号入座。</text>
-  <defs>
-    <marker id="m1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-    <marker id="m2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-    <marker id="m3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-    <marker id="m4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b4552d"></path></marker>
-    <marker id="m5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a8175"></path></marker>
-  </defs>
-</svg>
-
-#### 例 5-8 的完整实现
-
-实体模型 User，放在 dto 包，只有属性和 getter/setter：
+例 5-8 是一个完整的登录 MVC：
 
 ```java
 package dto;
@@ -1159,8 +1636,6 @@ public class User {
 }
 ```
 
-业务模型 UserCheck，放在 service 包，只负责判断：
-
 ```java
 package service;
 
@@ -1168,29 +1643,15 @@ import dto.User;
 
 public class UserCheck {
     public boolean validate(User user) {
-        if (user != null && user.getName().equals("JSPMVC")) {
-            return user.getPwd().equals("MVC");
+        if (user != null && "JSPMVC".equals(user.getName())) {
+            return "MVC".equals(user.getPwd());
         }
         return false;
     }
 }
 ```
 
-控制器 LoginCheckServlet：
-
 ```java
-package servlet;
-
-import java.io.IOException;
-import jakarta.servlet.RequestDispatcher;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import service.UserCheck;
-import dto.User;
-
 @WebServlet(name = "loginCheckServlet", urlPatterns = {"/loginCheckServlet"})
 public class LoginCheckServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
@@ -1205,123 +1666,82 @@ public class LoginCheckServlet extends HttpServlet {
         String name = request.getParameter("name");
         String pwd = request.getParameter("pwd");
 
-        User user = new User();          // 实例化实体模型
-        user.setName(name);              // 把数据存进模型
+        User user = new User();
+        user.setName(name);
         user.setPwd(pwd);
 
-        UserCheck uc = new UserCheck();  // 实例化业务模型
+        UserCheck uc = new UserCheck();
         if (uc.validate(user)) {
-            request.setAttribute("user", user);   // 模型放进 request 域
+            request.setAttribute("user", user);
             RequestDispatcher dis = request.getRequestDispatcher("loginSuccess.jsp");
-            dis.forward(request, response);       // 转发给视图
+            dis.forward(request, response);
         } else {
-            response.sendRedirect("loginCheck.jsp");  // 失败回登录页
+            response.sendRedirect("loginCheck.jsp");
         }
     }
 }
 ```
 
-视图 loginCheck.jsp 只负责表单，loginSuccess.jsp 只负责显示：
+```jsp
+<%-- loginCheck.jsp --%>
+<form action="loginCheckServlet" method="post">
+    用户名：<input type="text" name="name"/>
+    密码：<input type="password" name="pwd"/>
+    <input type="submit" value="提交"/>
+</form>
+```
 
 ```jsp
+<%-- loginSuccess.jsp --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><title>loginSuccess.jsp</title></head>
-<body>
-    <jsp:useBean id="user" type="dto.User" scope="request"/>
-    恭喜<jsp:getProperty property="name" name="user"/>登录成功！
-</body>
-</html>
-```
-
-这段代码把 MVC 的三条线都走了一遍：视图提交 → 控制器取参数、封装模型、调用业务 → 业务返回结果 → 控制器把模型放进域并转发 → 视图用 useBean 取出模型显示。设计题就是把这个骨架换成具体业务。
-
-#### 模型的生命周期
-
-控制器创建的实体模型可以放在三个域里，对应三种生命周期。
-
-request 周期：
-
-```java
-User user = new User();
-user.setName(name);
-user.setPwd(pwd);
-request.setAttribute("user", user);
-RequestDispatcher dis = request.getRequestDispatcher("loginSuccess.jsp");
-dis.forward(request, response);
-```
-
-视图：
-
-```jsp
 <jsp:useBean id="user" type="dto.User" scope="request"/>
-<jsp:getProperty property="name" name="user"/>
+恭喜<jsp:getProperty property="name" name="user"/>登录成功！
 ```
 
-session 周期：把 `request.setAttribute` 换成 `session.setAttribute("user", user)`，视图的 scope 改成 `session`。因为数据在会话里，转发和重定向都能取到，重定向后是新的 request，但 session 还是同一个。
+这段代码把 MVC 走了一遍：视图提交，控制器取参数、封装模型、调用业务，业务返回结果，控制器把模型放进 request 并转发，视图用 useBean 取出显示。这里的 User 只留了 name 和 pwd 两个字段，第 8 章的 User 是完整版；两处字段不同，写的时候别混。
 
-application 周期：换成 `application.setAttribute("user", user)`，视图 scope 用 `application`，所有用户共享。
+模型的三种生命周期：放 request，一次请求有效，转发能取、重定向不能；放 session，一次会话有效，转发重定向都能取；放 application，所有用户共享。
 
-三个要点：
+setAttribute 的 key 必须和 useBean 的 id 一致；视图的 scope 必须和存放的域一致，存在 request 里却写 session，用 type 时直接抛异常；视图用 type 不用 class，class 会在找不到时新建，掩盖问题。
 
-1. `setAttribute` 的 key 必须和 useBean 的 id 一致，否则视图找不到对象。
-2. 视图里的 scope 必须和存放的域一致。存在 request 里却写 scope="session"，容器会去 session 找，找不到就按 type 处理，取不到值或直接报错。
-3. 视图用 `type` 而不是 `class`。因为对象是 Servlet 创建好放进去的，视图只负责取，不应该再 new 一个；用 class 会在找不到时新建，掩盖问题。用 type 时如果对象不存在，会抛异常，反而容易发现错误。
+### 5.13 MVC 与三层架构
 
-#### MVC 与三层架构
+MVC 是表现层内部的划分，三层架构是更大的划分：controller 接请求、service 写业务、dao 访问数据库、entity 放实体。两者能叠在一起：Servlet 既是 MVC 的 Controller，也是三层里的 controller；JavaBean 实体既是 Model，也是 entity；业务类就是 service；查库的类就是 dao。
 
-MVC 是“表现层”内部的划分：View 管页面，Controller 管请求调度，Model 管数据和业务。三层架构是更大的划分：controller 层接请求，service 层写业务，dao 层访问数据库，entity 层放实体。两者可以叠在一起：Servlet 既是 MVC 的 Controller，也是三层里的 controller；JavaBean 实体是 Model，也是 entity；业务模型 UserCheck 就是 service；再往下访问数据库的类就是 dao。
+这里不要求把 service 层单独拆出来，但 Controller、Model、View 的职责要分清楚。
 
-实验二的目录结构就是这么分的：
+### 5.14 易错点
 
-```
-cn.edu.qut.web.exp2
-├── entity    User          实体，和表字段对应
-├── dao       UserDao       只写 SQL 和结果集封装
-├── servlet   RegisterServlet / LoginServlet / LogoutServlet / UserCenterServlet
-├── filter    EncodingFilter 统一编码
-└── util      DBUtil        拿连接、关连接
-```
-
-考试画图或写代码时，不要求把 service 层单独拆出来，但 Controller、Model、View 三者的职责必须能说清楚。
+- 重定向后 request 数据没了，别在重定向后 getAttribute。
+- forward 之后不能再写响应体。
+- `getSession()` 默认新建会话，判断登录用 `getSession(false)`。
+- Cookie 的 MaxAge 单位是秒；删除要同名、同路径、值为 0。
+- Servlet 只有一个对象，成员变量被所有线程共享，不要拿它存每个用户的数据。
+- 只重写 doGet 时，POST 请求返回 405。
 
 ---
 
-### 本章易错点
+## 第 6 章 过滤器 Filter【选择｜次要】
 
-- 重定向后 request 数据没了，别在重定向后用 getAttribute 取值。
-- forward 之后不能再写响应体，否则可能报“响应已提交”。
-- `getSession()` 默认会新建会话，判断登录状态要用 `getSession(false)`。
-- Cookie 的 `setMaxAge` 单位是秒，不是毫秒，也不是天。
-- 删除 Cookie 要同名、同路径、MaxAge 为 0，三者缺一不可。
-- Servlet 对象只有一个，成员变量被所有请求的线程共享。存“当前登录用户”这种每人一份的数据，放 request 或 session，不能放成员变量。
+按老师给的范围，本章出 1 个选择题。需要知道它是什么、在哪一层、三个方法叫什么。编码过滤器可以在设计题里顺手写。
 
----
+### 6.1 Filter 是干什么的
 
-## 第六章 过滤器 Filter
+有些事每个 Servlet 都要做：设置编码、检查登录、记录日志。写在每个 Servlet 里重复，写在公共类里又没人调用。过滤器就是插在请求和 Servlet 之间的一道关卡。
 
-本章只考 1 个选择题，但编码过滤器在设计题里很好用，顺手写上能加分。
+正常流程是“请求 → Servlet → 响应”。加了过滤器变成“请求 → 过滤器 → Servlet → 过滤器 → 响应”。它可以在请求到达 Servlet 之前改参数、做校验、拦住不让过，也可以在响应发出之前改内容、加响应头。
 
-### Filter 是什么
+典型用途：统一编码、登录校验、权限控制、访问日志、敏感词过滤。
 
-开发网站时经常有这类需求：某些页面只允许特定用户访问；所有请求统一设成 UTF-8；记录每个请求的耗时。这些事写在每个 Servlet 里重复，写在公共类里又没人调用。过滤器就是为此存在的。
+### 6.2 Filter 接口的三个方法
 
-过滤器位于服务器处理请求之前或服务器响应请求之前。也就是说，它可以过滤浏览器对服务器的请求，也可以过滤服务器对浏览器的响应。
+写一个过滤器，实现 `jakarta.servlet.Filter` 接口：
 
-正常流程是“请求 → Servlet → 响应”。加了过滤器变成“请求 → 过滤器 → Servlet → 过滤器 → 响应”。过滤器可以在请求到达 Servlet 之前改参数、做校验，也可以拦住请求不让它继续；还可以在响应发出之前改内容、加响应头。
-
-典型用途：权限校验（没登录就跳登录页）、统一字符编码、记录访问日志、过滤敏感词、压缩响应、跨域头设置。
-
-### Filter 接口
-
-编写一个过滤器类，只要实现 `jakarta.servlet` 包中的 Filter 接口。三个方法：
-
-| 方法 | 何时调用 | 作用 |
+| 方法 | 什么时候调用 | 作用 |
 | --- | --- | --- |
-| `init(FilterConfig fConfig)` | 过滤器初始化时，一次 | 读初始化参数，做准备工作 |
-| `doFilter(ServletRequest request, ServletResponse response, FilterChain chain)` | 每次请求匹配时 | 写过滤逻辑，决定放行还是拦截 |
-| `destroy()` | 服务器终止服务时，一次 | 释放资源 |
+| `init(FilterConfig)` | 过滤器初始化时，一次 | 读初始化参数 |
+| `doFilter(request, response, chain)` | 每次请求匹配时 | 写过滤逻辑 |
+| `destroy()` | 服务器关闭时，一次 | 释放资源 |
 
 `doFilter` 里有一句关键代码：
 
@@ -1329,11 +1749,9 @@ cn.edu.qut.web.exp2
 chain.doFilter(request, response);
 ```
 
-执行它，请求才会继续交给下一个过滤器；没有下一个过滤器，就交给目标 Servlet/JSP。不执行它，请求就停在这里，后面的 Servlet 收不到。这就是“拦截”。所以“放行”和“拦截”的区别，只在于有没有调用 `chain.doFilter`。
+调用了它，请求才继续往下走（下一个过滤器或目标 Servlet）；不调用，请求就停在这里，后面的 Servlet 收不到。这就是“拦截”和“放行”的唯一区别。
 
-`FilterConfig` 的 `getInitParameter(String name)` 可以读 web.xml 或注解里配的初始化参数，和 ServletConfig 的用法一样。
-
-### 部署
+### 6.3 部署
 
 web.xml 方式：
 
@@ -1341,10 +1759,6 @@ web.xml 方式：
 <filter>
     <filter-name>encodingFilter</filter-name>
     <filter-class>filter.EncodingFilter</filter-class>
-    <init-param>
-        <param-name>encoding</param-name>
-        <param-value>UTF-8</param-value>
-    </init-param>
 </filter>
 <filter-mapping>
     <filter-name>encodingFilter</filter-name>
@@ -1359,23 +1773,19 @@ web.xml 方式：
 public class EncodingFilter implements Filter { ... }
 ```
 
-`/*` 表示匹配所有请求。也可以只写 `/user/*`、`*.jsp` 这样的模式，只过滤一部分。
+`/*` 表示所有请求都过滤；也可以写 `/user/*`、`*.jsp`，只过滤一部分。
 
-多个过滤器会组成过滤器链，按 web.xml 中 `<filter-mapping>` 出现的顺序执行；用注解时顺序由容器决定，不可控。所以有先后要求时（比如先编码再鉴权），用 web.xml 配。
+多个过滤器组成链，web.xml 里按 `<filter-mapping>` 出现的顺序执行；用注解时顺序由容器决定。有先后要求时用 web.xml。
 
-### 例 6-1：最简单的过滤器
+### 6.4 例 6-1：最简单的过滤器
 
 ```java
 package filter;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import jakarta.servlet.Filter;
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.FilterConfig;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.ServletRequest;
-import jakarta.servlet.ServletResponse;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
 
 public class FirstFilter implements Filter {
     public void init(FilterConfig fConfig) throws ServletException { }
@@ -1392,204 +1802,130 @@ public class FirstFilter implements Filter {
 }
 ```
 
-配成 `/*` 后，访问这个应用下任何页面或 Servlet，浏览器都会先看到“首先执行过滤器”，再看到目标页面的内容。因为 `doFilter` 里先输出，再 `chain.doFilter` 放行。
+把 url-pattern 配成 `/firstFilter`，访问这个 Servlet 时会先看到“首先执行过滤器”，再看到它自己的内容。配成 `/*` 会把图片、CSS 也拦下来，都先塞一行文字、再把类型设成 text/html，页面就花了。编码过滤器可以挂 `/*`，因为它只设编码，不往响应里写内容。
 
-### 编码过滤器
+### 6.5 编码过滤器
 
 ```java
-package filter;
-
-import java.io.IOException;
-import jakarta.servlet.*;
-import jakarta.servlet.annotation.WebFilter;
-
-@WebFilter(filterName = "encodingFilter", urlPatterns = "/*")
+@WebFilter("/*")
 public class EncodingFilter implements Filter {
-
     private String encoding = "UTF-8";
 
-    @Override
-    public void init(FilterConfig filterConfig) throws ServletException {
-        String value = filterConfig.getInitParameter("encoding");
+    public void init(FilterConfig config) throws ServletException {
+        String value = config.getInitParameter("encoding");
         if (value != null && !value.trim().isEmpty()) {
             encoding = value;
         }
     }
 
-    @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         request.setCharacterEncoding(encoding);
         response.setCharacterEncoding(encoding);
-        response.setContentType("text/html;charset=" + encoding);
         chain.doFilter(request, response);
     }
 
-    @Override
     public void destroy() { }
 }
 ```
 
-这段代码解决的是“每个 Servlet 都要写一遍 setCharacterEncoding”的问题。放在 `/*` 上，所有请求进 Servlet 之前编码已经设好。设计题里加上它，说明你知道“横切逻辑交给过滤器”，比只写业务多一个得分点。
+它把“每个 Servlet 都要写 setCharacterEncoding”这件事集中到一处。contentType 交给各个 Servlet 自己设，否则返回 JSON 或图片的响应会被错标成 HTML。设计题里加上它，横切逻辑就集中到一处。
 
-### 选择题会怎么问
+### 6.6 本章要点
 
-- 过滤器的作用位置：在 Servlet 处理请求之前、响应之前。
-- Filter 接口的三个方法：init、doFilter、destroy。
+- 过滤器在 Servlet 处理请求之前、响应发出之前工作。
+- Filter 接口三个方法：init、doFilter、destroy。
 - 放行与拦截的区别：有没有调用 `chain.doFilter`。
-- 部署方式：web.xml 的 `<filter>` + `<filter-mapping>`，或 `@WebFilter`。
-- 监听器 Listeners 不考，看到相关选项不用纠结。
+- 部署方式：web.xml 的 filter + filter-mapping，或 `@WebFilter`。
 
 ---
 
-### 本章易错点
+## 第 7 章 Ajax【选择｜次要】
 
-- doFilter 里不调用 `chain.doFilter`，请求就停在过滤器，后面的 Servlet 一个字节也收不到。页面空白又不报错，先看这一行。
-- setCharacterEncoding 必须排在所有 getParameter 之前。取过参数再设，等于没设。
-- `@WebFilter("/*")` 拦这个应用下的全部请求，写成 `"/"` 只匹配根路径。范围写错时，过滤器看着配好了，实际只有首页生效。
-- destroy 在服务器正常关闭或应用卸载时调一次，不是每个请求结束都调。要统计请求数，写在 doFilter 里。
+按老师给的范围，教材第 10 章（本章 Ajax）出 1 个选择题。记住三句话：Ajax 是不刷新页面就和服务器通信的技术；核心是 XMLHttpRequest；用 open 发请求、用 readyState 和 status 判断响应。
 
----
+### 7.1 为什么要有 Ajax
 
-## 第十章 Ajax
+传统网页每次操作都要提交整个页面、等服务器返回新页面。注册邮箱时最典型：填完一长串信息点提交，服务器才告诉你邮箱已被占用，页面一刷新，前面填的全没了。
 
-本章也只考 1 个选择题，记住“是什么、干什么、核心是谁”三句话即可，但选择题可能问得比较细，下面把常用 API 也写全。
+Ajax 只把需要的数据发给服务器，服务器只返回数据，页面局部更新，其余部分不动。
 
-### 为什么要有 Ajax
+### 7.2 Ajax 是什么
 
-传统 Web 的交互模式是“发送请求—等待—服务器返回一个新页面或刷新整个当前页面”。注册邮箱时最典型：填完一长串信息点“注册”，服务器才告诉你这个邮箱已被占用，页面一刷新，前面填的全没了。
+Ajax 是 Asynchronous JavaScript and XML（异步 JavaScript 和 XML），一种创建交互式网页的技术，让“不刷新页面向服务器发起请求”成为可能。
 
-Ajax 要解决的就是这种体验问题：只把需要的数据发给服务器，服务器只返回数据，页面局部更新，其余部分不动。
+三个词拆开：异步，指请求发出去后页面不用等；JavaScript，指发起请求和处理响应都靠它；XML，是早期的传输格式，现在多用 JSON 或纯文本，名字没改。
 
-2005 年 Google Suggest 让 Ajax 流行起来：在搜索框输入关键字，JavaScript 把字符发给服务器，服务器返回搜索建议列表，页面不刷新。后来的 Google Maps 也是典型应用：拖动地图加载新区域，页面本身不重新加载，效果接近桌面程序。
+（JavaScript 是浏览器里跑的脚本，能读写页面元素，代码里的 `document.getElementById` 就是取页面元素。）
 
-### Ajax 是什么
+### 7.3 核心：XMLHttpRequest
 
-Ajax（Asynchronous JavaScript and XML，异步 JavaScript 和 XML）是一种创建交互式网页应用的网页开发技术，使得“不刷新页面向服务器发起请求”成为可能。
-
-拆开看是三个词。异步，指请求发出去后页面不用等着，用户可以继续操作；JavaScript，指发起请求、处理响应都靠它；XML，是早期的传输格式，现在更多用 JSON 或纯文本，但名字没改。
-
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 340" role="img" aria-label="传统整页刷新与 Ajax 局部更新的流程对比">
-  <rect width="860" height="340" fill="#fdfbf6"></rect>
-  <text x="30" y="34" font-size="14" fill="#1b1d21">同样一次“查用户名是否被占用”，两条路</text>
-  <text x="30" y="66" font-size="12.5" fill="#8a8175">传统方式：整页提交，整页返回</text>
-  <rect x="30" y="80" width="120" height="46" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="90" y="108" font-size="11.5" fill="#1b1d21" text-anchor="middle">填写表单</text>
-  <line x1="150" y1="103" x2="196" y2="103" stroke="#8a8175" stroke-width="1.5" marker-end="url(#a1)"></line>
-  <rect x="200" y="80" width="150" height="46" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="275" y="102" font-size="11" fill="#1b1d21" text-anchor="middle">提交整个页面</text>
-  <text x="275" y="118" font-size="10" fill="#6d747e" text-anchor="middle">浏览器白屏等待</text>
-  <line x1="350" y1="103" x2="396" y2="103" stroke="#8a8175" stroke-width="1.5" marker-end="url(#a1)"></line>
-  <rect x="400" y="80" width="150" height="46" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="475" y="102" font-size="11" fill="#1b1d21" text-anchor="middle">服务器生成新页面</text>
-  <text x="475" y="118" font-size="10" fill="#6d747e" text-anchor="middle">整页 HTML 传回</text>
-  <line x1="550" y1="103" x2="596" y2="103" stroke="#8a8175" stroke-width="1.5" marker-end="url(#a1)"></line>
-  <rect x="600" y="80" width="220" height="46" rx="8" fill="#f6f2ea" stroke="#d8d0c0"></rect>
-  <text x="710" y="102" font-size="11" fill="#5c5346" text-anchor="middle">整页重绘，已填内容丢失</text>
-  <text x="710" y="118" font-size="10" fill="#8a8175" text-anchor="middle">地址栏可能变化</text>
-  <text x="30" y="176" font-size="12.5" fill="#3f7a5a">Ajax 方式：只传数据，局部更新</text>
-  <rect x="30" y="190" width="120" height="46" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="90" y="218" font-size="11.5" fill="#1b1d21" text-anchor="middle">输入框失焦</text>
-  <line x1="150" y1="213" x2="196" y2="213" stroke="#3f7a5a" stroke-width="1.5" marker-end="url(#a2)"></line>
-  <rect x="200" y="190" width="150" height="46" rx="8" fill="#eaf3ee" stroke="#3f7a5a"></rect>
-  <text x="275" y="212" font-size="11" fill="#2c5c42" text-anchor="middle">JS 创建 XMLHttpRequest</text>
-  <text x="275" y="228" font-size="10" fill="#4b7f61" text-anchor="middle">页面照常可用</text>
-  <line x1="350" y1="213" x2="396" y2="213" stroke="#3f7a5a" stroke-width="1.5" marker-end="url(#a2)"></line>
-  <rect x="400" y="190" width="150" height="46" rx="8" fill="#eaf3ee" stroke="#3f7a5a"></rect>
-  <text x="475" y="212" font-size="11" fill="#2c5c42" text-anchor="middle">服务器只返回结果</text>
-  <text x="475" y="228" font-size="10" fill="#4b7f61" text-anchor="middle">文本 / JSON / XML</text>
-  <line x1="550" y1="213" x2="596" y2="213" stroke="#3f7a5a" stroke-width="1.5" marker-end="url(#a2)"></line>
-  <rect x="600" y="190" width="220" height="46" rx="8" fill="#ffffff" stroke="#3f7a5a"></rect>
-  <text x="710" y="212" font-size="11" fill="#2c5c42" text-anchor="middle">JS 改 DOM，只更新提示文字</text>
-  <text x="710" y="228" font-size="10" fill="#6d747e" text-anchor="middle">地址栏不变，其余内容还在</text>
-  <text x="30" y="286" font-size="11.5" fill="#6d747e">关键差别不在“有没有服务器”，而在“页面整体是否重新加载”：传统方式换整页，Ajax 只换一小块。</text>
-  <text x="30" y="308" font-size="11.5" fill="#6d747e">Ajax 不是新语言，是 JavaScript + XMLHttpRequest + 服务器接口的组合用法。</text>
-  <defs>
-    <marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a8175"></path></marker>
-    <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3f7a5a"></path></marker>
-  </defs>
-</svg>
-
-### XMLHttpRequest：Ajax 的核心
-
-XMLHttpRequest 是 Ajax 的核心，Ajax 引擎用它和服务器进行异步通信，是 Ajax 得以实现的重要 JavaScript 对象。
-
-所有现代浏览器（IE7+、Firefox、Chrome、Safari、Opera）都支持 `new XMLHttpRequest()`；IE5、IE6 用 `new ActiveXObject("Microsoft.XMLHTTP")`。兼容写法：
+XMLHttpRequest 是 Ajax 的核心，用它和服务器异步通信。
 
 ```javascript
-function createXHR() {
-    var xmlhttp;
-    if (window.XMLHttpRequest) {
-        xmlhttp = new XMLHttpRequest();
-    } else {
-        xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
-    }
-    return xmlhttp;
-}
+var xhr = new XMLHttpRequest();   // 现代浏览器
 ```
 
-### 发请求：open 与 send
+老 IE 用 `new ActiveXObject("Microsoft.XMLHTTP")`，知道有这回事即可。
+
+### 7.4 发请求：open 和 send
 
 ```javascript
-xmlhttp.open(method, url, async);
-xmlhttp.send(content);
+xhr.open(method, url, async);
+xhr.send(content);
 ```
 
-`open` 三个参数：method 是请求方式（GET/POST）；url 是请求地址；async 是否异步，true 表示异步（默认值），发完立即返回，不阻塞页面。
+open 三个参数：请求方式、地址、是否异步（true 是默认值）。send 把请求发出去，content 只在 POST 时用。
 
-`send(content)` 把请求发出去。异步时立即返回；同步时等到响应回来才继续。content 只在 POST 时用，是请求体的内容。
-
-GET 请求：
+GET：
 
 ```javascript
-xmlhttp.open("GET", "AjaxTestServlet?uname=chenheng&upwd=123456", true);
-xmlhttp.send();
+xhr.open("GET", "AjaxTestServlet?uname=zhangsan&upwd=123", true);
+xhr.send();
 ```
 
-参数拼在 URL 后面。为了避免浏览器缓存，可以加一个随机数：`"AjaxTestServlet?t=" + Math.random()`。
-
-POST 请求：
+POST：
 
 ```javascript
-xmlhttp.open("POST", "AjaxTestServlet", true);
-xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-xmlhttp.send("uname=chenheng&upwd=123456");
+xhr.open("POST", "AjaxTestServlet", true);
+xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+xhr.send("uname=zhangsan&upwd=123");
 ```
 
-POST 要模拟表单提交，必须先 `setRequestHeader` 设 `Content-type`，否则服务器按默认类型解析，取不到参数。参数放在 `send` 里。
+POST 必须设 Content-Type，否则服务器按默认类型解析，取不到参数。
 
-什么时候必须用 POST：无法使用缓存（要更新服务器文件或数据库）；要发送大量数据（POST 没有大小限制）；发送含未知字符的用户输入（POST 比 GET 更稳定）。
+什么时候用 POST：要更新服务器数据、要传大量数据、输入里有未知字符。
 
-### 收响应：readyState、status、responseText
-
-请求发出去后，要监听 `onreadystatechange` 事件。`readyState` 表示请求的当前状态：
-
-| readyState | 含义 |
-| --- | --- |
-| 0 | 未初始化，对象已创建，还没调用 open |
-| 1 | 已调用 open，还没调用 send |
-| 2 | 已调用 send，还没收到响应 |
-| 3 | 正在接收响应数据 |
-| 4 | 响应接收完毕 |
-
-只有 `readyState === 4` 时响应才完整。再看 HTTP 状态码 `status`：200 表示成功，404 资源不存在，500 服务器错误。两个条件都满足才处理数据。
+### 7.5 收响应：readyState、status、responseText
 
 ```javascript
-xmlhttp.onreadystatechange = function () {
-    if (xmlhttp.readyState === 4 && xmlhttp.status === 200) {
-        document.getElementById("tip").innerHTML = xmlhttp.responseText;
+xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+        document.getElementById("tip").innerHTML = xhr.responseText;
     }
 };
 ```
 
-取响应内容：`responseText` 得到字符串；`responseXML` 得到 XML DOM（响应类型是 text/xml 时）。现在多数接口返回 JSON，拿到 `responseText` 后用 `JSON.parse` 转对象。
+readyState 表示请求走到哪一步：
 
-### 一个完整例子
+| 值 | 含义 |
+| --- | --- |
+| 0 | 对象已创建，还没 open |
+| 1 | 已 open，还没 send |
+| 2 | 已收到响应头，status 可读，响应体还没到 |
+| 3 | 正在接收 |
+| 4 | 接收完毕 |
+
+只有 4 才说明响应收完，但 4 不代表成功：服务器返回 500 时它也是 4。所以还要判断 `status === 200`。
+
+responseText 是响应文本；responseXML 是 XML 格式的响应；返回 JSON 时用 `JSON.parse(xhr.responseText)` 转对象。
+
+### 7.6 一个完整例子
 
 ```javascript
 function checkUsername() {
     var name = document.getElementById("username").value;
-    var xhr = createXHR();
+    var xhr = new XMLHttpRequest();
     xhr.onreadystatechange = function () {
         if (xhr.readyState === 4 && xhr.status === 200) {
             document.getElementById("tip").innerHTML = xhr.responseText;
@@ -1600,44 +1936,59 @@ function checkUsername() {
 }
 ```
 
-服务端是一个普通 Servlet，取参数、查库，直接 `out.print("该用户名已被占用")` 或 `out.print("可以使用")`。浏览器只把这一句话塞进提示区，页面其余部分不动。
+页面这边只要一个输入框和一个提示区：
 
-### 选择题会怎么问
+```html
+<input type="text" id="username" onblur="checkUsername()">
+<span id="tip"></span>
+```
 
-- Ajax 的含义：Asynchronous JavaScript and XML，异步 JavaScript 和 XML。
-- Ajax 的核心：XMLHttpRequest 对象。
-- Ajax 的特点：不刷新页面、局部更新、异步通信。
-- 发请求的方法：open、send。
-- 接收响应的属性：responseText、responseXML；状态属性 readyState、status。
-- GET 和 POST 的选择：更新数据、传大量数据、含未知字符时用 POST。
+输入框失焦时触发 checkUsername，结果写进 tip。服务端是一个普通 Servlet：
 
-JSON 不在考试范围，但看到 `JSON.parse` 不要慌，它只是把字符串转成对象。
+```java
+@WebServlet("/checkUser")
+public class CheckUserServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        String username = request.getParameter("username");
+        boolean exists = userDao.findByUsername(username) != null;
+        response.getWriter().print(exists ? "该用户名已被占用" : "可以使用");
+    }
+}
+```
+
+浏览器只把这一句话塞进提示区，页面其余部分不动。
+
+### 7.7 本章要点
+
+- Ajax 的含义：异步 JavaScript 和 XML。
+- Ajax 的核心：XMLHttpRequest。
+- 特点：不刷新页面、局部更新、异步。
+- 发请求：open、send。
+- 收响应：responseText、responseXML；状态：readyState、status。
+- 什么时候用 POST：更新数据、传大量数据、含未知字符。
+
+JSON 在这里只是补充说明，看到 `JSON.parse` 知道它把字符串转成对象即可。
 
 ---
 
-### 本章易错点
+## 第 8 章 设计题：用户模块【设计｜重点】
 
-- Ajax 的核心是 XMLHttpRequest。jQuery 只是把它包了一层，JSON 只是传输用的数据格式，两者都不是核心。
-- readyState 变成 4 只说明响应收完了。服务器返回 500 时它同样是 4，所以还得看 status 是不是 200。
-- POST 发 Ajax，要设 `Content-Type: application/x-www-form-urlencoded`，send 里传 `name=value&name=value` 形式的字符串，否则后端 getParameter 拿到 null。
-- open 的第三个参数是是否异步，省略默认 true。写成 false 会等响应回来才继续，页面卡死，异步就没了。
-- responseText 拿到的是字符串，要当对象用还得 JSON.parse 一次。
+设计题 3 道 40 分。按老师说的范围，从实验二的用户模块准备：注册、登录、注销、个人中心；图书、留言、成绩等业务可以照着同一套结构改。这一章按用户模块展开。
 
----
+### 8.1 准备范围
 
-## 程序设计题：用户模块的完整写法
+老师给的范围是“设计题按实验二的用户模块准备”，具体题干没有人见过。下面按“用户模块”整理：注册、登录、注销、个人中心；换业务时改表名和字段就行。
 
-设计题 3 道共 40 分，基本都从实验二的用户模块变形而来：注册、登录、注销、个人中心，或者把它们套到图书、留言、成绩上。判分看的是“结构对不对、关键 API 用没用对”，不是界面好不好看。
+答题顺序：表 → 实体 → DAO → Servlet → JSP → 配置。每一层只做自己的事。
 
-### 题目长什么样
-
-常见问法：给出 user 表结构，要求实现注册功能，写出实体类、DAO、Servlet 和 JSP 的关键代码；或者要求实现登录，登录成功进个人中心，失败回登录页并提示；或者要求实现注销，注销后不能再用后退键回到个人中心。
-
-答题时按“表 → 实体 → DAO → Servlet → JSP → 配置”的顺序写，每一层只做自己该做的事。下面这套代码就是标准答案的骨架。
-
-### 表结构
+### 8.2 表结构
 
 ```sql
+CREATE DATABASE IF NOT EXISTS bookstore DEFAULT CHARSET utf8mb4;
+USE bookstore;
+
 CREATE TABLE `user` (
   `id`        INT AUTO_INCREMENT PRIMARY KEY,
   `username`  VARCHAR(32)  NOT NULL UNIQUE,
@@ -1647,45 +1998,42 @@ CREATE TABLE `user` (
   `phone`     VARCHAR(20),
   `email`     VARCHAR(64),
   `address`   VARCHAR(128),
-  `role`      VARCHAR(16)  DEFAULT 'user',
   `reg_time`  DATETIME
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-`username` 加 UNIQUE，是注册查重的最后一道防线：即使两个请求同时通过了“查重”，数据库也会拒绝第二条。
+建表语句属于背景：SQL 与 JDBC 在教材第 9 章，不在本次范围。知道字段、主键和 UNIQUE 约束的作用就够了。username 加 UNIQUE，是查重的最后一道防线：两个请求同时通过了“查重”，数据库也会拒绝第二条。库名用 bookstore，下面 db.properties 里的 jdbc.url 要和它一致；换名字的话两处一起改。
 
-### 工程结构与依赖
+### 8.3 工程结构
 
 ```
-exp2-user
-├── pom.xml
-└── src/main
-    ├── java/cn/edu/qut/web/exp2
-    │   ├── entity/User.java
-    │   ├── dao/UserDao.java
-    │   ├── util/DBUtil.java
-    │   ├── filter/EncodingFilter.java
-    │   └── servlet/RegisterServlet.java
-    │               LoginServlet.java
-    │               LogoutServlet.java
-    │               UserCenterServlet.java
-    ├── resources/db.properties
-    └── webapp
-        ├── WEB-INF/web.xml
-        ├── index.jsp
-        ├── login.jsp
-        ├── register.jsp
-        ├── registerSuccess.jsp
-        ├── userCenter.jsp
-        └── error.jsp
+user-demo
+├── src/main/java/com/example/web
+│   ├── entity/User.java          实体
+│   ├── dao/UserDao.java          数据库访问
+│   ├── util/DBUtil.java          连接工具
+│   ├── filter/EncodingFilter.java 编码过滤器
+│   └── servlet/RegisterServlet.java
+│               LoginServlet.java
+│               LogoutServlet.java
+│               UserCenterServlet.java
+│               UpdateUserServlet.java
+├── src/main/resources/db.properties
+└── src/main/webapp
+    ├── WEB-INF/web.xml
+    ├── login.jsp
+    ├── register.jsp
+    ├── registerSuccess.jsp
+    ├── userCenter.jsp
+    └── error.jsp
 ```
 
-Maven 依赖三个：`jakarta.servlet-api`（scope 为 provided）、`jakarta.servlet.jsp-api`（provided）、`mysql-connector-j`。打包方式 `war`，Tomcat 10 以上用 jakarta 命名空间，不要混用 javax。
+目录结构只用来看清“实体、DAO、Servlet、页面”怎么分层。依赖三个：`jakarta.servlet-api`（provided）、`jakarta.servlet.jsp-api`（provided）、`mysql-connector-j`。打包方式 war。
 
-### 实体类
+### 8.4 实体类
 
 ```java
-package cn.edu.qut.web.exp2.entity;
+package com.example.web.entity;
 
 import java.util.Date;
 
@@ -1721,12 +2069,14 @@ public class User {
 }
 ```
 
-实体类只做数据载体，不写业务逻辑。字段名用驼峰，和表里的下划线列名靠 DAO 里的 `rs.getString("real_name")` 对应。
+实体只做数据载体，不写业务。字段用驼峰，和表里的下划线列名在 DAO 里对应。
 
-### 数据库工具类
+### 8.5 数据库工具类
+
+JDBC 属于教材第 9 章，不在本次范围。这段工具类看懂即可；写 DAO 时把方法名、SQL 思路和参数写清楚。不想写 JDBC，可以把 DAO 换成 9.6 里的 Map 版本，方法签名不变，其余代码照样用。
 
 ```java
-package cn.edu.qut.web.exp2.util;
+package com.example.web.util;
 
 import java.io.InputStream;
 import java.sql.*;
@@ -1770,24 +2120,23 @@ public class DBUtil {
 
 ```properties
 jdbc.driver=com.mysql.cj.jdbc.Driver
-jdbc.url=jdbc:mysql://localhost:3306/tmp2026_bookstore?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+jdbc.url=jdbc:mysql://localhost:3306/bookstore?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
 jdbc.username=root
-jdbc.password=123456
+jdbc.password=你的密码
 ```
 
-静态代码块只执行一次，驱动只注册一次。连接用完必须在 finally 里关，否则连接池很快耗尽。
+静态代码块只执行一次，驱动只注册一次。连接用完必须关，否则连接池很快耗尽。
 
-### DAO
+### 8.6 DAO
 
-DAO 只干三件事：拼 SQL、设参数、把结果集转成对象。
+DAO 干四件事：拼 SQL、设参数、执行、把结果集转成对象，最后关资源。下面是最完整的写法；写的时候能写出方法签名和 SQL 就行。
 
 ```java
-package cn.edu.qut.web.exp2.dao;
+package com.example.web.dao;
 
-import cn.edu.qut.web.exp2.entity.User;
-import cn.edu.qut.web.exp2.util.DBUtil;
+import com.example.web.entity.User;
+import com.example.web.util.DBUtil;
 import java.sql.*;
-import java.util.Date;
 
 public class UserDao {
 
@@ -1796,6 +2145,20 @@ public class UserDao {
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? toUser(rs) : null;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public User findById(int id) {
+        String sql = "SELECT * FROM `user` WHERE id = ?";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? toUser(rs) : null;
             }
@@ -1862,9 +2225,9 @@ public class UserDao {
 }
 ```
 
-为什么用 PreparedStatement 而不是 Statement 拼字符串：参数用 `?` 占位，驱动负责转义，用户输入 `' or '1'='1` 不会变成 SQL 片段；预编译语句还能被数据库缓存、重复执行更快。这一点在简答题里也常问。
+为什么用 PreparedStatement 而不是拼字符串：参数用 `?` 占位，驱动负责转义，用户输入 `' or '1'='1` 不会变成 SQL 片段；预编译还能重复执行，效率更高。
 
-### 注册 Servlet
+### 8.7 注册 Servlet
 
 ```java
 @WebServlet("/register")
@@ -1938,14 +2301,14 @@ public class RegisterServlet extends HttpServlet {
 }
 ```
 
-四个细节决定了这道题能不能拿满分：
+四个细节：
 
-1. 服务端必须重新校验。前端 JS 校验可以被绕过（禁用 JS、直接发请求），服务端不校验等于没校验。
-2. 先 `trim` 再判空，避免用户输入一串空格通过校验。
-3. 查重必须在 insert 之前，靠 `findByUsername` 返回 null 判断；数据库的 UNIQUE 约束是兜底。
-4. 注册成功用 forward 到成功页，并把 user 放进 request，成功页才能显示“欢迎 xxx”。用重定向就传不过去。
+1. 服务端必须重新校验。前端 JS 校验可以被绕过，服务端不校验等于没校验。
+2. 先 trim 再判空，防止一串空格通过。
+3. 查重要在 insert 之前，靠 findByUsername 返回 null 判断，数据库 UNIQUE 是兜底。
+4. 注册成功用 forward，把 user 放进 request，成功页才能显示“欢迎 xxx”；用重定向传不过去。表单没提交的字段，getParameter 返回 null，trim 之后变成空串。
 
-### 登录 Servlet
+### 8.8 登录 Servlet
 
 ```java
 @WebServlet("/login")
@@ -1965,14 +2328,17 @@ public class LoginServlet extends HttpServlet {
         username = username == null ? "" : username.trim();
 
         if (username.isEmpty() || password == null || password.isEmpty()) {
-            forwardError(request, response, "请填写登录名和密码");
+            request.setAttribute("username", username);
+            request.setAttribute("message", "请填写登录名和密码");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
             return;
         }
 
         User user = userDao.findByUsername(username);
         if (user == null || !user.getPassword().equals(password)) {
             request.setAttribute("username", username);
-            forwardError(request, response, "登录名或密码不正确");
+            request.setAttribute("message", "登录名或密码不正确");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
             return;
         }
 
@@ -2015,15 +2381,13 @@ public class LoginServlet extends HttpServlet {
 }
 ```
 
-几处考点：
+- 失败提示“登录名或密码不正确”，不区分用户不存在和密码错误，避免试探账号。
+- 失败转发回 login.jsp，同时放 username 和 message，页面能回填用户名并显示错误。
+- 成功必须重定向，不能转发：要跳受保护页面、要地址栏变化、刷新不重复提交；数据在 session 里，重定向也丢不了。
+- 防会话固定：先 invalidate 旧会话再新建，否则攻击者能拿同一个 JSESSIONID 冒充。
+- Cookie 只存用户名，不存密码；中文要编码，路径设成 contextPath。
 
-- 失败时提示“登录名或密码不正确”，不区分“用户不存在”和“密码错误”，避免别人试探哪些账号已注册。
-- 失败要把 username 放回 request，登录页才能回填，用户不用重打。
-- 登录成功必须 `sendRedirect`，不能 forward。因为要跳到受保护的页面、要让地址栏变化，而且重定向后刷新页面不会重复提交表单。这里数据在 session 里，重定向也丢不了。
-- 防会话固定：先 `invalidate` 旧会话，再 `getSession(true)` 新建。否则攻击者可以先拿到一个 JSESSIONID 诱导受害者登录，之后用同一个 ID 冒充。
-- Cookie 存的是用户名，不是密码；中文要 URLEncoder，路径要设成应用的 contextPath，否则别的应用也带、或者本应用带不上。
-
-### 注销 Servlet
+### 8.9 注销 Servlet
 
 ```java
 @WebServlet("/logout")
@@ -2040,9 +2404,9 @@ public class LogoutServlet extends HttpServlet {
 }
 ```
 
-注销的核心是 `invalidate()`，把服务器端的会话对象作废。只删掉某个属性不够，攻击者拿到旧 JSESSIONID 仍然能用。注销后必须重定向到登录页，不能 forward 到个人中心，那样地址栏还停在 /logout。
+注销的核心是 invalidate，把服务器端会话作废。只删某个属性不够，旧 JSESSIONID 还能用。注销后必须重定向，不能转发到个人中心。
 
-### 个人中心 Servlet：登录拦截
+### 8.10 个人中心：登录拦截
 
 ```java
 @WebServlet("/userCenter")
@@ -2061,7 +2425,6 @@ public class UserCenterServlet extends HttpServlet {
             return;
         }
 
-        // 重新查一次库，保证页面显示的是最新资料
         User fresh = userDao.findById(user.getId());
         if (fresh != null) {
             session.setAttribute(LoginServlet.SESSION_USER, fresh);
@@ -2073,29 +2436,75 @@ public class UserCenterServlet extends HttpServlet {
 }
 ```
 
-`getSession(false)` 是关键：没登录就返回 null，直接跳登录页；用 `getSession()` 会给每个访客新建会话，既浪费内存，又让“是否登录”永远判断不出来。
+`getSession(false)` 是关键：没登录返回 null，直接跳登录页；用 `getSession()` 会给每个访客建空会话，判断不出登录状态。
 
-### 编码过滤器
+### 8.11 修改资料
 
 ```java
-@WebFilter("/*")
-public class EncodingFilter implements Filter {
+@WebServlet("/updateUser")
+public class UpdateUserServlet extends HttpServlet {
+    private final UserDao userDao = new UserDao();
+
     @Override
-    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
-            throws IOException, ServletException {
-        request.setCharacterEncoding("UTF-8");
-        response.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html;charset=UTF-8");
-        chain.doFilter(request, response);
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        User loginUser = session == null ? null : (User) session.getAttribute(LoginServlet.SESSION_USER);
+        if (loginUser == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp?timeout=1");
+            return;
+        }
+
+        String realName = request.getParameter("realName");
+        String email = request.getParameter("email");
+        if (realName == null || realName.trim().isEmpty()) {
+            request.setAttribute("message", "真实姓名不能为空");
+            request.getRequestDispatcher("/error.jsp").forward(request, response);
+            return;
+        }
+
+        User user = new User();
+        user.setId(loginUser.getId());
+        user.setRealName(realName.trim());
+        user.setGender(request.getParameter("gender"));
+        user.setPhone(request.getParameter("phone"));
+        user.setEmail(email);
+        user.setAddress(request.getParameter("address"));
+
+        if (userDao.update(user) > 0) {
+            session.setAttribute(LoginServlet.SESSION_USER, userDao.findById(user.getId()));
+            response.sendRedirect(request.getContextPath() + "/userCenter?updated=1");
+        } else {
+            request.setAttribute("message", "资料修改失败，请稍后再试");
+            request.getRequestDispatcher("/error.jsp").forward(request, response);
+        }
     }
 }
 ```
 
-有了它，所有 Servlet 都不用再写 `setCharacterEncoding`，中文参数也不会乱码。
+改完要把 session 里的 user 换掉，否则页面显示的还是旧资料。成功用重定向，刷新不重复提交；失败用转发，把提示带回错误页。
 
-### 登录页：Cookie 回填
+### 8.12 页面
+
+注册页只要三个输入框和一个提交按钮：
 
 ```jsp
+<%-- register.jsp --%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<form action="<%=request.getContextPath()%>/register" method="post">
+    登录名：<input type="text" name="username">
+    密码：<input type="password" name="password">
+    确认密码：<input type="password" name="confirm">
+    真实姓名：<input type="text" name="realName">
+    邮箱：<input type="text" name="email">
+    <input type="submit" value="注册">
+</form>
+```
+
+登录页多一步：从 Cookie 里取上次记住的用户名，回填到输入框。
+
+```jsp
+<%-- login.jsp --%>
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ page import="java.net.URLDecoder" %>
 <%
@@ -2113,6 +2522,10 @@ public class EncodingFilter implements Filter {
         username = rememberName;
     }
 %>
+<% String message = (String) request.getAttribute("message"); %>
+<% if (message != null) { %>
+<p style="color:red"><%= message %></p>
+<% } %>
 <form action="<%=request.getContextPath()%>/login" method="post">
     登录名：<input type="text" name="username" value="<%=username%>">
     密码：<input type="password" name="password">
@@ -2121,351 +2534,645 @@ public class EncodingFilter implements Filter {
 </form>
 ```
 
-注意 `request.getCookies()` 可能返回 null（浏览器一条 Cookie 都没有），必须先判空再遍历，这是最常见的空指针来源。
+`request.getCookies()` 可能返回 null（浏览器一条 Cookie 都没有），必须先判空再遍历，这是最常见的空指针来源。
 
-### 设计题的答题框架
+成功页和错误页只负责显示：
 
-不管题目换成图书、留言还是成绩，都按这六步写：
+```jsp
+<%-- registerSuccess.jsp --%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.example.web.entity.User" %>
+<%
+    User user = (User) request.getAttribute("user");
+%>
+<h3>注册成功</h3>
+<p>用户名：<%= user.getUsername() %></p>
+<p>邮箱：<%= user.getEmail() %></p>
+<a href="login.jsp">去登录</a>
+```
 
-1. 建表：主键自增，登录名或编号加 UNIQUE，时间字段用 DATETIME。
-2. 实体类：字段与表对应，私有属性 + 无参构造 + getter/setter。
-3. DAO：一个方法一条 SQL，全部用 PreparedStatement，写 `toXxx(ResultSet)` 做封装。
-4. Servlet：取参数 → 校验 → 调 DAO → 成功放数据并转发/重定向 → 失败带提示回原页。
-5. JSP：表单 action 指向 Servlet 的 url-pattern，字段 name 与 getParameter 一致，显示用 request/session 里的数据。
-6. 配置：`@WebServlet` 或 web.xml 二选一；编码过滤器挂 `/*`；`web.xml` 里设 welcome-file 和 session-timeout。
+```jsp
+<%-- error.jsp --%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+    String message = (String) request.getAttribute("message");
+    if (message == null) message = "操作出现错误";
+%>
+<p style="color:red"><%= message %></p>
+<a href="javascript:history.back()">返回</a>
+```
 
-<svg width="100%" style="max-width:860px;height:auto" viewBox="0 0 860 250" role="img" aria-label="注册登录注销三条链路的跳转关系">
-  <rect width="860" height="250" fill="#fdfbf6"></rect>
-  <rect x="30" y="90" width="140" height="60" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="100" y="116" font-size="12.5" fill="#1b1d21" text-anchor="middle">register.jsp</text>
-  <text x="100" y="136" font-size="10.5" fill="#6d747e" text-anchor="middle">填表提交</text>
-  <line x1="170" y1="120" x2="222" y2="120" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#f1)"></line>
-  <rect x="226" y="88" width="150" height="64" rx="8" fill="#fbeee7" stroke="#b4552d"></rect>
-  <text x="301" y="112" font-size="12" fill="#8f3d1c" text-anchor="middle">/register</text>
-  <text x="301" y="132" font-size="10.5" fill="#b4552d" text-anchor="middle">校验、查重、insert</text>
-  <line x1="376" y1="120" x2="428" y2="120" stroke="#b4552d" stroke-width="1.6" marker-end="url(#f2)"></line>
-  <rect x="432" y="88" width="170" height="64" rx="8" fill="#eaf3ee" stroke="#3f7a5a"></rect>
-  <text x="517" y="112" font-size="12" fill="#2c5c42" text-anchor="middle">registerSuccess.jsp</text>
-  <text x="517" y="132" font-size="10.5" fill="#4b7f61" text-anchor="middle">forward，显示欢迎语</text>
-  <rect x="30" y="176" width="140" height="54" rx="8" fill="#ffffff" stroke="#e4e0d6"></rect>
-  <text x="100" y="207" font-size="12.5" fill="#1b1d21" text-anchor="middle">login.jsp</text>
-  <line x1="170" y1="200" x2="222" y2="200" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#f1)"></line>
-  <rect x="226" y="172" width="150" height="62" rx="8" fill="#fbeee7" stroke="#b4552d"></rect>
-  <text x="301" y="196" font-size="12" fill="#8f3d1c" text-anchor="middle">/login</text>
-  <text x="301" y="216" font-size="10.5" fill="#b4552d" text-anchor="middle">查库、建 session、写 Cookie</text>
-  <line x1="376" y1="200" x2="428" y2="200" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#f1)"></line>
-  <rect x="432" y="172" width="170" height="62" rx="8" fill="#e9f2f6" stroke="#2f6f8f"></rect>
-  <text x="517" y="196" font-size="12" fill="#1f4d64" text-anchor="middle">sendRedirect /userCenter</text>
-  <text x="517" y="216" font-size="10.5" fill="#2f6f8f" text-anchor="middle">地址栏变化，刷新不重复提交</text>
-  <line x1="602" y1="203" x2="654" y2="203" stroke="#2f6f8f" stroke-width="1.6" marker-end="url(#f1)"></line>
-  <rect x="658" y="172" width="172" height="62" rx="8" fill="#ffffff" stroke="#3f7a5a"></rect>
-  <text x="744" y="194" font-size="12" fill="#2b5c42" text-anchor="middle">/userCenter → /logout</text>
-  <text x="744" y="214" font-size="10.5" fill="#6d747e" text-anchor="middle">invalidate 后回 login.jsp</text>
-  <defs>
-    <marker id="f1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6f8f"></path></marker>
-    <marker id="f2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b4552d"></path></marker>
-  </defs>
-</svg>
+个人中心显示当前登录用户，并给出修改和注销的入口：
 
-### 换成别的模块怎么改
+```jsp
+<%-- userCenter.jsp --%>
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.example.web.entity.User" %>
+<%
+    User user = (User) request.getAttribute("user");
+%>
+<h3>个人中心</h3>
+<p>登录名：<%= user.getUsername() %></p>
+<p>真实姓名：<%= user.getRealName() %></p>
+<p>邮箱：<%= user.getEmail() %></p>
+<a href="<%=request.getContextPath()%>/logout">退出登录</a>
+```
 
-图书管理：表 `book(id, name, author, price, stock, cover)`；实体 Book；BookDao 的 `findAll`、`findById`、`insert`、`update`、`delete`；Servlet 分成 `/book/list`、`/book/add`、`/book/delete`；列表页用 `request.setAttribute("books", list)` 加 forward。
+### 8.13 六步答题框架
+
+换业务时也按这六步写：
+
+1. 建表：主键自增，登录名加 UNIQUE，时间用 DATETIME。
+2. 实体：字段与表对应，私有属性、无参构造、getter/setter。
+3. DAO：一个方法一条 SQL，全部 PreparedStatement，写 `toXxx(ResultSet)` 封装。
+4. Servlet：取参数、校验、调 DAO、成功放数据并转发或重定向、失败带提示回原页。
+5. JSP：表单 action 指向 url-pattern，name 与 getParameter 一致，显示用 request/session 的数据。
+6. 配置：`@WebServlet` 或 web.xml 二选一；编码过滤器挂 `/*`；web.xml 里可以设 session-timeout（单位分钟）。
+
+### 8.14 换成别的模块怎么改
+
+图书管理：表 `book(id, name, author, price, stock)`；实体 Book；BookDao 写 findAll、findById、insert、update、delete；Servlet 分 `/book/list`、`/book/add`、`/book/delete`；列表页用 `request.setAttribute("books", list)` 加 forward。
 
 留言板：表 `message(id, user_id, content, create_time)`；登录后才能发，Servlet 里 `getSession(false)` 判空；列表按时间倒序。
 
 成绩管理：表 `score(id, student_no, course, score)`；录入用 POST，查询用 GET，删除要二次确认。
 
-换的只是表名、字段和 SQL，六步框架不动。写代码时把类名、变量名改掉，结构照抄，分数就稳。
+换的只是表名、字段和 SQL，六步框架不动。
 
-### 评分点自查
+### 8.15 写完自查
 
 - 有没有实体类，字段是否与表对应；
-- DAO 是否用 PreparedStatement，是否关闭资源；
-- Servlet 是否校验参数、是否处理失败分支；
-- 成功/失败分别用 forward 还是 sendRedirect，理由对不对；
+- DAO 是否用 PreparedStatement，是否关资源；
+- Servlet 是否校验参数、处理失败分支；
+- 成功和失败分别用转发还是重定向，理由对不对；
 - session 的 key 是否统一，取出来是否强转；
 - JSP 表单的 action、name 是否与 Servlet 对应；
 - 有没有配 url-pattern，编码过滤器是否挂上。
 
 ---
 
-## 程序分析题
+## 第 9 章 题库【题库｜工具】
 
-4 道题 20 分，考法就三种：给代码说输出、给场景补代码、给代码找错。下面按类型各给几道，做完能覆盖大部分变化。
+题目来自两份作业和 2023 年真题。先自己做，再对答案；做错的回到对应章节看那一节。
 
-### 类型一：说输出
+### 9.1 作业一（10 道选择）
 
-**题 1**
+**1.** 下列关于 B/S 架构的描述正确的是（ ）。
+A. 使用应用程序之前必须安装专门的客户端软件
+B. 主要通过浏览器与服务器进行交互
+C. 只能运行在 Windows 操作系统上
+D. 动态超文本标记语言不需要服务器参与
 
-```jsp
-<%! int count = 0; %>
-<%
-    int temp = 0;
-    count++;
-    temp++;
-    out.print("count=" + count + ", temp=" + temp);
-%>
-```
+答案 B。B/S 的客户端就是浏览器，不用装专用软件，与操作系统无关，动态页面仍要服务器处理。
 
-三个用户依次访问，各自看到什么？
+**2.** 页面 index.html 里有两个 img，分别指向 /image01.jpg 和 /image02.jpg。浏览器请求该页面时，会向服务器发出（ ）次请求。
+A. 1　B. 2　C. 3　D. 4
 
-答：三人都是 `count=1, temp=1`？不对。count 是成员变量，三个用户共享，依次是 1、2、3；temp 是局部变量，每人都是 1。所以输出分别是 `count=1, temp=1`、`count=2, temp=1`、`count=3, temp=1`。
+答案 C。HTML 一次，两张图各一次，共 3 次。
 
-**题 2**
+**3.** HTTP 协议默认使用的端口号是（ ）。
+A. 21　B. 80　C. 443　D. 8080
+
+答案 B。80 是 HTTP，443 是 HTTPS，21 是 FTP，8080 是 Tomcat。
+
+**4.** 关于 HTTP 请求消息，下列说法正确的是（ ）。
+A. 请求消息的第一行是实体内容
+B. 请求行位于 HTTP 请求消息的第一行
+C. 请求消息一定没有消息头
+D. 请求行只包含请求方式
+
+答案 B。请求行在第一行，包含方式、资源、版本三部分。
+
+**5.** 服务器找不到客户端请求的资源时，通常返回（ ）。
+A. 200　B. 301　C. 404　D. 500
+
+答案 C。200 成功，301 重定向，404 资源不存在，500 服务器错误。
+
+**6.** 下面选项中，（ ）头字段可以实现防盗链。
+A. Location　B. Refresh　C. Referer　D. If-Modified-Since
+
+答案 C。Referer 记录来源页面，服务器据此判断是不是本站链接。
+
+**7.** 下列关于 POST 请求的说法中，正确的是（ ）。
+A. form 表单的 method 属性设置为 "POST"
+B. form 表单的 method 属性没有设置，采用 POST 方式为默认值
+C. 在 a 标签中的超链接
+D. 在浏览器的地址栏中发出的请求
+
+答案 A。表单 method 默认 GET；超链接和地址栏都是 GET。
+
+**8.** 关于 GET 与 POST，说法错误的是（ ）。
+A. GET 方式传输数据大小有限制
+B. POST 方式可以传输大数据
+C. GET 方式会将请求信息在地址栏上显示，POST 不会
+D. HTTP 协议请求方式只有 GET 和 POST
+
+答案 D。还有 PUT、DELETE、HEAD、OPTIONS 等。
+
+**9.** 用户直接在浏览器地址栏输入 URL 并访问资源时，通常采用的请求方式是（ ）。
+A. POST　B. GET　C. PUT　D. DELETE
+
+答案 B。地址栏回车、超链接、默认表单都是 GET。
+
+**10.** 关于动态 Web 资源的描述，正确的是（ ）。
+A. 浏览器可以直接执行 Servlet
+B. 浏览器可以直接解析 JSP 源代码
+C. 动态资源通常需要服务器处理后再发送给浏览器
+D. 动态资源和静态资源没有区别
+
+答案 C。浏览器只认 HTML、CSS、JS，Servlet 和 JSP 都由服务器执行或翻译。
+
+### 9.2 作业二（10 道选择）
+
+**1.** 本地开发和测试时，localhost 通常表示（ ）。
+A. 远程数据库服务器　B. 本地主机　C. Internet 上任意一台计算机　D. Maven 中央仓库
+
+答案 B。localhost 是本机回环地址，等于 127.0.0.1。
+
+**2.** 关于 Tomcat 的安装，正确的是（ ）。
+A. 只能通过修改 Java 源代码完成安装
+B. 压缩包形式的 Tomcat 可以通过解压完成安装
+C. 必须安装到 C 盘
+D. 安装 Tomcat 后不需要 JDK
+
+答案 B。解压即用，路径随意，运行需要 JDK。
+
+**3.** Tomcat 的主要作用是（ ）。
+A. 管理 Java 项目依赖　B. 保存应用数据　C. 运行 Web 应用　D. 编写 Java 代码
+
+答案 C。依赖管理是 Maven，存数据是 MySQL，写代码是 IDEA。
+
+**4.** 关于 Tomcat 服务器，描述正确的是（ ）。
+A. Tomcat 是一个开源的免费的 web 服务器，它支持 JavaEE 所有规范
+B. Tomcat 安装后默认端口 80
+C. Tomcat 启动时需要配置 JAVA_HOME 环境变量
+D. Tomcat 启动时必须配置 CATALINA_HOME 环境变量
+
+答案 C。Tomcat 只实现 Web 相关规范，不是全部；默认 8080；CATALINA_HOME 不是必须手工配。
+
+**5.** 修改 Tomcat 端口号的文件是（ ）。
+A. conf.xml　B. context.xml　C. server.xml　D. service.xml
+
+答案 C。conf/server.xml 里 Connector 的 port。
+
+**6.** 在 Tomcat 上发布 Web 应用，默认放在（ ）。
+A. webapps　B. conf　C. bin　D. work
+
+答案 A。conf 放配置，bin 放脚本，work 放 JSP 编译产物。
+
+**7.** Tomcat 的 work 目录主要存放（ ）。
+A. 数据库文件　B. 配置文件　C. JSP 编译生成的 Servlet 源文件和字节码　D. 用户上传的文件
+
+答案 C。
+
+**8.** 启动 Tomcat 后，访问默认 8080 端口的地址是（ ）。
+A. http://localhost:8080　B. http://localhost:80　C. https://localhost:8080　D. http://127.0.0.1:443
+
+答案 A。协议、主机、端口都要对。
+
+**9.** 在 IDEA 中配置 Tomcat 并发布 Web 项目，正确的是（ ）。
+A. IDEA 始终直接把源码目录作为部署项目
+B. Artifact 是 MySQL 的一种数据类型
+C. 只要创建 Java 项目，就不需要 Web 模块和部署配置
+D. IDEA 可以通过配置 Artifact，把项目部署到 Tomcat 的运行目录
+
+答案 D。
+
+**10.** 在 IDEA 中，Artifact 可以理解为（ ）。
+A. 数据库表　B. 源代码目录　C. 构建、打包后可用于部署的成品　D. Tomcat 的配置文件
+
+答案 C。
+
+### 9.3 2023 真题：选择题
+
+第 1、2 题考 XML。XML 不属于教材第 1–6 章和第 10 章的范围，这两题可以跳过。记住四条就能做：声明必须在第一行，写成 `<?xml version="1.0" encoding="UTF-8"?>`；只能有一个根元素；属性值必须加引号；注释写成 `<!-- ... -->`，不能写在声明前面。
+
+**1.** 下列对于“圆周”元素及其属性的定义正确的是（ ）。
+A. `<圆周 半径=5 周长=10></圆周>`
+B. `<圆周 半径=5 周长=10><圆周>`
+C. `<圆周 半径="5" 周长="10"><圆周>`
+D. `<圆周 半径="5" 周长="10"></圆周>`
+
+答案 D。属性值必须加引号，元素必须有结束标签。
+
+**2.** XML 已按 GBK 保存，浏览器打开无乱码，XML 声明格式正确的是（ ）。
+A. `<?xml version="1.0" encoding="GBK"?>`
+B. `<? xml version="1.0" encoding="GBK" ?>`
+C. `<!xml version="1.0" encoding="GBK" !>`
+D. `<!--xml version="1.0" encoding="GBK" --!>`
+
+答案 A。声明以 `<?xml` 开头、`?>` 结尾，中间不能有空格。
+
+**3.** 用于唯一标识 Internet 上每个 Web 资源的是（ ）。
+A. URI　B. UML　C. URL　D. Location
+
+答案 C。
+
+**4.** 在 JSP 页面中，`<%-- 注释 --%>` 与 `<!-- 注释 -->` 的区别是（ ）。
+A. 前者在浏览器源代码中可见
+B. 后者在浏览器源代码中可见
+C. 两者都不可见
+D. 两者都可见
+
+答案 B。JSP 注释翻译时被丢掉，浏览器看不到；HTML 注释会原样发给浏览器。
+
+**5.** 映射关系：/abc/* 到 Servlet1，/* 到 Servlet2，/abc 到 Servlet3，*.do 到 Servlet4。请求 /abc 时执行（ ）。
+A. Servlet1　B. Servlet2　C. Servlet3　D. Servlet4
+
+答案 C。精确匹配优先于通配。
+
+**6.** 服务器关闭时调用、用来释放资源的方法是（ ）。
+A. service()　B. close()　C. doPost()　D. destroy()
+
+答案 D。
+
+**7.** 在 Servlet 中获取当前会话、没有就返回 null 的写法是（ ）。
+A. request.getSession()　B. request.getSession(false)　C. request.getSession(true)　D. getSession()
+
+答案 B。getSession() 和 getSession(true) 都会新建会话，只有 false 在没会话时返回 null。
+
+**8.** 哪种请求方式的参数可以用 getQueryString() 获取（ ）。
+A. post　B. delete　C. put　D. get
+
+答案 D。getQueryString 取的是请求行 URL 里 `?` 后面的查询串，和请求方式无关；POST 请求体里的参数取不到。这道题问的是“哪种方式能把参数放在查询串里”，按选项选 GET。
+
+**9.** 服务器向客户端发送 Cookie 的本质是（ ）。
+A. 在响应头增加 Set-Cookie
+B. 在响应头增加 Cookie
+C. 在请求头增加 Cookie
+D. 在请求头增加 Set-Cookie
+
+答案 A。
+
+### 9.4 2023 真题：简答
+
+**1. Web 应用的目录结构，并举例 2 种应用发布方式。**
+
+标准目录：应用根目录放 JSP、HTML、CSS、图片，这些浏览器能直接访问；`WEB-INF` 放 web.xml、classes、lib，对外封闭，只能由服务器读；`META-INF` 放元信息。
+
+发布方式：把应用目录复制到 `webapps`；把 war 包放进 `webapps` 自动解压；IDEA 里配 Artifact 和 Deployment；在 `conf/server.xml` 或 `conf/Catalina/localhost` 下配 Context 指向外部目录。答前两种即可。
+
+**2. Servlet 生命周期各阶段及主要任务。**
+
+| 阶段 | 方法 | 任务 | 次数 |
+| --- | --- | --- | --- |
+| 实例化 | 构造方法 | 容器反射创建对象 | 1 |
+| 初始化 | init(ServletConfig) | 读初始化参数、建连接 | 1 |
+| 服务 | service(req, resp) | 按请求方式分派 doGet/doPost | 每次请求 |
+| 销毁 | destroy() | 释放资源 | 1 |
+
+init 在第一次请求时调用，配 loadOnStartup 会提前到启动时；service 跑在每个请求各自的线程里，所以 Servlet 不是线程安全的。
+
+**3. JavaBean 与普通 Java 类的区别。**
+
+JavaBean 必须 public、带包名、有无参构造；属性私有，通过 public 的 getXxx/setXxx 访问，boolean 可用 isXxx；通常实现 Serializable。普通类没有这些约束。区别的实质是“能被容器按规范反射操作”。
+
+### 9.5 2023 真题：程序分析
+
+**1. 访问 IncludingServlet 会发生什么。**
 
 ```java
-public class LifeServlet extends HttpServlet {
-    public void init() { System.out.println("init"); }
-    public void doGet(HttpServletRequest req, HttpServletResponse resp) {
-        System.out.println("service");
+public class IncludingServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=utf-8");
+        PrintWriter out = response.getWriter();
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/IncludedServlet?name=Sally");
+        out.println("Before including" + "<br/>");
+        dispatcher.include(request, response);
+        out.println("After including" + "<br/>");
     }
-    public void destroy() { System.out.println("destroy"); }
+}
+
+public class IncludedServlet extends HttpServlet {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        PrintWriter out = response.getWriter();
+        out.println("你好！" + "<br/>");
+        out.println("URI:" + request.getRequestURI() + "<br/>");
+        out.println("QueryString:" + request.getQueryString() + "<br/>");
+        out.println("parameter name:" + request.getParameter("name") + "<br/>");
+    }
 }
 ```
 
-启动服务器后访问 2 次，再关闭服务器，控制台输出什么？
-
-答：
+输出：
 
 ```
-init
-service
-service
-destroy
+Before including
+你好！
+URI:/example/IncludingServlet
+QueryString:null
+parameter name:Sally
+After including
 ```
 
-init 在第一次请求时调用一次，两次请求各调一次 doGet，关闭时调一次 destroy。若配置了 `loadOnStartup=1`，init 会提前到服务器启动时，但次数仍是一次。
+分析：include 是服务器内部包含，两个 Servlet 共用一个 request 和 response，输出按调用顺序写进同一个响应流。getRequestURI 拿到的仍是原始请求的 URI；原始请求没有查询串，getQueryString 返回 null；`?name=Sally` 是包含时加的，放在 include 的 query_string 属性里，同时参数合并进 request，所以 getParameter 能取到 Sally。
 
-**题 3**
+**2. 利用 session 获取登录信息。**
+
+登录页提交后，Servlet 校验，把用户存进 session，其他页面取出来。
 
 ```java
-// FirstServlet
-request.setAttribute("msg", "hello");
-response.sendRedirect("second.jsp");
+String name = request.getParameter("username");
+String pwd = request.getParameter("password");
+User user = userDao.findByUsername(name);
+if (user != null && user.getPassword().equals(pwd)) {
+    request.getSession(true).setAttribute("user", user);  // 登录成功，本来就要建会话
+    response.sendRedirect("welcome.jsp");
+} else {
+    request.setAttribute("msg", "用户名或密码错误");
+    request.getRequestDispatcher("login.jsp").forward(request, response);
+}
 ```
 
 ```jsp
-<%-- second.jsp --%>
-<%= request.getAttribute("msg") %>
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+%>
+欢迎，<%= user.getUsername() %>
 ```
 
-页面显示什么？
+session 跨请求有效；判断登录用 `getSession(false)`；注销调 invalidate；成功用重定向，失败用转发带提示。
 
-答：显示 `null`。sendRedirect 让浏览器重新发一次请求，第一次请求的 request 已经结束，setAttribute 存的值随之消失。要显示 hello，必须改成 `request.getRequestDispatcher("second.jsp").forward(request, response);`。
+**3. JSP 代码输出。**
 
-**题 4**
-
-```java
-Cookie c = new Cookie("city", "北京");
-c.setMaxAge(60 * 60 * 24 * 7);
-response.addCookie(c);
+```jsp
+<% int x = 6, y = 15; %>
+<%! private int crement1(int a) { return a + 1; } %>
+<% x = 10; %>
+x=<%= x %>, y=<%= crement1(x) %>
 ```
 
-问：这条 Cookie 存在哪？什么时候失效？关掉浏览器还在吗？
+输出 `x=10, y=11`。程序片按顺序执行，x 先 6 后改 10；y 没被输出；crement1 是声明里的成员方法，传 10 返回 11。
 
-答：MaxAge 是正数，存硬盘，7 天后失效；关浏览器仍在。若 `setMaxAge(-1)`，只存内存，关浏览器就没；若 `setMaxAge(0)`，立即删除。中文没有编码，部分容器会抛 `IllegalArgumentException`，应先 `URLEncoder.encode`。
+### 9.6 2023 真题：程序设计
 
-**题 5**
-
-```java
-HttpSession session = request.getSession();
-String name = (String) session.getAttribute("userName");
-if (name.equals("admin")) { ... }
-```
-
-这段代码有什么问题？
-
-答：两个。第一，`getSession()` 默认新建会话，未登录用户也会拿到一个空 session，判断登录应该用 `getSession(false)`。第二，`getAttribute` 可能返回 null，直接 `name.equals(...)` 会抛 NullPointerException，应写成 `"admin".equals(name)` 或先判空。
-
-### 类型二：补代码
-
-**题 6** 补全 web.xml，把 `servlet.LoginServlet` 映射到 `/login`。
+**1. 订单 XML 文档，含订单编号、日期、金额、商品列表，至少两件，要有属性和注释。**（XML 题，不在本次范围，按 9.3 开头那四条记。）
 
 ```xml
-<servlet>
-    <servlet-name>loginServlet</servlet-name>
-    <servlet-class>servlet.LoginServlet</servlet-class>
-</servlet>
-<servlet-mapping>
-    <servlet-name>loginServlet</servlet-name>
-    <url-pattern>/login</url-pattern>
-</servlet-mapping>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 订单信息 -->
+<order orderNo="O20231215001" date="2023-12-15" amount="2598.00">
+    <!-- 商品列表 -->
+    <items>
+        <item sku="A001" name="Java Web 开发从入门到实战" price="69.80" quantity="2"/>
+        <item sku="B002" name="机械键盘" price="399.00" quantity="1"/>
+    </items>
+</order>
 ```
 
-两处的 servlet-name 必须一模一样，这是最容易丢分的地方。
+声明在第一行；只能有一个根元素；属性值加引号；注释不能写在声明前面。
 
-**题 7** 用注解完成同样的映射。
-
-```java
-@WebServlet(name = "loginServlet", urlPatterns = "/login")
-public class LoginServlet extends HttpServlet { ... }
-```
-
-**题 8** 补全“登录成功跳个人中心、失败回登录页”的代码。
+**2. ShowtimeServlet 统计访问次数。**
 
 ```java
-if (user != null && user.getPassword().equals(password)) {
-    HttpSession session = request.getSession(true);
-    session.setAttribute("user", user);
-    response.sendRedirect(request.getContextPath() + "/userCenter");
-} else {
-    request.setAttribute("message", "登录名或密码不正确");
-    request.getRequestDispatcher("/login.jsp").forward(request, response);
+@WebServlet("/showtime")
+public class ShowtimeServlet extends HttpServlet {
+    private static int count = 0;
+
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        count++;
+        response.setContentType("text/html;charset=UTF-8");
+        response.getWriter().println("您是第 " + count + " 次访问该网页");
+    }
 }
 ```
 
-成功用重定向：进新页面、刷新不重复提交；失败用转发：要把 message 带回登录页显示。写反了就丢分。
+count 用 static，属于类，所有请求共享，所以能累加。这里只统计次数，不考虑并发；重启服务器计数归零，要长期统计才需要写文件或数据库。
 
-### 类型三：找错
+**3. 用户注册（JSP Model 2）。** 这一题只保留三个字段，和第 8 章的完整用户模块不是同一套，按题目要求取舍。
 
-**题 9**
+实体：
 
 ```java
-protected void doPost(HttpServletRequest request, HttpServletResponse response)
-        throws ServletException, IOException {
-    String name = request.getParameter("name");
-    request.setCharacterEncoding("UTF-8");
-    ...
+package bean;
+
+public class User {
+    private String name;
+    private String password;
+    private String email;
+
+    public User() { }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 }
 ```
 
-错在哪？`setCharacterEncoding` 必须在 `getParameter` 之前调用，参数一旦解析过，再设编码无效。正确顺序是先设编码再取参数。
-
-**题 10**
+DAO 用 Map 模拟数据库，换真实库时把方法体换成 JDBC：
 
 ```java
-PrintWriter out = response.getWriter();
-response.sendRedirect("success.jsp");
-out.print("ok");
+package dao;
+
+import bean.User;
+import java.util.HashMap;
+import java.util.Map;
+
+public class UserDao {
+    private static final Map<String, User> DB = new HashMap<>();
+
+    public User findByName(String name) { return DB.get(name); }
+
+    public boolean add(User user) {
+        if (DB.containsKey(user.getName())) {
+            return false;
+        }
+        DB.put(user.getName(), user);
+        return true;
+    }
+}
 ```
 
-错在哪？已经 sendRedirect 就不能再写响应体，重定向会抛 `IllegalStateException`（响应已提交）。要么重定向，要么输出，不能都做。
+控制器：
+
+```java
+@WebServlet("/register")
+public class RegisterServlet extends HttpServlet {
+    private final UserDao userDao = new UserDao();
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        String name = request.getParameter("name");
+        String password = request.getParameter("password");
+        String email = request.getParameter("email");
+
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+
+        if (name == null || name.trim().isEmpty()
+                || password == null || password.trim().isEmpty()) {
+            out.println("<p>用户名和密码不能为空</p>");
+            out.println("<a href=\"register.jsp\">返回注册</a>");
+            return;
+        }
+
+        if (userDao.findByName(name) != null) {
+            out.println("<p>用户 " + name + " 已注册</p>");
+            out.println("<a href=\"register.jsp\">返回注册</a>");
+            return;
+        }
+
+        User user = new User();
+        user.setName(name);
+        user.setPassword(password);
+        user.setEmail(email);
+
+        if (userDao.add(user)) {
+            request.setAttribute("user", user);
+            request.getRequestDispatcher("success.jsp").forward(request, response);
+        } else {
+            out.println("<p>注册失败，请重试</p>");
+        }
+    }
+}
+```
+
+页面：
+
+```jsp
+<%-- register.jsp --%>
+<form action="register" method="post">
+    用户名：<input type="text" name="name"><br>
+    密码：<input type="password" name="password"><br>
+    邮箱：<input type="text" name="email"><br>
+    <input type="submit" value="注册">
+</form>
+```
+
+```jsp
+<%-- success.jsp --%>
+<%@ page import="bean.User" %>
+<%
+    User user = (User) request.getAttribute("user");
+%>
+<h3>注册成功</h3>
+<p>用户名：<%= user.getName() %></p>
+<a href="register.jsp">继续注册</a>
+```
+
+表单 action 对应 `@WebServlet("/register")`；服务端重新校验；查重在写库之前；已注册给回注册页的链接；未注册写入后转发到成功页。
 
 ---
 
-## 高频简答
+## 第 10 章 高频简答【简答｜工具】
 
-简答 5 题 30 分，平均 6 分一题，答 3 到 5 个要点就够。下面按考点分组，括号里是必须出现的关键词。
+简答 5 题 30 分，平均 6 分一题。这一章是背诵版，每条答案按 3 到 5 个要点写，先给结论再补一句解释；想展开就回正文对应小节。
 
 **1. B/S 与 C/S 的区别。**
-
-B/S 用浏览器当客户端，不用装专用软件；应用升级只改服务器，所有用户立即生效；跨平台，有浏览器就能用。C/S 要装客户端，界面和运算能力强，但升级要逐台更新，受操作系统限制。B/S 的缺点是受浏览器能力限制、交互不如桌面程序。
+B/S 用浏览器当客户端，不用装软件，升级只改服务器；C/S 要装客户端，界面和运算能力强，但升级要逐台更新。B/S 受浏览器能力限制。
 
 **2. GET 与 POST 的区别。**
-
-参数位置（URL 可见 / 请求体不可见）、数据量（约 1KB 限制 / 基本无限制）、安全性（明文 / 相对隐蔽）、用途（查询 / 提交）、缓存与幂等（GET 可缓存可重复 / POST 一般不）。触发方式：地址栏、超链接、默认表单是 GET；`method="post"` 才是 POST。
+参数位置（URL / 请求体）、数据量（约 1KB / 基本无限制）、安全性（明文 / 相对隐蔽）、缓存（可缓存 / 一般不）、触发方式（地址栏、超链接、默认表单 / method="post"）。
 
 **3. HTTP 请求消息和响应消息的组成。**
-
-请求：请求行（方式、资源、版本）、消息头、空行、请求体。响应：状态行（版本、状态码、描述）、消息头、空行、响应体。一次交互：建连接、发请求、服务器处理、返回响应、浏览器渲染、关闭或保持连接。
+请求：请求行、消息头、空行、请求体。响应：状态行、消息头、空行、响应体。请求行写方式、资源、版本；状态行写版本、状态码、描述。
 
 **4. 常见状态码。**
-
-200 成功；301 永久重定向；302 临时重定向；404 资源不存在；500 服务器内部错误。1xx 信息、2xx 成功、3xx 重定向、4xx 客户端错误、5xx 服务器错误。
+200 成功，301 永久重定向，302 临时重定向，404 资源不存在，500 服务器内部错误。1xx 信息、2xx 成功、3xx 重定向、4xx 客户端错、5xx 服务器错。
 
 **5. Tomcat 目录的作用。**
-
 bin 脚本、conf 配置（server.xml 改端口）、lib 依赖 jar、webapps 部署目录、work 存 JSP 编译产物、logs 日志。
 
 **6. Servlet 的生命周期。**
-
-第一次请求时创建对象并调 `init()`，只一次；每次请求开一个新线程调 `service()`，由它分派到 doGet/doPost；服务器关闭时调 `destroy()`，只一次。对象常驻内存，成员变量被多线程共享，所以 Servlet 不是线程安全的。
+第一次请求创建对象并调 init，只一次；每次请求开新线程调 service，由它分派 doGet/doPost；服务器关闭调 destroy，只一次。对象常驻内存，成员变量被多线程共享，所以不是线程安全的。
 
 **7. web.xml 与 @WebServlet 的区别。**
-
-功能等价，都是把 URL 映射到 Servlet。web.xml 集中管理、改配置不用重编译、能看清全貌，但文件会变长；注解写在类上、开发快、就近维护，但分散、改完要重新编译。同一个 Servlet 不能两处都配。
+功能等价，都是 URL 映射到 Servlet。web.xml 集中管理、改配置不用重编译，但文件长；注解写在类上、开发快，但分散、改完要重编译。同一个 Servlet 不能两处都配。
 
 **8. 转发与重定向的区别。**
-
-请求次数（1 / 2）、行为方（服务器 / 浏览器）、地址栏（不变 / 变）、request 数据（保留 / 丢失）、目标范围（本应用 / 任意 URL）、效率（快 / 慢）。要带数据走用转发，要换地址或跳外部用重定向。
+请求次数（1 / 2）、行为方（服务器 / 浏览器）、地址栏（不变 / 变）、request 数据（保留 / 丢失）、目标（本应用 / 任意 URL）。要带数据用转发，要换地址或跳外部用重定向。
 
 **9. Cookie 与 Session 的区别。**
-
-存储位置（客户端 / 服务器）、内容（字符串 / 任意对象）、大小（约 4KB / 受内存限制）、安全（明文可改 / 只暴露 ID）、生命周期（MaxAge 决定 / 会话超时或 invalidate）、跨应用（同域可共享 / 每应用独立）。Session 靠 Cookie 里的 JSESSIONID 找到服务器端对象。
+存储位置（客户端 / 服务器）、内容（字符串 / 任意对象）、大小（约 4KB / 受内存限制）、安全（明文 / 只暴露 ID）、生命周期（MaxAge / 超时或 invalidate）、跨应用（同域共享 / 每应用独立）。
 
 **10. Cookie 的创建、读取、删除。**
-
-创建 `new Cookie(name, value)` 后 `response.addCookie`；读取 `request.getCookies()` 得数组，按 `getName()` 找；删除要同名同路径、`setMaxAge(0)` 再 addCookie。MaxAge 正数存硬盘、负数存内存、0 删除。
+new Cookie 后 addCookie；getCookies 得数组按 getName 找；删除要同名同路径、setMaxAge(0)。MaxAge 正数存硬盘、负数存内存、0 删除。
 
 **11. Session 什么时候失效。**
-
-调 `invalidate()`；空闲超过 `setMaxInactiveInterval` 或 web.xml 的 session-timeout；浏览器关闭后不再携带原 JSESSIONID（服务器端对象要等超时才回收）。
+调用 invalidate；空闲超过 setMaxInactiveInterval 或 web.xml 的 session-timeout；浏览器关闭后不再带原 JSESSIONID，服务器端对象等超时回收。
 
 **12. JSP 的四种基本元素。**
-
 HTML 标记、JSP 注释、Java 脚本元素（声明、程序片、表达式）、JSP 标记（指令、动作、自定义）。
 
 **13. 声明与程序片的区别。**
-
-声明 `<%! %>` 翻译成 Servlet 类的成员变量/方法，所有用户共享，服务器关闭才释放；程序片 `<% %>` 翻译进 `_jspService()` 方法，是局部变量，每个请求的线程各一份。
+声明翻译成类的成员变量/方法，所有用户共享，服务器关闭才释放；程序片翻译进 _jspService()，是局部变量，每个请求的线程各一份。
 
 **14. include 指令与 include 动作的区别。**
-
-指令是编译期静态嵌入，先包含后处理，两个文件合成一个再翻译，contentType 必须一致；动作是运行期动态调用，先处理后包含，各自编译，contentType 可不同。指令快，动作用在内容随请求变化的地方。
+指令编译期静态嵌入，两个文件合成一个再翻译，contentType 必须一致；动作运行期动态调用，各自编译，contentType 可不同。指令快，动作用在内容随请求变化的地方。
 
 **15. JavaBean 的规范。**
-
-有包名；属性私有；每个属性提供 public 的 getXxx/setXxx（boolean 可用 isXxx）；方法 public；有构造方法时必须提供无参构造。
+有包名；属性私有；public 的 getXxx/setXxx（boolean 可用 isXxx）；方法 public；有构造方法时提供无参构造。
 
 **16. MVC 三角色。**
-
-Model 存数据、做业务（JavaBean + 业务类）；View 提交数据、显示数据（JSP）；Controller 接收请求、决定调用哪个模型、把结果交给哪个视图（Servlet）。Servlet 处理完把实体放进 request，forward 给 JSP，JSP 用 useBean 取。
+Model 存数据、做业务；View 提交数据、显示数据；Controller 接收请求、决定调用哪个模型、把结果交给哪个视图。Servlet 处理完把实体放进 request，forward 给 JSP，JSP 用 useBean 取。
 
 **17. Filter 的作用与接口方法。**
-
-在请求到达 Servlet 之前、响应发出之前做统一处理：编码、权限、日志、敏感词。实现 Filter 接口，`init` 初始化一次，`doFilter` 每次请求调用、调 `chain.doFilter` 放行，`destroy` 销毁一次。
+在请求到达 Servlet 之前、响应发出之前做统一处理：编码、权限、日志、敏感词。实现 Filter 接口，init 一次，doFilter 每次请求、调 chain.doFilter 放行，destroy 一次。
 
 **18. Ajax 是什么，核心是什么。**
-
-Ajax 是异步 JavaScript 和 XML，一种不刷新页面就能与服务器通信、局部更新页面的技术。Ajax 靠 `XMLHttpRequest` 对象工作。`open` 准备请求，`send` 发送，`onreadystatechange` 监听，`readyState=4` 且 `status=200` 时用 `responseText` 取数据。
+Ajax 是异步 JavaScript 和 XML，不刷新页面就能和服务器通信、局部更新。核心是 XMLHttpRequest：open 准备、send 发送、onreadystatechange 监听、readyState=4 且 status=200 时用 responseText 取数据。
 
 **19. PreparedStatement 与 Statement 的区别。**
-
-PreparedStatement 用 `?` 占位、预编译，参数由驱动转义，能防 SQL 注入；可重复执行、效率更高；代码里不用拼接引号，可读性好。Statement 拼字符串，有注入风险。
+PreparedStatement 用 ? 占位、预编译，参数由驱动转义，能防 SQL 注入；可重复执行、效率高。Statement 拼字符串，有注入风险。
 
 **20. 中文乱码怎么解决。**
-
-POST：取参数前 `request.setCharacterEncoding("UTF-8")`，或统一用过滤器。GET：在 server.xml 的 Connector 上加 `URIEncoding="UTF-8"`。响应：`response.setContentType("text/html;charset=UTF-8")`。JSP 文件本身：`pageEncoding="UTF-8"`。
+POST：取参数前 setCharacterEncoding("UTF-8")，或统一用过滤器。GET：老版本 Tomcat 在 Connector 上加 URIEncoding，Tomcat 8 以后默认 UTF-8。响应：setContentType 指定 charset。JSP 文件：pageEncoding。
 
 ---
 
-## 数字与口诀
+## 附录 A 术语表
 
-| 项目 | 数值 |
+| 术语 | 一句话解释 |
 | --- | --- |
-| HTTP 默认端口 | 80 |
-| HTTPS 默认端口 | 443 |
-| Tomcat 默认端口 | 8080 |
-| Tomcat 默认会话超时 | 30 分钟 |
-| Cookie 单个大小 | 约 4KB |
-| GET 传输上限 | 约 1KB |
-| JSP 内置对象 | 9 个 |
-| 作用域 | 4 个：page、request、session、application |
-| Servlet 生命周期方法 | 3 个：init、service、destroy |
-| Filter 接口方法 | 3 个：init、doFilter、destroy |
-| AJAX readyState 完成值 | 4 |
-| HTTP 成功状态码 | 200 |
+| B/S | 浏览器/服务器，客户端是浏览器 |
+| URL | 统一资源定位符，协议、主机、端口、路径 |
+| HTTP | 浏览器和服务器之间传数据的协议 |
+| 请求行 | 请求消息第一行，方式、资源、版本 |
+| 状态码 | 响应结果的三位数字，200、404、500 |
+| Servlet | 服务器端 Java 程序，处理请求返回响应 |
+| 容器 | 运行 Servlet 和 JSP 的软件，这里指 Tomcat |
+| 部署 | 把 URL 和 Servlet 类对应起来 |
+| 生命周期 | init 一次、service 每次、destroy 一次 |
+| 转发 | 服务器内部把请求交给另一个资源，一次请求 |
+| 重定向 | 服务器让浏览器重新请求新地址，两次请求 |
+| Cookie | 存在浏览器的小段文本 |
+| Session | 存在服务器的会话对象，靠 JSESSIONID 找 |
+| 域 | 数据存放的范围：page、request、session、application |
+| MVC | 模型、视图、控制器 |
+| 过滤器 | 请求到达 Servlet 前、响应发出前的一道处理 |
+| Ajax | 不刷新页面和服务器通信的技术 |
 
-口诀：
+## 附录 B 内容索引
 
-- 端口：八十网页，四四三加密，八零八零找 Tomcat。
-- 生命周期：一次 init，次次 service，最后一次 destroy。
-- 转发重定向：一转一请求，一重两请求；转发地址不变，重定向地址变。
-- 域的大小：page < request < session < application。
-- Cookie 三档：正数硬盘、负数内存、零删除。
-- MVC：JSP 看，Servlet 管，JavaBean 算。
-
----
-
-## 附：实验二速查
-
-| 功能 | URL | 处理的 Servlet | 成功去向 | 失败去向 |
-| --- | --- | --- | --- | --- |
-| 注册 | /register | RegisterServlet | forward registerSuccess.jsp | forward error.jsp |
-| 登录 | /login | LoginServlet | redirect /userCenter | forward error.jsp |
-| 个人中心 | /userCenter | UserCenterServlet | forward userCenter.jsp | redirect /login |
-| 更新资料 | /updateUser | UpdateUserServlet | redirect /userCenter | forward error.jsp |
-| 注销 | /logout | LogoutServlet | redirect login.jsp?logout=1 | 无 |
-| 静态页面 | login.jsp、register.jsp、index.jsp | 无 | 无 | 无 |
-
-三个固定值：session 里存用户的 key 是 `user`，记住用户名的 Cookie 名是 `rememberUser`（7 天），web.xml 里的 `session-timeout` 是 30 分钟。
+| 内容 | 章节 | 复习标签 |
+| --- | --- | --- |
+| B/S、URL、静态动态资源 | 0.1 | 选择 |
+| 请求/响应报文、状态码 | 1.1–1.3 | 选择、简答 |
+| GET 与 POST | 1.4 | 选择、简答 |
+| Tomcat 目录、部署 | 1.5 | 选择、简答 |
+| JSP 四种元素 | 2.3 | 选择、简答 |
+| 程序片与声明 | 2.5–2.6 | 分析 |
+| include 指令与动作 | 2.9–2.10 | 选择、分析 |
+| request 取参数、存数据 | 3.2 | 分析、设计 |
+| session 存取 | 3.4 | 分析、设计 |
+| 四种作用域 | 3.5 | 选择、简答 |
+| JavaBean 规范 | 4.2 | 选择、简答 |
+| useBean、get/setProperty | 4.4–4.6 | 分析 |
+| Servlet 部署 | 5.3–5.4 | 简答 |
+| 生命周期 | 5.5 | 分析、简答 |
+| 转发与重定向 | 5.8 | 简答、设计 |
+| Cookie 与 Session | 5.9–5.11 | 简答、设计 |
+| MVC | 5.12 | 简答、设计 |
+| Filter | 第 6 章 | 选择 |
+| Ajax | 第 7 章 | 选择 |
+| 用户模块设计 | 第 8 章 | 设计 |

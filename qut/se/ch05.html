@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>总体设计 · 课件对照</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2ea;color:#1a1815;line-height:1.85;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+a{color:#8a4b16}
+header{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2dccd}
+.bar{max-width:1880px;margin:0 auto;padding:9px 26px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{font-weight:400;color:#7b7365;margin-left:8px;font-size:12px}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#5a5348;text-decoration:none;padding:4px 11px;border-radius:999px}
+.nav a:hover{background:#e6e0d1;color:#1a1815}
+#prog{position:fixed;top:0;left:0;height:2px;background:#b4622a;width:0;z-index:60}
+
+.hero{max-width:1880px;margin:0 auto;padding:52px 26px 8px}
+.hero h1{font-size:clamp(28px,3vw,40px);margin:0 0 10px;line-height:1.3;
+  font-family:"Songti SC","SimSun",serif;font-weight:700}
+.hero .sub{margin:0;color:#7b7365;font-size:14px}
+.intro{max-width:76ch;margin:26px 0 0;font-size:16.5px;line-height:1.95;color:#2c2820}
+.intro p{margin:0 0 14px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 4px;max-width:1100px}
+.map .m{background:#fffdf8;border:1px solid #e5dfd1;border-radius:8px;padding:12px 14px;font-size:14px;color:#4a443a;line-height:1.7}
+.map .m b{display:block;color:#2b3a6b;font-size:13.5px;margin-bottom:3px}
+
+h2.sec{max-width:1880px;margin:0 auto;padding:42px 26px 2px;font-size:13px;letter-spacing:.12em;color:#9a7a52;
+  font-weight:600;display:flex;align-items:center;gap:14px}
+h2.sec::after{content:"";flex:1;height:1px;background:#ded7c7}
+h2.sec span{font-size:20px;letter-spacing:0;color:#241f16;font-family:"Songti SC","SimSun",serif}
+
+.row{max-width:1880px;margin:0 auto;padding:34px 26px;
+  display:grid;grid-template-columns:minmax(0,31%) minmax(0,31%) minmax(0,1fr);
+  gap:clamp(20px,2.2vw,42px);align-items:start;border-top:1px dashed #e0d9c9;scroll-margin-top:62px}
+
+/* 左：课件原文 */
+.slide{background:#fffdf8;border:1px solid #e5dfd1;border-radius:10px;padding:18px 20px;
+  box-shadow:0 14px 32px -26px rgba(60,45,20,.55);font-size:14.5px;line-height:1.75}
+.tag{font-size:11.5px;letter-spacing:.08em;color:#a99c85}
+.slide h4{font-size:15.5px;margin:3px 0 12px;color:#2b3a6b;font-weight:700;line-height:1.4}
+.slide ol,.slide ul{margin:0;padding-left:1.3em}
+.slide li{margin-bottom:8px}
+.slide li:last-child{margin-bottom:0}
+.slide li b{font-weight:600}
+.slide li p{margin:4px 0 0;color:#3d372d;font-size:14px}
+.lq{border-left:2px solid #e2a97a;padding:2px 0 2px 11px;margin:0 0 10px;color:#3d372d;font-size:14px}
+.lnote{background:#f8f3e8;border-radius:6px;padding:8px 11px;font-size:13.5px;color:#4a443a;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#8b8373;text-align:center;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:#8b7a5f;white-space:nowrap}
+.kv dd{margin:0}
+
+/* 中：逐条解释 */
+.note{font-size:15px}
+.note h3{font-size:16.5px;margin:0 0 10px;line-height:1.45;font-weight:700;
+  font-family:"Songti SC","SimSun",serif;color:#241f16}
+.note p{margin:0 0 12px;color:#332e26}
+.note p:last-child{margin-bottom:0}
+.note .lead{color:#5f584b}
+.note .pt{border-left:2px solid #e8dcc4;padding:0 0 0 11px;margin:0 0 11px;color:#332e26}
+.note .pt b{display:block;color:#8a4b16;font-weight:600;font-size:13.5px;line-height:1.55;margin-bottom:1px}
+
+/* 右：博客 */
+.blog{font-size:15.5px;line-height:2.0;color:#2c2820;max-width:64ch}
+.blog p{margin:0 0 14px}
+.blog p:first-child::first-letter{font-size:1.05em}
+.blog em{font-style:normal;background:linear-gradient(transparent 62%,#ffe3b0 62%);padding:0 .1em}
+
+.tbl-wrap{overflow-x:auto;margin:8px 0 20px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+table.cmp th,table.cmp td{border-bottom:1px solid #e3ddd0;padding:9px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#efe9dc;font-weight:600;color:#4a443a;font-size:13px}
+table.cmp td:first-child{white-space:nowrap;color:#1a1815;font-weight:600}
+
+footer{max-width:1880px;margin:36px auto 70px;padding:24px 26px;border-top:1px dashed #ded7c7;
+  color:#8b8373;font-size:13.5px}
+
+@media (max-width:1180px){
+  .row{grid-template-columns:1fr;gap:16px}
+  .bar{padding:8px 16px}
+  .nav{display:none}
+  .hero,.row,h2.sec,footer{padding-left:16px;padding-right:16px}
+  .map{grid-template-columns:1fr}
+}
+@media print{
+  header,#prog{display:none}
+  .row{page-break-inside:avoid;grid-template-columns:29% 31% 1fr}
+  body{background:#fff}
+}
+
+.mobile-tip{display:none}
+@media (max-width:1179px){
+.mobile-tip{display:block;margin:0 0 18px;padding:10px 14px;border-left:2px solid #c98a4b;
+background:rgba(201,138,75,.08);font-size:14px;line-height:1.7}
+}
+.chnav{margin:44px auto 0;padding:18px 0 0;border-top:1px dashed #ded7c7;font-size:14px;line-height:2.2}
+.chnav b{display:block;font-size:13px;color:#8b8373;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.chnav a{display:inline-block;margin:0 10px 6px 0;padding:2px 10px;border:1px solid #e0d9c9;border-radius:999px;
+color:#4a443a;text-decoration:none}
+.chnav a:hover{border-color:#c9a06a;color:#8a4b16}
+.chnav a.cur{border-color:#c9a06a;color:#8a4b16;font-weight:600}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="bar">
+  <div class="brand"><a class="brand" href="/" style="color:inherit;text-decoration:none">← 返回博客<small>第 5 章 总体设计</small></a></div>
+  <nav class="nav"><a href="#u1">设计过程</a><a href="#u3">设计原理</a><a href="#u5">启发规则</a><a href="#u12">小结</a></nav>
+</div></header>
+
+<section class="hero">
+  <p class="mobile-tip">这一页是三栏对照，手机上会自动堆成一列，读起来很挤。建议在电脑上打开。</p><h1>第 5 章　总体设计</h1>
+  <p class="sub">左栏课件原文，中栏逐条解释，右栏讲解。</p>
+  <div class="intro">
+    <p>需求规格说明交上来，功能列了几十条，每一条看着都对，可是离能写代码还差一大截。你得先决定这个系统分成哪几块、块和块之间谁调用谁、数据从哪儿进来又从哪儿出去，这些定完了才有办法把活分下去。</p>
+    <p>最容易出问题的地方是想得太少就动手，谁先写代码谁就顺手把结构定了，等模块长到几千行，想改也改不动。另一种常见情形是方案只想了自己最熟的那一种，评审时被问一句为什么不用现成的中间件，就答不上来。</p>
+    <p>这一章给的是做这件事的顺序和判断标准，先把候选方案摆出来比较，再定结构，结构好不好用模块的独立性去衡量，最后拿几条从项目里攒下来的规则过一遍。</p>
+    <p>详细设计要进到模块内部，讲每个模块的算法和数据结构，这里停在模块边界上，只回答系统由哪些模块组成以及它们之间的关系。</p>
+  </div>
+  <div class="map">
+    <div class="m"><b>5.1 设计过程</b>总体设计分几个阶段、走哪九步</div>
+    <div class="m"><b>5.2 设计原理</b>模块化为什么有用，独立性用什么量</div>
+    <div class="m"><b>5.3 启发规则</b>七条经验，用来检查画好的结构</div>
+    <div class="m"><b>本章小结</b>这一章要带走哪几句话</div>
+  </div>
+</section>
+
+<h2 class="sec"><span>5.1 设计过程</span></h2>
+
+<section class="row" id="u1">
+  <div class="slide">
+    <div class="tag">5.1　设计过程</div>
+    <h4>总体设计的两个阶段</h4>
+    <p class="lq">总体设计过程通常由两个主要阶段组成：系统设计阶段，确定系统的具体实现方案；结构设计阶段，确定软件结构。</p>
+    <dl class="kv">
+      <dt>系统设计阶段</dt><dd>确定系统的具体实现方案</dd>
+      <dt>结构设计阶段</dt><dd>确定软件结构</dd>
+    </dl>
+  </div>
+  <div class="note">
+    <h3>先定方案，再定结构</h3>
+    <p class="pt"><b>总体设计</b>夹在需求分析和详细设计之间，交出来的是一份说明系统由哪些部分组成、部分之间怎么连接的设计文档，还不到能照着写代码的程度。需求里“系统要能承受开学选课”这类话，要在这一步落到具体的软硬件配置和模块划分上，后面每个模块的内部实现才有边界可依。它和详细设计的分界就在模块边界上，跨过边界往里写算法，就属于下一章的事。</p>
+    <p class="pt"><b>系统设计阶段</b>定的是这套系统拿什么实现，包括硬件怎么配、软件跑在什么平台上、跟外部系统通过什么接口交换数据、数据放在哪种数据库里。判断方案是否定完，看需求里每一条功能和每一条性能约束是不是都能在这套配置上找到落点，找不到就说明还缺一块，这时候往下画结构，缺的那块会被临时塞进某个模块里。</p>
+    <p class="pt"><b>结构设计阶段</b>把要做的功能拆成一个个模块，再定下谁调用谁、调用时传什么数据。它只处理模块的外部关系，模块里面用什么算法、用哪种数据结构，留给详细设计处理，两者混在一起写，结构图会变成代码的草稿，评审时反而看不出整体的形状。</p>
+    <p class="pt"><b>先后次序</b>方案定不下来，结构就没有比较的基准，因为同一批功能在自建机房和云平台上拆出来的模块并不一样，自建要多出机房和备份相关的模块，用云则多出计费和弹性伸缩的接口。如果反过来先画结构再补方案，最常见的后果是结构图上多出一批只为适配某种技术而设的模块，方案一换全部作废。</p>
+  </div>
+  <div class="blog">
+    <p>需求规格说明写完，纸面上写着系统要做什么，可这些东西跑在哪儿、跟谁对接、数据放在哪里还全是空白，总体设计第一步就是把这些空白填上。学校已经有统一身份认证和教务数据库的话，方案大致绕不开它们，接口怎么调、权限怎么同步得先谈定；如果决定单独部署一套，那么备份、并发和运维都得自己扛，模块的划分也会跟着变。</p>
+    <p>最常见的失手是方案只摆了一种，团队照着最熟的做法一路做下去，等到发现选课高峰要承受全校同时刷新，原来那套按批处理设计的结构根本顶不住，前面画的模块图只能重来。所以开头宁可把两三种做法并排写出来，各自标上要付的代价，挑的时候才有得挑，这几天买的是后面不返工。</p>
+  </div>
+</section>
+
+<section class="row" id="u2">
+  <div class="slide">
+    <div class="tag">5.1　设计过程</div>
+    <h4>总体设计的九个步骤</h4>
+    <p class="lq">典型的总体设计过程包括下述 9 个步骤：</p>
+    <dl class="kv">
+      <dt>系统设计</dt>
+      <dd><ol>
+        <li>设想供选择的方案。</li>
+        <li>选取合理的方案</li>
+        <li>推荐最佳方案</li>
+      </ol></dd>
+      <dt>结构设计</dt>
+      <dd><ol start="4">
+        <li>功能分解</li>
+        <li>设计软件结构</li>
+        <li>设计数据库</li>
+        <li>制定测试计划</li>
+        <li>书写文档</li>
+        <li>审查和复审</li>
+      </ol></dd>
+    </dl>
+  </div>
+  <div class="note">
+    <h3>九步各做什么</h3>
+    <p class="pt"><b>前三步：设想、选取、推荐</b>先把能想到的实现办法都摆出来，这一步不评判，评判早了会把不熟悉的方案提前筛掉。然后按成本、工期、技术风险筛掉明显走不通的，剩下的做粗略比较。最后挑一个推荐给评审，并且写明为什么挑它，理由写不出来，通常说明前面其实没比过。</p>
+    <p class="pt"><b>功能分解</b>从数据流图出发，把系统要干的事一层层拆成子功能，拆到每个叶子功能一个人能在一页纸里实现为止。拆得太粗，模块划分无从下手；拆得太细，后面会得到一堆只有几行代码的模块，接口的开销超过代码本身。</p>
+    <p class="pt"><b>设计软件结构</b>给每项子功能安排模块，定下调用关系和模块之间传递的数据。它和功能分解看的是同一件事的两面，分解回答系统有哪些功能，结构回答这些功能由哪个模块承担、谁调用谁，前者是一张清单，后者是一张图。</p>
+    <p class="pt"><b>设计数据库</b>定下数据怎么组织、存在哪里、表与表之间什么关系。这一步经常被推到编码前才做，可模块接口里传的数据格式依赖它，库表一改，接口跟着改，所以它要和结构设计一起完成。</p>
+    <p class="pt"><b>制定测试计划</b>结构刚定下来就写清楚要验哪些接口、哪些路径，因为这时候设计者的意图还在，知道哪几处最容易出错。拖到编码结束再补，写出来的往往只剩一句按需求测试。</p>
+    <p class="pt"><b>书写文档与审查复审</b>文档要把方案、结构、接口写到下一个阶段的人能直接读，复审则是组织人对着这份文档找问题。这两步放在最后，是因为它们整理的就是前七步的产出，前面做得虚，文档只能把口号再抄一遍。</p>
+  </div>
+  <div class="blog">
+    <p>九步里前三步干的是同一件事的不同阶段，先把能想到的做法摊开，再按代价筛掉走不通的，最后留一个并写明理由。团队常见的走法是把候选方案摆出来之后只留一份交给评审，评审的人看不到被否掉的那些，也就没法判断这个选择在当时条件下是不是最好的，所以推荐方案这一步要求写理由，理由写不出来，说明前面其实没比过。</p>
+    <p>结构定下来之后紧接着写测试计划，是因为这时候每个接口的输入输出刚设计完，哪几处容易出错心里有数，等文档写完、人散了再补，写出来的只是一句按需求测试，验收时谁也说不清该验哪些路径。文档和复审排在最后，是因为它们要写的内容就是前面几步的产出，前面没做实，后面只能把空话抄一遍。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>5.2 设计原理</span></h2>
+
+<section class="row" id="u3">
+  <div class="slide">
+    <div class="tag">5.2.1　模块化</div>
+    <h4>模块化的优点</h4>
+    <ul>
+      <li>采用模块化原理可以使<b>软件结构清晰</b>，不仅容易设计也容易阅读和理解。</li>
+      <li>模块化使软件容易测试和调试，因而有助提高软件的可靠性。</li>
+      <li>模块化能提高软件的可修改性。</li>
+      <li>模块化也有助于软件开发工程的组织管理，一个复杂的大型程序可以由许多程序员分工编写不同的模块，并且可以进一步分配技术熟练的程序员编写困难的模块。</li>
+    </ul>
+    <div class="lnote">虽然目前还不能精确地决定 M 的数值，但是在考虑模块化的时候总成本曲线确实是有用的指南。在第六章和 5.3 节讲解。</div>
+  </div>
+  <div class="note">
+    <h3>把程序切成模块</h3>
+    <p class="pt"><b>模块</b>有名字、有接口、能单独编写也能单独测试的一段程序。判断一段代码算不算模块，看能不能在不读别处代码的情况下说清它做什么、要什么、给出什么，说不清就说明它和周围还缠在一起。</p>
+    <p class="pt"><b>四样好处</b>结构清晰、容易测试、可修改、便于分工，说到底是一件事，把一次要理解的量从整个系统缩到一块。改一处不必通读全篇，出错时范围限定在这一块，不同的人也能同时写不同的模块，困难的交给熟手。</p>
+    <p class="pt"><b>代价</b>模块之间要定接口、要写调用、要联调，这些都是原来看不见的开销。所以模块化有个度，切得太碎，接口和装配的功夫会超过写代码本身，一个两百行的功能拆成二十个模块，读的人要在二十处之间跳。</p>
+    <p class="pt"><b>总成本曲线</b>横轴是模块数，纵轴是开发总成本，两头高中间低，最低点对应的模块数记作 M。M 的具体数值算不出来，这条曲线只能当方向用，它说明的是过度模块化和模块化不足一样费钱。</p>
+  </div>
+  <div class="blog">
+    <p>一个程序从头到尾写在一个文件里，最早那阵子改起来最快，因为不用想接口，变量伸手就能拿到。等到第二个人接手，改一句提示语要先把整个文件读一遍，读完还不确定别处有没有依赖这句话的格式，这种时候才知道当初省下的接口设计，后来都要连本带利还回去。</p>
+    <p>切成模块之后，改动的范围被接口挡在模块内部，测试也能单跑一块，谁负责哪块、哪块出了毛病都能直接定位。切得太碎同样有代价，一个本来一口气能写完的功能拆成十几个模块，每块只剩几行，调用的跳转和数据传递反而成了主要开销，把这些成本加起来画成一条曲线，两头高中间低，最低点记作 M，可 M 到底是几，没人算得出来，只能当作方向。</p>
+  </div>
+</section>
+
+<section class="row" id="u4">
+  <div class="slide">
+    <div class="tag">5.2.5　模块独立</div>
+    <h4>模块独立</h4>
+    <p class="lq">模块的独立性很重要，因为</p>
+    <ol>
+      <li>有效的模块化（即具有独立的模块）的软件比较容易开发出来。</li>
+      <li>独立的模块比较容易测试和维护。</li>
+    </ol>
+    <p style="margin:10px 0 0">模块的独立程度可以由两个定性标准度量，这两个标准分别称为<b>内聚和耦合</b>。</p>
+  </div>
+  <div class="note">
+    <h3>内聚与耦合</h3>
+    <p class="pt"><b>模块独立</b>一个模块能单独看懂、单独改动、单独测试，改动不外溢到别处。判据很直接，改这个模块时要不要同时改别的模块，要就说明独立性不够，它和模块大小没有必然关系，一个三百行的模块也可能很独立。</p>
+    <p class="pt"><b>内聚</b>模块内部各部分为同一件事服务的程度，从偶然凑在一起到只做一件事，分成七级，功能内聚最高。一个模块里既有日期格式化又有权限判断，两部分各自变化，属于偶然内聚，改哪一半都要重测另一半。内聚低的模块连名字都不好起，一句话说不清它到底管什么。</p>
+    <p class="pt"><b>耦合</b>两个模块之间联系的程度，从只通过参数传数据到直接读写对方的内部，也分七级，内容耦合最差。数据耦合只传必要的参数，公共耦合共用一个全局变量，后者在任何一边改动时都会同时牵动两边。耦合高的两个模块，测试时只能一起跑，出了问题也说不清该算在谁身上。</p>
+    <p class="pt"><b>两者的关系</b>内聚和耦合是同一件事的两面，把模块里不相干的部分分出去，内聚升上去，耦合自然降下来。检查时先看耦合，因为耦合高的地方改动影响范围量不出来，也最容易在集成的时候爆出问题。</p>
+  </div>
+  <div class="blog">
+    <p>改一个字段名，编译报出一串错误，散在好几个文件里，这种场面说明模块之间的牵连已经多到改不动了。衡量牵连有两个方向，一个看模块内部几件事是不是为同一个目的服务，叫内聚，一个看两个模块之间要交换多少东西、以什么方式交换，叫耦合。</p>
+    <p>一个工具模块里同时塞着日期格式化和权限判断，被很多地方调用，改日期格式要连带重测那些调用处，这是内聚低带来的麻烦；两个模块共用一个全局变量，任何一边改，另一边都跟着抖，测试时也没法把它们分开跑，这是耦合高。判断先看耦合，因为耦合高的地方，一次改动的影响范围量不出来，等集成的时候才集中爆出来。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>5.3 启发规则</span></h2>
+
+<section class="row" id="u5">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>改进软件结构</h4>
+    <p class="lq">人们在开发计算机软件的长期实践中积累了丰富的经验，总结这些经验得出了一些启发式规则。</p>
+    <p><b>1. 改进软件结构提高模块独立性</b></p>
+    <p>设计出软件的初步结构以后，应该审查分析这个结构，通过模块分解或合并，力求降低耦合提高内聚。</p>
+  </div>
+  <div class="note">
+    <h3>启发规则是什么</h3>
+    <p class="pt"><b>性质</b>从大量项目里归纳出来的做法，多数场合有效，碰到具体情况要自己判断，不能当法规执行。它和原理的区别在约束力，模块独立是必须达到的目标，这些规则是达到目标的常用手段。所以评审时引用规则要给出理由，理由对不上，就该按项目情况调整。</p>
+    <p class="pt"><b>规则 1</b>初步结构画完要再审一遍，通过分解或合并把独立性不够的地方改掉。审的时候看模块之间有没有不必要的牵连，每个模块本身写得工不工整倒是其次。</p>
+    <p class="pt"><b>分解</b>一个模块承担了几件互不相干的事，就把它拆开。判据是这几件事会不会各自变化，登录方式要跟认证系统走，日志格式要跟排查需求走，两者变化的原因不同，放在一起就会互相拖累。</p>
+    <p class="pt"><b>合并</b>两个模块总是一起改、彼此传递的数据比它们各自处理的数据还多，就并成一个。拆得过头时，调用方要按固定顺序调好几次才能完成原来一次动作，这种顺序本身就是隐藏的耦合。</p>
+    <p class="pt"><b>判断标准</b>改完以后耦合降下来、内聚升上去，才算改对了。如果拆完调用链变长、参数变多，说明只是把耦合从模块内部搬到了接口上。</p>
+  </div>
+  <div class="blog">
+    <p>结构图画完只能算草稿，因为画的时候人想的是功能有没有地方放，很少想这一块以后会不会一起改。一个模块同时管登录、发邮件和写日志，三件事的变化节奏完全不同，登录要跟着认证方式改，日志要跟着排查需求改，放在一起的结果是动任何一件都得重测另外两件。</p>
+    <p>拆的时候容易过头，把一个模块拆成七八个小块，接口从几个涨到十几个，调用方要按顺序调好几次才能完成原来一次的动作。规则之间会打架，拆到这个程度就得比哪一头的代价更大，判断的落点是耦合有没有真的降下来，如果拆完调用方要记的顺序更多了，那就是白拆。</p>
+  </div>
+</section>
+
+<section class="row" id="u6">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>模块规模</h4>
+    <p><b>2. 模块规模应该适中</b></p>
+    <p>一个模块的规模不应过大，最好能写在一页纸内（通常不超过 60 行语句）。</p>
+  </div>
+  <div class="note">
+    <h3>一页纸的规模</h3>
+    <p class="pt"><b>规则 2</b>单个模块不要做得太大，一页纸能写下为宜，教材给的经验值是不超过 60 行语句。这个数是给人读的尺度，跟编译器和语言的限制没有关系。</p>
+    <p class="pt"><b>理由</b>一屏能看完，读的人不用靠记忆把上下文接起来。模块超过一屏，读到后半段时前面的变量和分支条件已经记不全，出错的地方往往就在这种遗忘的缝隙里。</p>
+    <p class="pt"><b>另一头</b>拆得过头以后，一处功能要连跳几次才看得完整，读的人反而更累。一段本来连续的判断被切成四个小函数，读的人要在四处之间来回找上下文，省下来的行数又变成了跳转的成本。</p>
+    <p class="pt"><b>怎么用</b>60 行是提示，不是硬指标，判断规模是否合适还要看这个模块是不是只做一件事。一件事写了八十行，值得拆；四件不相干的事各写十行，更该拆。</p>
+  </div>
+  <div class="blog">
+    <p>打开一个几百行的模块，滚动条拉好几屏才到底，评审的时候没人愿意从头读到尾，问题就藏在中间那段谁也没细看的地方。把规模压到一页纸以内，大约 60 行语句，读的人一次能看全，改的时候也容易判断影响范围。</p>
+    <p>一页纸这个尺度来自人的阅读习惯，超过一屏，读的人就得靠记忆把上下文接上，一个函数跨三屏，读到后面的变量时早忘了前面那个是干什么的，而这种遗忘正是缺陷藏身的地方。往下拆也有个限度，为了凑行数把一段连续的逻辑切成好几个小函数，读的人反而要在几个地方之间来回跳。</p>
+  </div>
+</section>
+
+<section class="row" id="u7">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>深度、宽度、扇出与扇入</h4>
+    <p><b>3. 深度、宽度、扇出和扇入都应适当</b></p>
+    <dl class="kv">
+      <dt>深度</dt><dd>软件结构中控制的层数</dd>
+      <dt>宽度</dt><dd>软件结构内同一个层次上的模块总数的最大值</dd>
+      <dt>扇出</dt><dd>一个模块直接控制（调用）的模块数目</dd>
+      <dt>扇入</dt><dd>一个模块被多少个上级模块直接调用的数目</dd>
+    </dl>
+  </div>
+  <div class="note">
+    <h3>四个形状指标</h3>
+    <p class="pt"><b>深度</b>结构从上到下有几层，数的是调用链的长度。层数多意味着一次请求要穿过整条链才落到真正干活的地方，中间每一层都在转发参数。</p>
+    <p class="pt"><b>宽度</b>同一层里模块数的最大值。宽度大说明这一层铺得开，通常是功能在同一个抽象层次上被平行拆开，管理起来比深度大的结构容易。</p>
+    <p class="pt"><b>扇出</b>一个模块直接调用几个下属，经验上三到四个比较合适，超过七八个就该怀疑这个模块管得太宽。扇出大，接口和测试用例会跟着膨胀，每个下属都要单独准备输入。</p>
+    <p class="pt"><b>扇入</b>一个模块被多少个上级直接调用，数的是它的共享程度。扇入高说明它是公共模块，应该做得更通用、更稳定，因为改一次全体受益，改错一次也是全体受害。</p>
+    <p class="pt"><b>四个量的用法</b>都没有标准值，要合起来看形状，常见的好形状是上层扇出大、下层扇入大、中间收窄。四个数里任何一个明显偏离，都该回到结构图上找原因。</p>
+  </div>
+  <div class="blog">
+    <p>拿到一张结构图，先看形状，层数多不多，某一层是不是特别宽，有没有哪个模块上下都连着很多线。这四个量分别叫深度、宽度、扇出和扇入，都是数出来的，数完能看出结构是胖是瘦，也大概能猜到哪一处将来会疼。</p>
+    <p>层数一多，一次请求要穿过整条链才落到真正干活的地方，中间每层都在转发参数，调试时断点要打一路；扇出太大，一个模块的接口和测试用例会膨胀到没法维护，因为每个下属都要单独准备输入。反过来，扇入高的公共模块要多花时间测透，它稳了，上面一串模块都跟着稳。</p>
+  </div>
+</section>
+
+<section class="row" id="u8">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>作用域与控制域</h4>
+    <p><b>4. 模块的作用域应该在控制域之内</b></p>
+    <dl class="kv">
+      <dt>作用域</dt><dd>受该模块内一个判定影响的所有模块的集合。</dd>
+      <dt>控制域</dt><dd>模块本身以及所有直接或间接从属于它的模块的集合。</dd>
+    </dl>
+    <div class="fig"><svg viewBox="0 0 500 270" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif">
+      <rect x="220" y="14" width="60" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="250" y="30" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M</text>
+      <rect x="23" y="96" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="153" y="96" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="190" y="112" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+      <rect x="283" y="96" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="320" y="112" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+      <rect x="393" y="96" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="83" y="156" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="120" y="172" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+      <rect x="223" y="156" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="260" y="172" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+      <rect x="133" y="216" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="170" y="232" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+      <rect x="223" y="216" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="260" y="232" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E</text>
+      <rect x="313" y="216" width="74" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="350" y="232" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F</text>
+      <path d="M250,46 L60,96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M250,46 L190,96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M250,46 L320,96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M250,46 L430,96" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M190,128 L120,156" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M190,128 L260,156" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M260,188 L170,216" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M260,188 L260,216" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M260,188 L350,216" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </svg></div>
+    <div class="figcap">在图中模块 A 的控制域是 A、B、C、D、E、F 等模块的集合。</div>
+  </div>
+  <div class="note">
+    <h3>判定的影响别跑出管辖范围</h3>
+    <p class="pt"><b>判定</b>模块里做选择的那句代码，比如按用户等级决定折扣比例。一个判定落在哪个模块里，决定了这个模块要拿到哪些数据，也决定了判定的结果能往哪儿传。</p>
+    <p class="pt"><b>作用域</b>这个判定的结果影响到的所有模块的集合。它算的是结果实际波及的范围，和判定写在哪个模块里没有关系。</p>
+    <p class="pt"><b>控制域</b>这个模块自己，加上它直接间接调用的所有模块，是它在结构图上能管到的地盘。判定只能影响自己地盘里的模块，越界就得绕路。</p>
+    <p class="pt"><b>规则 4</b>作用域要落在控制域里面，判定的影响不出自己的地盘。做不到时，结果只能沿调用链往上或往旁边传，中间经过的模块会各多带一个自己并不关心的参数。</p>
+    <p class="pt"><b>不满足怎么办</b>把判定上移到足够高的模块，让受影响的模块都落在它下面，或者把受影响的模块挪到判定所在的分支下。两种改法都要动结构，发现得越晚，动的地方越多。</p>
+  </div>
+  <div class="blog">
+    <p>会员等级的判断写在订单详情模块里，它要决定的却是结算模块打几折，这个结果只能沿调用链往上传，中间经过的模块各多带一个等级参数，而它们并不关心等级。判定能波及到的那些模块合起来，就是这个判定的作用域；一个模块连同它底下的所有下属，构成它的控制域。</p>
+    <p>规则要求前者落在后者里面，判定写得太低、影响却伸到旁边的分支，补救只有两条路，把判定往上提，或者把受影响的模块挪到判定下面。两种做法都要动结构，越晚发现动的地方越多，所以结构图刚画完就该拿这条去筛一遍。</p>
+  </div>
+</section>
+
+<section class="row" id="u9">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>模块接口的复杂程度</h4>
+    <p><b>5. 力争降低模块接口的复杂程度</b></p>
+    <p>模块接口复杂是软件发生错误的一个主要原因。应该仔细设计模块接口，使得信息传递简单并且和模块的功能一致。</p>
+    <p>如：<b>QUAD_ROOT(TBL,X)</b> 求一元二次方程的根的模块，其中用数组 TBL 传送方程的系数，用数组 X 回送求得的根。这种方式易引起混淆。</p>
+    <p>使用下面这种接口可能是比较简单，如：<b>QUAD_ROOT(A,B,C,ROOT1,ROOT2)</b> 其中 A、B、C 是方程的系数，ROOT1 和 ROOT2 是算出的两个根。</p>
+  </div>
+  <div class="note">
+    <h3>接口是错误高发区</h3>
+    <p class="pt"><b>规则 5</b>接口能省就省，传进去的和送出来的，要和这个模块干的活对得上。判断接口是否简单，看调用的人要不要额外记住一些没写在参数里的约定，比如数组哪一位放什么、结果至少留几格。</p>
+    <p class="pt"><b>为什么</b>接口是两个模块之间唯一要共同遵守的约定，参数顺序、类型、含义、取值范围全靠它，编译器只能替你检查其中一部分。这条约定没写清楚，两边就会各自按自己的理解实现，等到联调才发现对不上。</p>
+    <p class="pt"><b>反例</b>QUAD_ROOT(TBL, X) 用两个数组打包传参，系数按顺序塞进 TBL，根从 X 回送。调用者得记住第几位是 a、第几位是 b，还要记住 X 至少两格，写错一位不会报错，只会算出错误的结果。</p>
+    <p class="pt"><b>改法</b>QUAD_ROOT(A, B, C, ROOT1, ROOT2) 把系数和根各就各位，参数个数、顺序、类型编译器都能查，写反了当场报错。五个参数摆在调用处，读的人不用翻文档，就知道每个位置该填什么。</p>
+    <p class="pt"><b>另一面</b>参数多到七八个、里面还夹着几个布尔开关，同样算复杂，因为每个 true 和 false 的含义只有写的人记得。这时应按功能拆成几个接口，让每个接口的参数都说得清。</p>
+  </div>
+  <div class="blog">
+    <p>调用一个函数，传进去两个数组，一个装系数一个装结果，写调用的人得记住数组第几位放系数、第几位放结果，还得记住结果数组至少留两格，这种接口看着短，用起来处处是坑。写错一位不会当场报错，只会在某个输入上算出莫名其妙的值。</p>
+    <p>换成五个各就各位的参数，编译器能替你数个数、查类型，写错顺序时至少有一部分会当场报出来。接口是模块之间唯一的约定面，参数越多、越隐晦，约定越容易走样，一个函数收一长串参数，其中夹着几个 true 和 false，调用处读起来像一串密码，过半年没人说得清第三个 true 是什么意思。</p>
+  </div>
+</section>
+
+<section class="row" id="u10">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>单入口单出口</h4>
+    <p><b>6. 设计单入口单出口的模块</b></p>
+    <p>这条启发式规则警告软件工程师不要使模块间出现内容耦合。当从顶部进入模块并且从底部退出来时，软件是比较容易理解的，因此也是比较容易维护的。</p>
+  </div>
+  <div class="note">
+    <h3>一个口进，一个口出</h3>
+    <p class="pt"><b>规则 6</b>模块只留一个入口、一个出口，从顶部进入、从底部退出。路径只剩一条，读的人不用先枚举这次可能从哪儿进来。</p>
+    <p class="pt"><b>要防的</b>内容耦合，一个模块直接伸手进另一个模块内部，读它的局部变量、改它的内部数据，或者从外面跳进它的中间某一行。这种耦合下，两个模块实际变成了一块，任何一边改，另一边都可能悄悄坏掉。</p>
+    <p class="pt"><b>好处</b>资源释放、返回值、日志都只在一处处理，检查一遍就够。多个出口的函数，每个 return 之前都要重复一遍清理，漏一处就是资源泄漏。</p>
+    <p class="pt"><b>例外</b>遇到参数不合法要提前退出时，多个 return 可以接受，前提是每个出口前都做完了清理。规则针对的是任意跳转，正常的提前返回不在禁止之列。</p>
+  </div>
+  <div class="blog">
+    <p>老代码里一个函数有好几个 return 散在几百行里，中间还夹着跳转，读的人要先弄清楚这次从哪儿进来，才能判断走到某一行时哪些变量已经初始化过。单入口单出口把进出口收在一处，路径只剩一条，资源释放和返回值只检查一遍就够。</p>
+    <p>更麻烦的是从模块外面直接跳进模块内部，或者一个模块直接读写另一个模块的内部数据，这属于内容耦合，两个模块实际上就是同一块代码。两个模块共用一张全局配置表，一个把字段从字符串改成数组，另一个半夜报错，查起来要翻两个代码库，这种事故的根子就在耦合的等级上。</p>
+  </div>
+</section>
+
+<section class="row" id="u11">
+  <div class="slide">
+    <div class="tag">5.3　启发规则</div>
+    <h4>功能的可预测性</h4>
+    <p><b>7. 模块功能应该可以预测</b></p>
+    <p>模块的功能应该能够预测，但也要防止模块功能过分局限。</p>
+  </div>
+  <div class="note">
+    <h3>功能要能预料</h3>
+    <p class="pt"><b>规则 7</b>照着接口和说明就能判断模块会做什么，不必翻它的实现。可预测的意思是同一组输入永远给同一组输出，不受调用时间、调用顺序、全局状态的影响。</p>
+    <p class="pt"><b>反面</b>行为藏在代码里，比如取价格的函数内部读了系统时间，白天原价、晚上打折，单测下午跑全绿，晚上上线对不上账。这类模块的问题在于它的输出依赖了接口上看不见的输入。</p>
+    <p class="pt"><b>另一头</b>功能过分局限，只剩一个动作，调用者要自己拼循环、自己判断边界，同一段逻辑散在十几个调用处，改一次要改十几遍。模块的边界该落在一次完整的操作上，只留一个动作，等于把剩下的活推给每个调用者。</p>
+    <p class="pt"><b>怎么把握</b>模块对外承诺一件事，这件事的边界要覆盖调用者真正需要的一次完整操作，既不偷偷依赖外部状态，也不把半件事丢给调用者。拿不准的时候，问一句这个模块能不能被别人替换掉，能替换说明边界划对了。</p>
+  </div>
+  <div class="blog">
+    <p>一个取价格的函数，白天返回原价，晚上八点以后自动打折，因为它读了系统时间，单测在下午跑全绿，晚上上线却对不上账。这种模块的行为在接口外面看不出来，调用的人只能靠读实现去猜，而猜错的代价要等到线上才付。</p>
+    <p>可预测的意思是同样的输入永远给同样的输出，模块不偷偷依赖全局状态、系统时间或者随机数，也不依赖自己被调用的次序。另一头也要防，一个只负责把数字加一的模块被很多地方调用，每处都自己写循环、自己判断边界，同一段逻辑散在各处，改一次要改很多遍，出错时也说不清该怪谁。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>本章小结</span></h2>
+
+<section class="row" id="u12">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>本章小结</h4>
+    <ol>
+      <li>总体设计阶段主要由系统设计和结构设计两阶段组成。</li>
+      <li>进行软件结构设计时应该遵循的最主要的原理是模块独立原理。</li>
+      <li>在软件开发过程中既要充分重视和利用这些启发式规则，又要从实际情况出发避免生搬硬套。</li>
+      <li>层次图和结构图是描绘软件结构的常用工具。</li>
+      <li>用形式化的方法由数据流图映射出软件结构。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>五句话收尾</h3>
+    <p class="pt"><b>两个阶段</b>系统设计定实现方案，结构设计定模块与调用关系，次序不能反。方案是结构的前提，结构是方案落到图纸上的结果。</p>
+    <p class="pt"><b>一条主原理</b>结构设计围绕模块独立展开，内聚要高、耦合要低，其余规则都在为这一条服务。分开看，每一条都是在某个具体场合里落实这个目标，比如规模、扇出、接口，各自管住一类偏离。</p>
+    <p class="pt"><b>规则怎么用</b>拿来检查已经画好的结构，不要当条文硬套。一个三个人的小工具硬套一页纸一模块、层数不超过四层，时间全花在拆和拼上。</p>
+    <p class="pt"><b>两种图</b>层次图画上下级关系，结构图在它的基础上标出调用方向和传递的数据、控制信息。层次图回答谁在谁下面，结构图还要回答调用的时候传什么。</p>
+    <p class="pt"><b>一条路径</b>数据流图可以按固定步骤映射成软件结构，先判断整张图是变换型还是事务型，再划出输入、变换、输出三条分支，各分支上的流分别对应一组模块。映射出来的结构还要按启发规则再检查一遍，扇入扇出明显失衡的地方要回头调整。</p>
+  </div>
+  <div class="blog">
+    <p>结构定歪了，后面每个模块写得再漂亮也救不回来，因为难改难测的根源长在模块之间的牵连上，某一段代码写得好不好只影响局部。牵连一多，一次小改动要连带重测好几处，改动越多，敢动的人越少，最后整个系统停在谁也不敢碰的状态。</p>
+    <p>那些启发规则来自别人的项目，一个三个人的小工具硬套一页纸一模块、层数不超过四层，时间全花在拆和拼上，还不如先按直觉分块，等结构真的长出问题再回头改。结构图画出来是给评审用的，只要有人能指着某一处说这里将来会疼，这张图就值回工夫。</p>
+  </div>
+</section>
+<nav class="chnav"><b>其他章节</b><a href="/qut/se/ch01.html">第 1 章 软件工程学概述</a><a href="/qut/se/ch02.html">第 2 章 可行性研究</a><a href="/qut/se/ch03.html">第 3 章 需求分析</a><a class="cur" href="/qut/se/ch05.html">第 5 章 总体设计</a><a href="/qut/se/ch06.html">第 6 章 详细设计</a><a href="/qut/se/ch07.html">第 7 章 实现</a><a href="/qut/se/ch08.html">第 8 章 维护</a><a href="/qut/se/ch09.html">第 9 章 面向对象方法学引论</a><a href="/qut/se/ch10.html">第 10 章 面向对象分析</a><a href="/qut/se/ch11.html">第 11 章 面向对象设计</a><a href="/qut/se/ch12.html">第 12 章 面向对象实现</a></nav>
+<footer>
+  左栏文字取自课件原片，图形按原图重画；右栏是解释，措辞与课件原文不同。
+</footer>
+<script>
+(function(){
+  var p = document.getElementById('prog');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    p.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>维护 · 课件对照</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2ea;color:#1a1815;line-height:1.85;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+a{color:#8a4b16}
+header{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2dccd}
+.bar{max-width:1880px;margin:0 auto;padding:9px 26px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{font-weight:400;color:#7b7365;margin-left:8px;font-size:12px}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#5a5348;text-decoration:none;padding:4px 11px;border-radius:999px}
+.nav a:hover{background:#e6e0d1;color:#1a1815}
+#prog{position:fixed;top:0;left:0;height:2px;background:#b4622a;width:0;z-index:60}
+
+.hero{max-width:1880px;margin:0 auto;padding:52px 26px 8px}
+.hero h1{font-size:clamp(28px,3vw,40px);margin:0 0 10px;line-height:1.3;
+  font-family:"Songti SC","SimSun",serif;font-weight:700}
+.hero .sub{margin:0;color:#7b7365;font-size:14px}
+.intro{max-width:76ch;margin:26px 0 0;font-size:16.5px;line-height:1.95;color:#2c2820}
+.intro p{margin:0 0 14px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 4px;max-width:1100px}
+.map .m{background:#fffdf8;border:1px solid #e5dfd1;border-radius:8px;padding:12px 14px;font-size:14px;color:#4a443a;line-height:1.7}
+.map .m b{display:block;color:#2b3a6b;font-size:13.5px;margin-bottom:3px}
+
+h2.sec{max-width:1880px;margin:0 auto;padding:42px 26px 2px;font-size:13px;letter-spacing:.12em;color:#9a7a52;
+  font-weight:600;display:flex;align-items:center;gap:14px}
+h2.sec::after{content:"";flex:1;height:1px;background:#ded7c7}
+h2.sec span{font-size:20px;letter-spacing:0;color:#241f16;font-family:"Songti SC","SimSun",serif}
+
+.row{max-width:1880px;margin:0 auto;padding:34px 26px;
+  display:grid;grid-template-columns:minmax(0,31%) minmax(0,31%) minmax(0,1fr);
+  gap:clamp(20px,2.2vw,42px);align-items:start;border-top:1px dashed #e0d9c9;scroll-margin-top:62px}
+
+/* 左：课件原文 */
+.slide{background:#fffdf8;border:1px solid #e5dfd1;border-radius:10px;padding:18px 20px;
+  box-shadow:0 14px 32px -26px rgba(60,45,20,.55);font-size:14.5px;line-height:1.75}
+.tag{font-size:11.5px;letter-spacing:.08em;color:#a99c85}
+.slide h4{font-size:15.5px;margin:3px 0 12px;color:#2b3a6b;font-weight:700;line-height:1.4}
+.slide ol,.slide ul{margin:0;padding-left:1.3em}
+.slide li{margin-bottom:8px}
+.slide li:last-child{margin-bottom:0}
+.slide li b{font-weight:600}
+.slide li p{margin:4px 0 0;color:#3d372d;font-size:14px}
+.lq{border-left:2px solid #e2a97a;padding:2px 0 2px 11px;margin:0 0 10px;color:#3d372d;font-size:14px}
+.lnote{background:#f8f3e8;border-radius:6px;padding:8px 11px;font-size:13.5px;color:#4a443a;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#8b8373;text-align:center;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:#8b7a5f;white-space:nowrap}
+.kv dd{margin:0}
+
+/* 中：逐条解释 */
+.note{font-size:15px}
+.note h3{font-size:16.5px;margin:0 0 10px;line-height:1.45;font-weight:700;
+  font-family:"Songti SC","SimSun",serif;color:#241f16}
+.note p{margin:0 0 12px;color:#332e26}
+.note p:last-child{margin-bottom:0}
+.note .lead{color:#5f584b}
+.note .pt{border-left:2px solid #e8dcc4;padding:0 0 0 11px;margin:0 0 11px;color:#332e26}
+.note .pt b{display:block;color:#8a4b16;font-weight:600;font-size:13.5px;line-height:1.55;margin-bottom:1px}
+
+/* 右：博客 */
+.blog{font-size:15.5px;line-height:2.0;color:#2c2820;max-width:64ch}
+.blog p{margin:0 0 14px}
+.blog p:first-child::first-letter{font-size:1.05em}
+.blog em{font-style:normal;background:linear-gradient(transparent 62%,#ffe3b0 62%);padding:0 .1em}
+
+.tbl-wrap{overflow-x:auto;margin:8px 0 20px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+table.cmp th,table.cmp td{border-bottom:1px solid #e3ddd0;padding:9px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#efe9dc;font-weight:600;color:#4a443a;font-size:13px}
+table.cmp td:first-child{white-space:nowrap;color:#1a1815;font-weight:600}
+
+footer{max-width:1880px;margin:36px auto 70px;padding:24px 26px;border-top:1px dashed #ded7c7;
+  color:#8b8373;font-size:13.5px}
+
+@media (max-width:1180px){
+  .row{grid-template-columns:1fr;gap:16px}
+  .bar{padding:8px 16px}
+  .nav{display:none}
+  .hero,.row,h2.sec,footer{padding-left:16px;padding-right:16px}
+  .map{grid-template-columns:1fr}
+}
+@media print{
+  header,#prog{display:none}
+  .row{page-break-inside:avoid;grid-template-columns:29% 31% 1fr}
+  body{background:#fff}
+}
+
+.mobile-tip{display:none}
+@media (max-width:1179px){
+.mobile-tip{display:block;margin:0 0 18px;padding:10px 14px;border-left:2px solid #c98a4b;
+background:rgba(201,138,75,.08);font-size:14px;line-height:1.7}
+}
+.chnav{margin:44px auto 0;padding:18px 0 0;border-top:1px dashed #ded7c7;font-size:14px;line-height:2.2}
+.chnav b{display:block;font-size:13px;color:#8b8373;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.chnav a{display:inline-block;margin:0 10px 6px 0;padding:2px 10px;border:1px solid #e0d9c9;border-radius:999px;
+color:#4a443a;text-decoration:none}
+.chnav a:hover{border-color:#c9a06a;color:#8a4b16}
+.chnav a.cur{border-color:#c9a06a;color:#8a4b16;font-weight:600}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="bar">
+  <div class="brand"><a class="brand" href="/" style="color:inherit;text-decoration:none">← 返回博客<small>第 8 章 维护</small></a></div>
+  <nav class="nav"><a href="#u1">维护的定义</a><a href="#u3">小结</a></nav>
+</div></header>
+
+<section class="hero">
+  <p class="mobile-tip">这一页是三栏对照，手机上会自动堆成一列，读起来很挤。建议在电脑上打开。</p><h1>第 8 章　维护</h1>
+  <p class="sub">左栏课件原文，中栏逐条解释，右栏讲解。</p>
+  <div class="intro">
+    <p>一个系统上线两年，当初写它的人已经离职，接手的人打开代码，发现注释停在第三个模块，数据库里有一张表没人说得清是干什么用的。这时候业务部门提了一个新需求，你评估了一下，改一处要动四个文件，还得停机两小时。</p>
+    <p>维护期的日子大多是这样过的。系统还在跑，用户还在用，问题一个接一个来，改动一次比一次小心，因为谁也不敢保证动完别的地方不出事。软件生命周期里，这一段持续的时间最长，花掉的钱也最多。</p>
+    <p>第 8 章讲的就是这一段。维护分成四类，来由各不相同，改法也不一样；而决定改动难易的是可维护性，它由几件具体的事情构成，其中文档的分量最重。再往后还有一类主动的做法，不等问题找上门，先把系统的结构理一遍。</p>
+    <p>这一章的内容不多，几件事说得比较集中：维护是什么，为什么代价高，怎么让它便宜一点。</p>
+  </div>
+  <div class="map">
+    <div class="m"><b>8.1 软件维护的定义</b>维护指的是哪一段时间里做的事</div>
+    <div class="m"><b>8.1 四类维护</b>改正、适应、完善、预防各是什么</div>
+    <div class="m"><b>本章小结</b>可维护性由什么决定，再工程怎么做</div>
+  </div>
+</section>
+
+<h2 class="sec"><span>8.1 软件维护的定义</span></h2>
+
+<section class="row" id="u1">
+  <div class="slide">
+    <div class="tag">8.1　软件维护的定义</div>
+    <h4>软件维护的定义</h4>
+    <p class="lq">所谓软件维护就是在软件已经交付使用之后，为了改正错误或满足新的需要而修改软件的过程。</p>
+    <p>可以通过描述软件交付使用后可能进行的下面 4 项活动，具体地定义软件维护。</p>
+  </div>
+  <div class="note">
+    <h3>软件维护的定义</h3>
+    <p class="pt"><b>是什么</b>软件交付使用之后，为了改正错误或满足新的需要而修改软件的过程。定义里有两个限定，时间上是“交付之后”，目的上是“改错或满足新需要”，缺一个都不算维护。</p>
+    <p class="pt"><b>时间起点</b>交付使用之后的修改才叫维护，之前的修改属于开发。这条分界在管理上很实在，开发期的改动有需求文档和设计文档兜底，维护期的改动往往只有一张故障单。同一次改代码，落在哪一边，走的流程完全不一样。</p>
+    <p class="pt"><b>两种缘由</b>一类是被动的，程序出了错；一类是主动的，用户有了新想法。两类的风险差得很远，改一个错通常只碰一处，加一个功能要顺着调用链往上查好几层。判断一次改动属于哪一类，看有没有人先提了要求。</p>
+    <p class="pt"><b>怎么定义</b>列出交付之后可能进行的 4 项活动，用它们把维护说具体，也就是改正性、适应性、完善性、预防性四种。定义只给一句话，四种活动才是可操作的分类。</p>
+  </div>
+  <div class="blog">
+    <p>系统验收那天签了字，开发组的活就算干完了，可对用户来说麻烦从这天开始，而且一个接一个来。上线没多久，财务说报表里的小数位不对，你去查，发现是当年一个格式化函数把位数写死了；过了半年公司换了新的服务器，接口全对不上，程序起都起不来。这两件事都得改代码，改的人往往还不是当初写的那几个，接手的人得先把业务流程捋一遍，才敢动第一行。</p>
+    <p>软件维护说的就是这一段，交付之后为了改错或者满足新需要去修改它。这个定义把时间点卡得很死，交付之前的修改属于开发，交付之后的才叫维护，两者在管理上走的是两套流程，前者有需求文档兜底，后者往往只有一张故障单。缘由也就两类，一类是被动的，程序出了错，一类是主动的，用户有了新想法，两类改动要冒的风险差得很远，改一个错通常只碰一处，加一个功能要顺着调用链往上查好几层。</p>
+  </div>
+</section>
+
+<section class="row" id="u2">
+  <div class="slide">
+    <div class="tag">8.1　软件维护的定义</div>
+    <h4>4 项活动</h4>
+    <ol>
+      <li><b>改正性维护</b></li>
+      <li><b>适应性维护</b></li>
+      <li><b>完善性维护</b></li>
+      <li><b>预防性维护</b></li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>四类维护</h3>
+    <p class="pt"><b>改正性维护</b>改掉交付之后才暴露出来的错误，这类错误在开发期没有被测出来。它在工作量里占的份额往往没有想象中多，因为真正容易发现的问题早在测试阶段就被拦下了。</p>
+    <p class="pt"><b>适应性维护</b>跟着外部环境变，比如操作系统升级、数据库换版本、政策规定改了。判断一类改动算不算适应性的标准，是软件本身要干的事没变，变的只是它运行所依赖的那一层。</p>
+    <p class="pt"><b>完善性维护</b>加功能、提性能，满足用户新提出来的要求。它和适应性维护的界线在于，这一类的需求来自用户的用法变了，运行环境本身没有动。</p>
+    <p class="pt"><b>预防性维护</b>把内部结构改好，对外行为保持不变，为以后的改动铺路。它容易和改正性维护混，区别在于动手之前没有任何人报错，动机是结构本身已经难改。</p>
+  </div>
+  <div class="blog">
+    <p>四种维护里前两种是被推着走的，用户报了一个错，日志里查出来是边界没判，改掉，这是改正性维护；服务器从旧版本升到新版本，接口对不上，程序起不来，跟着改，这是适应性维护。这两种都由不得你，装在成千上万台机器上的客户端，光把依赖的库升一级，就得排一轮很长的发布计划。</p>
+    <p>后两种是自己找的，用户用顺手了，提出来能不能批量导入，这是完善性维护，新加的每一行代码都在扩大系统的边界，也带来新的错误。预防性维护最不受待见，没人要求你做，做完也看不出变化，可它决定了这个系统几年以后还能不能改得动。四类活动占的工作量并不平均，完善性维护通常占掉一半以上，真正修错误的那部分反而没有想象中多。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>本章小结</span></h2>
+
+<section class="row" id="u3">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>本章小结</h4>
+    <ul>
+      <li>维护是软件生命周期的最后一个阶段，也是持续时间最长、代价最大的一个阶段。</li>
+      <li>软件工程学的主要目的就是提高软件的可维护性，降低维护的代价。</li>
+      <li>软件维护通常包括 4 类活动：改正性维护、适应性维护、完善性维护、预防性维护。</li>
+      <li>软件的可理解性、可测试性、可修改性、可移植性和可重用性，是决定软件可维护性的基本因素。</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>维护的位置与可维护性</h3>
+    <p class="pt"><b>位置</b>生命周期的最后一个阶段，也是持续时间最长、代价最大的一个阶段。开发期以月计，维护期以年计，一个系统往往要一直用到业务本身被替换为止。</p>
+    <p class="pt"><b>学科目的</b>软件工程学追到底，追的是提高可维护性、降低维护的代价。这个目的贯穿在前面各章的要求里，设计时把模块边界划清楚、命名写得像个样子，都是为这一段做准备。</p>
+    <p class="pt"><b>四类活动</b>改正性、适应性、完善性、预防性。前两类由外部推动，后两类由团队自己发起，这个区别决定了它们能不能被排进计划。</p>
+    <p class="pt"><b>五个因素</b>可理解性、可测试性、可修改性、可移植性、可重用性。前三个管一次改动快不快，可移植性管换平台要不要重写，可重用性管已有代码能不能搬到别处去用。</p>
+  </div>
+  <div class="blog">
+    <p>一个系统上线以后能活多久，取决于它还有没有用，而它还能不能用，取决于改起来费不费劲。维护阶段的开销能占到软件总开销的六七成，这笔钱一年一年花在改错、适配和加功能上，摊到很多年里，比当初的开发费用高得多。所以软件工程学追到底，追的就是怎么让这段最长的路走得便宜一些。</p>
+    <p>可维护性拆开来看是五件事：读不读得懂，能不能测，改一处要动多少地方，换平台要不要重写，已有的代码能不能直接搬到别处用。一个函数写到三百行，改一个判断要在里面找半天，拆成几个短函数，同样的改动只看其中一个就够，这就是可理解性带来的差别。这五件事没有一件是维护阶段才决定的，它们在上线之前就定型了，设计时把模块边界划清楚，命名写得像个样子，文档跟得上，后面的人接手才不至于从头猜。</p>
+  </div>
+</section>
+
+<section class="row" id="u4">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>本章小结</h4>
+    <ul>
+      <li>在软件生命周期的每个阶段都必须充分考虑维护问题，并且为软件维护预做准备。</li>
+      <li>文档是影响软件可维护性的决定因素。</li>
+      <li>在条件具备时应该主动地进行预防性维护。</li>
+      <li>预防性维护实质上是软件再工程。典型的软件再工程过程模型定义了库存目录分析、文档重构、逆向工程、代码重构、数据重构和正向工程 6 类活动。</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>文档与再工程</h3>
+    <p class="pt"><b>提前准备</b>每个阶段都要考虑以后怎么改，维护的难易在设计和编码的时候就定型了。等到接手的人发现改不动，能改的空间已经很窄，这时候再补，代价是原来的好几倍。</p>
+    <p class="pt"><b>文档</b>影响可维护性的决定因素，五件事里它的分量最重。判断一份文档够不够用，看一个没参与开发的人能不能只靠它找到某段逻辑的位置，找不到就是不够。</p>
+    <p class="pt"><b>预防性维护</b>条件具备时主动去做，也就是没人报错的时候自己动手整理。它不产生新功能，短期也看不出效果，所以最容易被砍掉，砍它的理由每次都成立。</p>
+    <p class="pt"><b>再工程</b>预防性维护的实质，包含库存目录分析、文档重构、逆向工程、代码重构、数据重构、正向工程 6 类活动。前两类是盘点，中间三类是把已有的资产捞出来，最后一类才是用新技术重新实现其中一部分。</p>
+  </div>
+  <div class="blog">
+    <p>接手一个老系统，最先翻的是文档，文档齐全，半天能搞清楚哪块代码对应哪个业务；文档停更在中途，剩下的只能在成千上万行代码里靠变量名猜，猜错一次就要多花好几天。文档在可维护性里的分量就是这么重，交付时凑数的那叠纸没人看，后来所有人理解这个系统，靠的又正是它。</p>
+    <p>文档补不回来的时候，还有一条更费力的路，把系统整个梳理一遍再重建，这就是软件再工程。它从盘点开始，先把手上所有系统列出来，看各自用了多久、还有多少人维护，一个中等规模的信息中心盘下来往往有几十个系统，其中相当一部分已经没人说得清用途。盘完之后才是重建，补文档、从代码反推设计、重写写得乱的代码、整理数据结构，最后用新技术把其中一部分重新实现。</p>
+    <p>这一整套活只有在条件具备时才做，人手紧、需求催得急的时候，谁也不会停下来重构。可越是不做，后面越改不动，等到改一个字段要停机好几天的时候，剩下的路就只有重写一条，代价比当初做一遍再工程大得多。</p>
+  </div>
+</section>
+<nav class="chnav"><b>其他章节</b><a href="/qut/se/ch01.html">第 1 章 软件工程学概述</a><a href="/qut/se/ch02.html">第 2 章 可行性研究</a><a href="/qut/se/ch03.html">第 3 章 需求分析</a><a href="/qut/se/ch05.html">第 5 章 总体设计</a><a href="/qut/se/ch06.html">第 6 章 详细设计</a><a href="/qut/se/ch07.html">第 7 章 实现</a><a class="cur" href="/qut/se/ch08.html">第 8 章 维护</a><a href="/qut/se/ch09.html">第 9 章 面向对象方法学引论</a><a href="/qut/se/ch10.html">第 10 章 面向对象分析</a><a href="/qut/se/ch11.html">第 11 章 面向对象设计</a><a href="/qut/se/ch12.html">第 12 章 面向对象实现</a></nav>
+<footer>
+  左栏文字取自课件原片，图形按原图重画；右栏是解释，措辞与课件原文不同。
+</footer>
+<script>
+(function(){
+  var p = document.getElementById('prog');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    p.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>

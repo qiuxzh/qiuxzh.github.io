@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面向对象方法学引论 · 课件对照</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2ea;color:#1a1815;line-height:1.85;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+a{color:#8a4b16}
+header{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2dccd}
+.bar{max-width:1880px;margin:0 auto;padding:9px 26px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{font-weight:400;color:#7b7365;margin-left:8px;font-size:12px}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#5a5348;text-decoration:none;padding:4px 11px;border-radius:999px}
+.nav a:hover{background:#e6e0d1;color:#1a1815}
+#prog{position:fixed;top:0;left:0;height:2px;background:#b4622a;width:0;z-index:60}
+
+.hero{max-width:1880px;margin:0 auto;padding:52px 26px 8px}
+.hero h1{font-size:clamp(28px,3vw,40px);margin:0 0 10px;line-height:1.3;
+  font-family:"Songti SC","SimSun",serif;font-weight:700}
+.hero .sub{margin:0;color:#7b7365;font-size:14px}
+.intro{max-width:76ch;margin:26px 0 0;font-size:16.5px;line-height:1.95;color:#2c2820}
+.intro p{margin:0 0 14px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 4px;max-width:1100px}
+.map .m{background:#fffdf8;border:1px solid #e5dfd1;border-radius:8px;padding:12px 14px;font-size:14px;color:#4a443a;line-height:1.7}
+.map .m b{display:block;color:#2b3a6b;font-size:13.5px;margin-bottom:3px}
+
+h2.sec{max-width:1880px;margin:0 auto;padding:42px 26px 2px;font-size:13px;letter-spacing:.12em;color:#9a7a52;
+  font-weight:600;display:flex;align-items:center;gap:14px}
+h2.sec::after{content:"";flex:1;height:1px;background:#ded7c7}
+h2.sec span{font-size:20px;letter-spacing:0;color:#241f16;font-family:"Songti SC","SimSun",serif}
+
+.row{max-width:1880px;margin:0 auto;padding:34px 26px;
+  display:grid;grid-template-columns:minmax(0,31%) minmax(0,31%) minmax(0,1fr);
+  gap:clamp(20px,2.2vw,42px);align-items:start;border-top:1px dashed #e0d9c9;scroll-margin-top:62px}
+
+/* 左：课件原文 */
+.slide{background:#fffdf8;border:1px solid #e5dfd1;border-radius:10px;padding:18px 20px;
+  box-shadow:0 14px 32px -26px rgba(60,45,20,.55);font-size:14.5px;line-height:1.75}
+.tag{font-size:11.5px;letter-spacing:.08em;color:#a99c85}
+.slide h4{font-size:15.5px;margin:3px 0 12px;color:#2b3a6b;font-weight:700;line-height:1.4}
+.slide ol,.slide ul{margin:0;padding-left:1.3em}
+.slide li{margin-bottom:8px}
+.slide li:last-child{margin-bottom:0}
+.slide li b{font-weight:600}
+.slide li p{margin:4px 0 0;color:#3d372d;font-size:14px}
+.lq{border-left:2px solid #e2a97a;padding:2px 0 2px 11px;margin:0 0 10px;color:#3d372d;font-size:14px}
+.lnote{background:#f8f3e8;border-radius:6px;padding:8px 11px;font-size:13.5px;color:#4a443a;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#8b8373;text-align:center;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:#8b7a5f;white-space:nowrap}
+.kv dd{margin:0}
+
+/* 中：逐条解释 */
+.note{font-size:15px}
+.note h3{font-size:16.5px;margin:0 0 10px;line-height:1.45;font-weight:700;
+  font-family:"Songti SC","SimSun",serif;color:#241f16}
+.note p{margin:0 0 12px;color:#332e26}
+.note p:last-child{margin-bottom:0}
+.note .lead{color:#5f584b}
+.note .pt{border-left:2px solid #e8dcc4;padding:0 0 0 11px;margin:0 0 11px;color:#332e26}
+.note .pt b{display:block;color:#8a4b16;font-weight:600;font-size:13.5px;line-height:1.55;margin-bottom:1px}
+
+/* 右：博客 */
+.blog{font-size:15.5px;line-height:2.0;color:#2c2820;max-width:64ch}
+.blog p{margin:0 0 14px}
+.blog p:first-child::first-letter{font-size:1.05em}
+.blog em{font-style:normal;background:linear-gradient(transparent 62%,#ffe3b0 62%);padding:0 .1em}
+
+.tbl-wrap{overflow-x:auto;margin:8px 0 20px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+table.cmp th,table.cmp td{border-bottom:1px solid #e3ddd0;padding:9px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#efe9dc;font-weight:600;color:#4a443a;font-size:13px}
+table.cmp td:first-child{white-space:nowrap;color:#1a1815;font-weight:600}
+
+footer{max-width:1880px;margin:36px auto 70px;padding:24px 26px;border-top:1px dashed #ded7c7;
+  color:#8b8373;font-size:13.5px}
+
+@media (max-width:1180px){
+  .row{grid-template-columns:1fr;gap:16px}
+  .bar{padding:8px 16px}
+  .nav{display:none}
+  .hero,.row,h2.sec,footer{padding-left:16px;padding-right:16px}
+  .map{grid-template-columns:1fr}
+}
+@media print{
+  header,#prog{display:none}
+  .row{page-break-inside:avoid;grid-template-columns:29% 31% 1fr}
+  body{background:#fff}
+}
+
+.mobile-tip{display:none}
+@media (max-width:1179px){
+.mobile-tip{display:block;margin:0 0 18px;padding:10px 14px;border-left:2px solid #c98a4b;
+background:rgba(201,138,75,.08);font-size:14px;line-height:1.7}
+}
+.chnav{margin:44px auto 0;padding:18px 0 0;border-top:1px dashed #ded7c7;font-size:14px;line-height:2.2}
+.chnav b{display:block;font-size:13px;color:#8b8373;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.chnav a{display:inline-block;margin:0 10px 6px 0;padding:2px 10px;border:1px solid #e0d9c9;border-radius:999px;
+color:#4a443a;text-decoration:none}
+.chnav a:hover{border-color:#c9a06a;color:#8a4b16}
+.chnav a.cur{border-color:#c9a06a;color:#8a4b16;font-weight:600}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="bar">
+  <div class="brand"><a class="brand" href="/" style="color:inherit;text-decoration:none">← 返回博客<small>第 9 章 面向对象方法学引论</small></a></div>
+  <nav class="nav"><a href="#u1">方法学概述</a><a href="#u7">面向对象建模</a><a href="#u9">小结</a></nav>
+</div></header>
+
+<section class="hero">
+  <p class="mobile-tip">这一页是三栏对照，手机上会自动堆成一列，读起来很挤。建议在电脑上打开。</p><h1>第 9 章　面向对象方法学引论</h1>
+  <p class="sub">左栏课件原文，中栏逐条解释，右栏讲解。</p>
+  <div class="intro">
+    <p>假设你在一家做教务软件的公司，第一个项目是排课系统。需求文档写了四十页，你按功能拆成十几个模块，一个函数一个函数往下写，验收的时候一切正常。第二年学校改成学分制，一门课要分单双周上，你打开代码才发现，课程表的结构、教室分配的逻辑、教师工时统计各自算了一遍周次，三处都要改，改完还对不上。</p>
+    <p>这种局面跟你的水平关系不大，问题出在拆法上。按功能拆出来的系统，每个模块只认得自己那一小块活，同一件现实事物被切碎分到好几个模块里，这件东西的规则一变，碎片就得同时改，改漏一处就留下一个说不清的 bug。面向对象的方法换了个拆法，先认系统里有哪些东西，再让每个东西自己管住自己的数据和动作，改动通常落在一个对象内部。</p>
+    <p>这一章讲的就是这套方法学的由来，以及它凭什么说比结构化方法更经得起改。前半段解释对象是什么、这套思路为什么跟人想问题的方式合得上，然后一条条给出稳定性、可重用性、可维护性这些说法背后的理由。后半段把建模摊开，一个系统要用三种模型从三个角度描述，各自管什么、回答什么问题。</p>
+    <p>读完你应该能回答两个问题：需求老在变，为什么面向对象的系统改得动；拿到一个陌生系统，那三种模型分别在告诉你什么。</p>
+  </div>
+  <div class="map">
+    <div class="m"><b>9.1 面向对象方法学概述</b>这套方法学凭什么说比结构化好</div>
+    <div class="m"><b>9.3 面向对象建模</b>三种模型各管什么、回答什么问题</div>
+    <div class="m"><b>本章小结</b>五条要点把整章串起来</div>
+  </div>
+</section>
+
+<h2 class="sec"><span>9.1　面向对象方法学概述</span></h2>
+
+<section class="row" id="u1">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>1. 与人类习惯的思维方法一致</h4>
+    <p>面向对象的软件技术以对象为核心，用这种技术开发出的软件系统由对象组成。</p>
+    <p>对象是由描述内部状态表示静态属性的数据，以及可以对这些数据施加的操作（对象的动态行为），封装在一起所构成的统一体。</p>
+  </div>
+  <div class="note">
+    <h3>对象与对象技术</h3>
+    <p class="pt"><b>技术核心</b>面向对象技术以对象为核心，用这套技术开发出来的软件系统由对象组成，功能靠对象之间的调用完成。判断一个系统是不是按面向对象做的，看它的数据是不是跟着对象走，散在全局的还叫变量，收在对象里的才叫属性。这跟先拆功能再去找数据的做法顺序相反，那边是先有动作再想数据放哪。</p>
+    <p class="pt"><b>对象</b>对象是把描述内部状态的数据和能对这些数据施加的操作封装在一起形成的统一体，两部分在同一个单位里，不分开存放。判断一段代码里的东西算不算对象，标准有两条：它记不记自己的状态，它带不带动这份状态的操作。只有数据没有操作，那是结构体；只有操作不碰这份状态，那是一个工具函数。</p>
+    <p class="pt"><b>静态与动态</b>数据表示对象的静态属性，施加在数据上的操作是它的动态行为，操作只对这份数据起作用。同一个类造出来的两个对象，数据不同而操作相同，所以行为一致、状态各异。区分这两半有个简便办法，问它会不会随时间变，会变的是数据，不变的是操作。</p>
+  </div>
+  <div class="blog">
+    <p>你在教务系统里改一次学号格式，搜遍工程才发现学号散落在好几个文件里，各存了一份，改完还得担心漏掉哪一处，因为数据和操作被拆开放着，数据在一个地方，动数据的手续在另一个地方，两边只靠调用约定勉强连起来。这种局面下只要有一边改了，另一边就悄悄失效，而且失效的地方离改动的地方很远，出错时很难顺着线索找回去。</p>
+    <p>面向对象技术把这两半合进同一个单位，也就是对象，它记住自己的状态，也带着一组只对这份状态起作用的操作。学生对象里学号、欠费金额是状态，选课、退课、打印成绩单是操作，外部代码只能通过操作去改状态，想绕过规则直接改字段做不到，欠费的学生也就退不了新课。现实里的学生本来就是这样一团东西，有属性也有行为，程序照着这个形态建，读代码的人不必在两套概念之间来回翻译。</p>
+  </div>
+</section>
+
+<section class="row" id="u2">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>1. 与人类习惯的思维方法一致</h4>
+    <p>面向对象的设计方法基本原理是，使用现实世界的概念抽象地思考问题从而自然地解决问题。</p>
+    <p>面向对象方法学的基本原则是按照人类习惯的思维方法建立问题域的模型，开发出尽可能直观、自然地表现求解方法的软件系统。</p>
+    <p>面向对象的软件系统中使用的对象，是对客观世界中实体的抽象。</p>
+    <div class="lnote">传统的程序设计技术忽略了数据和操作之间的内在联系，用这种方法所设计出来的软件系统其解空间与问题空间并不一致，令人感到难于理解。</div>
+  </div>
+  <div class="note">
+    <h3>基本原理与基本原则</h3>
+    <p class="pt"><b>基本原理</b>基本原理是用现实世界的概念抽象地思考问题，让解法从问题本身长出来。它约束的是思考的起点，先认问题域里有什么，再决定程序怎么组织。照这条原理做事，名词先于动词出现，类先于函数出现。</p>
+    <p class="pt"><b>基本原则</b>基本原则要求按照人类习惯的思维方法建立问题域的模型，使软件尽可能直观、自然地表现解法。判据可以落在命名上，代码里的类名如果能直接对上业务人员嘴里的名词，模型和问题域就贴得近。如果类名要靠注释才读得懂，说明抽象那一步没做到位。</p>
+    <p class="pt"><b>对象的来路</b>系统里用的对象是对客观世界中实体的抽象，抽象的意思是只保留与求解有关的那部分属性和行为。所以同一个现实事物在不同系统里会抽成不同的对象，学籍系统里的学生要记成绩，宿舍系统里的学生只记床位。抽象时丢掉的细节属于本来就不该进这个系统的部分，跟漏掉是两回事。</p>
+    <p class="pt"><b>解空间与问题空间</b>传统技术忽略了数据和操作之间的内在联系，解空间的结构和问题空间的结构对不上，读代码的人得先在脑子里做一次翻译。这种不一致不影响程序跑起来，影响的是理解和修改的成本，改动时你得同时记住两套结构。两套结构之间的映射越多，改一处要同步的地方就越多。</p>
+  </div>
+  <div class="blog">
+    <p>很多人第一次写面向对象的程序，写出来其实是一组函数加一个装数据的结构，只是把结构换成了类，类里除了读写字段的存取方法什么都没有，思路还是按功能一层层往下拆。这样写出来的系统，问题域里的东西在代码里找不到对应物，老师说这门课已经满员，你得翻好几个模块才拼出这句话的意思。</p>
+    <p>换一种顺序，先在脑子里按现实世界的概念搭一遍，课程、教师、教室、选课记录各自是什么、能做什么，再让这些概念直接落到代码里，问题域和代码之间就只剩一层薄薄的对应。好处在验收和交接的时候最明显，老师指着一门课说这门课要限制人数，你能立刻答出改哪个对象，因为选课记录上就写着这条规则；如果接到的是前人留下的功能式代码，同一件事要跨好几个模块才说得清，新人光理清这条线就要花掉一两周。</p>
+  </div>
+</section>
+
+<section class="row" id="u3">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>2. 稳定性好</h4>
+    <p>面向对象的软件系统的结构是根据问题领域的模型建立起来的，而不是基于对系统应完成的功能的分解，所以，当对系统的功能需求变化时并不会引起软件结构的整体变化，往往仅需要作一些局部性的修改。</p>
+    <p>由于现实世界中的实体是相对稳定的，因此，以对象为中心构造的软件系统也是比较稳定的。</p>
+    <div class="lnote">传统的软件开发方法以算法为核心，开发过程基于功能分析和功能分解。用传统方法所建立起来的软件系统的结构紧密依赖于系统所要完成的功能，当功能需求发生变化时将引起软件结构的整体修改。事实上，用户需求变化大部分是针对功能的，因此，这样的软件系统是不稳定的。</div>
+  </div>
+  <div class="note">
+    <h3>稳定性好</h3>
+    <p class="pt"><b>结构依据</b>系统的结构按问题领域的模型搭起来，功能怎么分解不参与决定类的划分。稳定性的来源就在这里，变得快的是功能，变得慢的是问题域里的那些实体。判断一个系统的结构建在什么上，看需求变了以后第一个要动的是类还是函数。</p>
+    <p class="pt"><b>变化时的结果</b>功能需求变了，软件结构不做整体调整，改动落在少数几个类内部。判断一次改动是不是真的局部，看它有没有动到类的接口，只动方法体算局部，动了接口就得连带改调用方。这类改动通常一次只涉及一两个类，改完不需要把整个系统重新回归一遍。</p>
+    <p class="pt"><b>为什么稳</b>现实世界中的实体相对稳定，一门课还是那门课，一个学生还是那个学生，以对象为中心构造的系统也就跟着稳下来。反过来，以算法或功能为核心的系统，功能一变，整棵分解树都要重新对位。实体也会变，只是变得比功能慢，稳定是相对而言的。</p>
+    <p class="pt"><b>对照</b>传统方法以算法为核心、按功能分解，系统的结构紧密依赖它要完成的功能，功能需求一变就引起结构整体修改。根子在分解的依据，依据是功能，依据变了分解结果就全变。同一套需求换一种方法实现，头半年看不出差别，两年以后维护成本会拉开距离。</p>
+  </div>
+  <div class="blog">
+    <p>选课系统上线第二年，学校把成绩记载方式从百分制改成等级制，你打开代码发现成绩字段在几个模块里各存了一份，改一处漏一处，回归测试得整体重跑一遍。面向对象的系统里，成绩这个对象自己带着换算和校验的规则，改规则只动它一个地方，别处的代码根本不关心成绩记成数字还是字母。</p>
+    <p>用户提出的需求大部分落在功能上，功能是系统要完成的动作，动作跟着制度、流程、政策变，而问题域里那些实体变得很慢，一门课还是那门课。结构建在变得慢的东西上，改动就被挡在局部，一次调整最多波及相邻的少数几个类；结构建在变得快的东西上，一次调整顺着分解树传到所有分支，改到最后整棵树都动过，谁也不敢说改全了。</p>
+  </div>
+</section>
+
+<section class="row" id="u4">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>3. 可重用性好</h4>
+    <p>对象固有的封装性和信息隐藏机制，使得对象的内部实现与外界隔离，具有较强的独立性。对象是比较理想的模块和可重用的软件成分。</p>
+    <p>面向对象的软件技术在利用可重用的软件成分构造新的软件系统时，有很大的灵活性。</p>
+    <p>有两种方法可以重复使用一个对象类：</p>
+    <ul>
+      <li>一种方法是创建该类的实例，从而直接使用它；</li>
+      <li>另一种方法是从它派生出一个满足当前需要的新类。</li>
+    </ul>
+    <div class="lnote">传统的软件重用技术是利用标准函数库，也就是试图用标准函数库中的函数作为“预制件”来建造新的软件系统。但是，标准函数缺乏必要的“柔性”，不能适应不同应用场合的不同需要，并不是理想的可重用的软件成分。</div>
+    <div class="lnote">继承性机制使得子类不仅可以重用其父类的数据结构和程序代码，而且可以在父类代码的基础上方便地修改和扩充，这种修改并不影响对原有类的使用。</div>
+  </div>
+  <div class="note">
+    <h3>可重用性好</h3>
+    <p class="pt"><b>前提</b>封装和信息隐藏把对象的内部实现与外界隔离，对象因此成为独立性较强的模块。独立性是重用的前提，内部随便被外部改的东西，搬到哪里都得连它的调用环境一起搬。判断封装做没做到，看外部能不能绕过操作直接改到内部数据。</p>
+    <p class="pt"><b>重用方式一</b>创建该类的实例，直接使用它，适用于新系统和原系统行为完全一致的场合。这种方式改的只是参数，类的代码一行不动。几所学校共用同一个类，靠的是把差异都做成了参数。</p>
+    <p class="pt"><b>重用方式二</b>从它派生出满足当前需要的新类，把不一样的地方在子类里改掉或者加上去。两条路的区别在要不要改行为，只换数据用实例，要改行为才派生。派生时只该改不一样的那部分，一样的那部分留给父类。</p>
+    <p class="pt"><b>标准函数库的短处</b>标准函数库把函数当预制件，但函数缺乏必要的柔性，适应不了不同应用场合的不同需要，算不上理想的可重用成分。根子在函数只认参数不认上下文，业务规则一进来就没法通用。函数库的接口由调用方定，对象的接口由自己定，柔性就差在这里。</p>
+    <p class="pt"><b>继承的长处</b>继承性让子类既重用父类的数据结构和程序代码，又能在父类的基础上修改和扩充，而且这种修改不影响原有类的使用。要注意的是父类的接口一旦改动，所有子类都会跟着受影响。所以父类的设计要比子类保守，改一次要顾到所有下家。</p>
+  </div>
+  <div class="blog">
+    <p>你给几家学校做过教务系统，每次都要重写一遍学籍校验，因为上一版那堆函数跟当时的表单、当时的数据库字段绑在一起，抽不出来。标准函数库能提供的是开平方、格式化日期这类跟场合无关的零件，一碰业务规则就没了柔性，这也是很多团队宁可复制粘贴也不肯建公共库的原因。</p>
+    <p>对象的重用有两条路，走哪条取决于你要改的东西有多少。一条是创建实例，同一个类在几所学校各开一份实例，行为完全一样，参数不同而已；另一条是从这个类派生出子类，把不一样的地方在子类里改掉，父类那部分代码一行不动，原有系统照常使用。后一条路依赖封装，因为对象的内部实现对外隔离，子类只按父类露出来的接口接上去，改自己的部分不会波及别人。</p>
+  </div>
+</section>
+
+<section class="row" id="u5">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>4. 较易开发大型软件产品</h4>
+    <p>用面向对象方法学开发软件时，构成软件系统的每个对象就像一个微型程序，有自己的数据、操作、功能和用途，因此，可以把一个大型软件产品分解成一系列本质上相互独立的小产品来处理，这就不仅降低了开发的技术难度，而且也使得对开发工作的管理比较容易。</p>
+  </div>
+  <div class="note">
+    <h3>较易开发大型软件产品</h3>
+    <p class="pt"><b>对象的形态</b>每个对象像一个微型程序，有自己的数据、操作、功能和用途，可以单独编写、单独测试。这个形态决定了它适合交给一个人负责到底。能不能单独测试，是判断对象边界划得对不对的一条实用标准。</p>
+    <p class="pt"><b>怎么拆</b>把一个大型软件产品分解成一系列本质上相互独立的小产品来处理，独立性来自对象之间约定好的接口。拆得对不对，看两块之间是不是只通过少数几个操作打交道，接口太多的那部分需要重新划界。划分的依据通常是职责，一个对象只干一件事，接口自然就少。</p>
+    <p class="pt"><b>两处收益</b>技术难度降低，因为每个人只需要读懂自己负责的那几个对象；管理变容易，因为任务、进度和责任人都能按对象切开。这两件事其实是同一个划分带来的，边界跟一个人掌握得住的单位对上了，两边同时受益。所以粒度不是越细越好，细到一个人管不过来，管理成本反而上升。</p>
+  </div>
+  <div class="blog">
+    <p>团队做到二十来人的时候，教务系统的代码已经堆到一个人读不完的规模，如果每个人都得先读懂全部代码才敢动手，这个项目基本推不动。把系统拆成一批对象以后，每个人只对几个对象负责，读的范围被压到他管得住的大小，改坏了也能很快发现是在自己这一块。</p>
+    <p>拆开以后还有一层好处落在管理上，带过项目的人体会更深。任务能按对象分派，进度能按对象统计，接口谈清楚以后几个小组可以并行往前推，出了问题也能定位到具体是哪个对象没守住约定。技术难度下降和管理变容易是同一件事的两面，因为划分出来的边界刚好和一个人脑子里装得下的单位重合。</p>
+  </div>
+</section>
+
+<section class="row" id="u6">
+  <div class="slide">
+    <div class="tag">9.1.2　面向对象方法学的优点</div>
+    <h4>5. 可维护性好</h4>
+    <ul>
+      <li>面向对象的软件稳定性比较好。</li>
+      <li>面向对象的软件比较容易修改。</li>
+      <li>面向对象的软件比较容易理解。</li>
+      <li>易于测试和调试。</li>
+    </ul>
+    <div class="lnote"><b>比较容易理解</b>：面向对象的软件技术符合人们习惯的思维方式，用这种方法所建立的软件系统的结构与问题空间的结构基本一致。因此，面向对象的软件系统比较容易理解。</div>
+    <div class="lnote"><b>易于测试和调试</b>：对面向对象的软件进行维护，主要通过从已有类派生出一些新类来实现。因此，维护后的测试和调试工作也主要围绕这些新派生出来的类进行。类是独立性很强的模块，向类的实例发消息即可运行它，观察它是否能正确地完成要求它做的工作，对类的测试通常比较容易实现，如果发现错误也往往集中在类的内部，比较容易调试。</div>
+  </div>
+  <div class="note">
+    <h3>可维护性好</h3>
+    <p class="pt"><b>四条表现</b>可维护性好落在四件事上，稳定性比较好、比较容易修改、比较容易理解、易于测试和调试。这四条的次序有讲究，后三条都靠第一条撑着。四条里最容易落空的是最后一条，测试常常被排到进度后面。</p>
+    <p class="pt"><b>为什么好理解</b>软件的结构与问题空间的结构基本一致，读代码时不用先在脑子里把业务名词翻译成模块名。理解的快慢取决于翻译的次数，翻译越少，接手的人上手越快。新人上手的第一周，基本都花在这层翻译上。</p>
+    <p class="pt"><b>维护怎么做</b>维护主要通过从已有类派生出一些新类来实现，测试和调试也围绕新派生出来的那几个类进行。这样做的前提是原有类的接口稳定，一旦回头改父类，波及面立刻扩散到所有子类。派生之前先确认父类的接口够用，不够用就该改父类，别在子类里绕。</p>
+    <p class="pt"><b>为什么好测</b>类是独立性很强的模块，向它的实例发一条消息就能运行并观察它是否完成了要求的工作，对类的测试通常比较容易实现。出错时错误往往集中在类内部，不必顺着长长的调用链一路排查。所以测试用例可以按类来组织，一个类一组，互不干扰。</p>
+  </div>
+  <div class="blog">
+    <p>系统上线两三年，团队里最费时间的活往往落在读旧代码上，因为新功能写起来有章可循，搞明白前人当初为什么这么写却没什么章法。面向对象的系统里，结构与问题空间的结构基本一致，看到选课记录对象就知道它对应现实里的一张选课单，读的时候不用先在脑子里做一次翻译，一个模块读下来能省掉一半时间。</p>
+    <p>修改同样落在小范围，动一个类不必担心另外几个类跟着塌。维护多数时候是从已有的类派生出新类，比如给重修的成绩加一条换算规则，派生一个子类覆盖换算的方法，原来那部分代码不动，已经在跑的功能不受影响。测试跟着缩小到新派生出来的那几个类，给实例发一条消息看它返回什么，对不对当场就知道，出了错也多半在类内部，不必顺着二十层调用链一路排查。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>9.3　面向对象建模</span></h2>
+
+<section class="row" id="u7">
+  <div class="slide">
+    <div class="tag">9.3　面向对象建模</div>
+    <h4>3 种形式的模型</h4>
+    <p>用面向对象方法开发软件，通常需要建立 3 种形式的模型，它们分别是描述系统数据结构的对象模型，描述系统控制结构的动态模型和描述系统功能的功能模型。</p>
+    <p>一个典型的软件系统使用数据结构（对象模型），执行操作（动态模型），并且完成数据值的变化（功能模型）。</p>
+    <p>这 3 种模型都涉及数据、控制和操作等共同的概念，只不过每种模型描述的侧重点不同。</p>
+    <p>这 3 种模型从 3 个不同但又密切相关的角度模拟目标系统，它们各自从不同侧面反映了系统的实质性内容，综合起来则全面地反映了对目标系统的要求。</p>
+  </div>
+  <div class="note">
+    <h3>3 种形式的模型</h3>
+    <p class="pt"><b>三种模型</b>用面向对象方法开发软件通常需要建立三种模型，描述系统数据结构的对象模型、描述系统控制结构的动态模型和描述系统功能的功能模型。三者的区别落在描述的侧重点上，它们说的是同一个系统。评审时经常争的是某张图该归哪一类，判断的办法是看它主要在说数据、说时序还是说计算。</p>
+    <p class="pt"><b>各自管什么</b>一个典型的软件系统使用数据结构、执行操作、并且完成数据值的变化，这三件事分别由对象模型、动态模型和功能模型来描述。缺一件，系统就有某个侧面没有交代。三件事对不上，说明有一张图没跟上另外两张。</p>
+    <p class="pt"><b>共同点</b>三种模型都涉及数据、控制和操作这些共同的概念，只是每种模型把哪个摆到前面不一样。所以三张图之间能互相印证，一张图上的实体在另外两张里应该找得到。互相印证靠的是同一批名字，名字不统一，三张图就对不起来。</p>
+    <p class="pt"><b>合起来</b>三个模型从三个不同但又密切相关的角度模拟目标系统，各自反映一个侧面，综合起来才能全面反映对目标系统的要求。单独一张图都不足以说明系统要做什么。评审时三张图要一起过，单独过一张很容易放过矛盾。</p>
+  </div>
+  <div class="blog">
+    <p>一次选课，你得说清三件事才算把它讲明白：系统里有哪些东西，学生、课程、教学班；点下按钮以后系统按什么顺序动作；最后到底发生了什么。这三件事分别落在对象模型、动态模型和功能模型上，各自的侧重点不同，缺一件就说不完整。</p>
+    <p>三个模型用的其实是同一批概念，数据、控制、操作在每个模型里都出现，只是哪个被摆到前面不一样。分开建的好处是每一张图都能单独看懂，审查的时候可以分头找人，管数据的人看对象模型，管流程的人看动态模型，一份说明书拆成三份，每份的篇幅都降到一个人一个下午能过完的量。综合起来才算对目标系统的完整要求，任何一张单独拿出来，都不足以说明这个系统到底要做什么。</p>
+  </div>
+</section>
+
+<section class="row" id="u8">
+  <div class="slide">
+    <div class="tag">9.3　面向对象建模</div>
+    <h4>3 种形式的模型</h4>
+    <p class="lq">描述系统数据结构　描述系统控制结构　描述系统功能</p>
+    <ol>
+      <li><b>对象模型（object model）</b>：定义实体，描述系统数据，定义“对谁做”</li>
+      <li><b>动态模型（dynamic model）</b>：描述系统控制结构，规定“何时做”</li>
+      <li><b>功能模型（functional model）</b>：描述系统功能，指明系统应“做什么”</li>
+    </ol>
+    <div class="fig">
+      <svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif" fill="currentColor">
+        <circle cx="360" cy="228" r="150" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="360" cy="228" r="112" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <circle cx="360" cy="228" r="50" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="360" y1="178" x2="360" y2="116" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="403" y1="253" x2="457" y2="284" stroke="currentColor" stroke-width="1.2"/>
+        <line x1="317" y1="253" x2="263" y2="284" stroke="currentColor" stroke-width="1.2"/>
+        <text x="360" y="101" font-size="13" text-anchor="middle">数据、操作、控制</text>
+        <text x="292" y="196" font-size="15" text-anchor="middle">类/对象</text>
+        <text x="292" y="216" font-size="15" text-anchor="middle">模型</text>
+        <text x="452" y="234" font-size="15" text-anchor="middle">动态模型</text>
+        <text x="360" y="310" font-size="15" text-anchor="middle">功能模型</text>
+        <text x="360" y="222" font-size="14" text-anchor="middle">用例图</text>
+        <text x="360" y="242" font-size="11" text-anchor="middle">(Use Case)</text>
+        <rect x="6" y="196" width="120" height="50" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="66" y="218" font-size="13" text-anchor="middle">描述系统</text>
+        <text x="66" y="238" font-size="13" text-anchor="middle">数据结构</text>
+        <line x1="126" y1="221" x2="262" y2="200" stroke="currentColor" stroke-width="1"/>
+        <rect x="560" y="96" width="132" height="50" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="626" y="118" font-size="13" text-anchor="middle">描述系统</text>
+        <text x="626" y="138" font-size="13" text-anchor="middle">控制结构</text>
+        <line x1="560" y1="142" x2="478" y2="180" stroke="currentColor" stroke-width="1"/>
+        <rect x="562" y="318" width="128" height="50" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <text x="626" y="340" font-size="13" text-anchor="middle">描述系统</text>
+        <text x="626" y="360" font-size="13" text-anchor="middle">功能</text>
+        <line x1="562" y1="342" x2="432" y2="300" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="figcap">3 种形式的模型与用例图</div>
+    <div class="fig">
+      <svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif" fill="currentColor">
+        <defs><marker id="a91" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor"/></marker></defs>
+        <rect x="20" y="62" width="150" height="46" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <text x="95" y="91" font-size="16" text-anchor="middle">对象模型</text>
+        <rect x="255" y="62" width="150" height="46" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <text x="330" y="91" font-size="16" text-anchor="middle">动态模型</text>
+        <rect x="490" y="62" width="150" height="46" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <text x="565" y="91" font-size="16" text-anchor="middle">功能模型</text>
+        <line x1="170" y1="85" x2="253" y2="85" stroke="currentColor" stroke-width="1.2" marker-end="url(#a91)"/>
+        <line x1="405" y1="85" x2="488" y2="85" stroke="currentColor" stroke-width="1.2" marker-end="url(#a91)"/>
+        <path d="M565,62 L565,26 L95,26 L95,60" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#a91)"/>
+      </svg>
+    </div>
+    <div class="figcap">对象模型 → 动态模型 → 功能模型，再从功能模型回到对象模型</div>
+  </div>
+  <div class="note">
+    <h3>三种模型的分工</h3>
+    <p class="pt"><b>对象模型</b>对象模型定义实体、描述系统数据，回答的是对谁做。它是另外两张图的落脚点，动态模型里的状态和功能模型里的数据流，主语都得是这里列出来的对象。类图上找不到的东西出现在另外两张图上，那一定是画错了。</p>
+    <p class="pt"><b>动态模型</b>动态模型描述系统的控制结构，回答何时做，规定一件事在什么条件下被触发、按什么顺序推进。它管的是时序和条件，不管每一步算出什么值。状态图画的是单个对象的一生，不是整个系统的流程。</p>
+    <p class="pt"><b>功能模型</b>功能模型描述系统功能，回答做什么，指明每一步的输入和输出。后两个模型容易混，动态模型说什么时候动，功能模型说动完得到什么。把两者混起来，画出来的图同时有时序和数据流，谁也读不懂。</p>
+    <p class="pt"><b>三张图的顺序</b>对象模型先建，动态模型和功能模型挂在它上面，最后还要从功能模型回到对象模型，补齐漏掉的属性和服务。这条回路是必要的，功能推演经常暴露出对象模型里缺的东西。很多项目在这一步才发现，功能模型里用到的一项数据，对象模型里根本没有地方存。</p>
+  </div>
+  <div class="blog">
+    <p>一份陌生的系统设计摆在面前，最先要弄清的是这套东西对谁做，对象模型回答的正是这个，它把系统里的实体列出来，说清每个实体记哪些数据。什么时候做归动态模型，它描述控制结构，规定一件事在什么条件下被触发、按什么顺序推进；做什么归功能模型，它描述系统功能，指明每一步输入什么、输出什么。</p>
+    <p>三张图要交叉检查，一张图上出现的实体和动作，另外两张里都得找得到，找不到就是某处漏了或者写重了。只画对象模型，你会知道系统里有哪些东西，却不知道它们怎么动；只画功能模型，数据从哪来到哪去就全靠猜。少画一张，等到集成的时候才发现漏掉的东西，往往要动结构才能补上，那时候改一个类的代价比画图时大得多。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>本章小结</span></h2>
+
+<section class="row" id="u9">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>要点 1 与 2</h4>
+    <ol>
+      <li>面向对象范型明显优于结构化范型，使用面向对象范型能够开发出稳定性好、可重用性好和可维护性好的软件。</li>
+      <li>面向对象方法学比较自然地模拟了人类认识客观世界的思维方式，在结构上尽可能一致。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>范型与思维方式</h3>
+    <p class="pt"><b>范型的比较</b>面向对象范型明显优于结构化范型，用它能够开发出稳定性好、可重用性好和可维护性好的软件。这几个好来自同一个结构选择，结构建在问题域上，改动才局部，局部了才好复用、好维护。说它优，指的是同样的需求变更下改动更小，写起来反倒常常更慢一些。</p>
+    <p class="pt"><b>思维方式</b>面向对象方法学比较自然地模拟了人类认识客观世界的思维方式，在结构上尽可能与问题空间保持一致。判断一致到什么程度，看业务人员能不能读懂类图上的名词，读得懂说明抽象没有跑偏。这条也是面向对象方法学被接受的最直接理由。</p>
+  </div>
+  <div class="blog">
+    <p>把整章的意思收拢，面向对象这套东西被接受，是因为它让软件的结构跟人对问题的理解对上了。你脑子里想的是学生、课程、订单、发票，代码里也是这些词，中间没有一层需要翻译的抽象，改需求的时候两边指的是同一批东西。</p>
+    <p>同一次需求变更，两种拆法的代价差得很远。学校要求一门课拆成单双周两段，按功能拆的系统要在课程表、教室分配、教师工时各改一遍，几个模块都得跟着动；按对象拆的系统只改课程对象里的排课方法，别的类不用碰。稳定性、可重用性、可维护性这三个说法，都是从同一个结构选择里长出来的，结构稳了改动才局部，局部了才谈得上重新组装和重新测试。</p>
+  </div>
+</section>
+
+<section class="row" id="u10">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>要点 3</h4>
+    <ol start="3">
+      <li>系统中每个对象都属于一个特定的对象类。类是对具有相同属性和行为的一组相似对象的定义。按照子类、父类的关系，把众多的类进一步组织成一个层次系统，处于下一层次上的类可以自动继承位于上一层次的类的属性和行为。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>类、层次与继承</h3>
+    <p class="pt"><b>类</b>类是对具有相同属性和行为的一组相似对象的定义，它描述共性，不描述某一个个体。判断两个对象属不属于同一个类，看它们的属性和行为集合是否一致，数据不同不算差别。类名取得不对，后面所有的判断都会跟着偏。</p>
+    <p class="pt"><b>归属</b>系统中每个对象都属于一个特定的对象类，对象是类的实例。类与实例的关系类似图纸和实物，改类等于改所有实例的行为，改实例只影响它自己。判断一个东西该不该单独成类，看它有没有自己独立的状态。</p>
+    <p class="pt"><b>层次</b>按照子类、父类的关系把众多的类进一步组织成层次系统，越往下越具体，越往上越通用。层次的用处是让公共部分只写一遍，但层次过深时，一个方法到底来自哪一层会变得难查。组织层次的时候按共性往上收，能放到父类的就别在子类里重复写。</p>
+    <p class="pt"><b>继承</b>处于下一层次上的类自动继承位于上一层次的类的属性和行为，不用重写。继承是自动的，父类的改动会顺着层次往下传，改父类之前得先看清有多少子类在用它。继承用得对不对，看子类能不能顶替父类出现在任何地方，顶替以后行为还得说得通。</p>
+  </div>
+  <div class="blog">
+    <p>新生入学那天，系统里要建一批学生记录，你不会给每个学生各写一段代码，通常的做法是先定义一个学生类，说清每个学生都有学号、姓名、已选课程，都能选课、退课，再按这个定义造出实例。类是定义，实例是按定义造出来的具体东西，这个区分在写代码的第一天就要立住，混了以后所有的判断都会跟着错。</p>
+    <p>类还能按父子关系排成层次，越往下的类越具体，越往上的类越通用。研究生也是学生，学生类里定好的属性和行为，研究生类自动就有，只需要再补上导师、论文这些只属于它的东西。层次排好以后，改一条公共规则只动父类，所有子类跟着生效；反过来，子类的改动关在自己里面，不会倒灌回父类，这也是继承比复制粘贴可靠的地方。</p>
+  </div>
+</section>
+
+<section class="row" id="u11">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>要点 4</h4>
+    <ol start="4">
+      <li>用面向对象观点建立系统的模型，分别是描述系统静态结构的对象模型、描述系统控制结构的动态模型以及描述系统计算结构的功能模型。其中，对象模型是最基本、最核心、最重要的。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>对象模型的地位</h3>
+    <p class="pt"><b>三种模型</b>用面向对象的观点建立系统的模型，得到的是描述静态结构的对象模型、描述控制结构的动态模型和描述计算结构的功能模型。静态指结构不随时间变，动态指状态随时间变。功能模型说的计算结构，指数据怎么被一步步变换成结果，跟程序内部的调用结构无关。</p>
+    <p class="pt"><b>轻重</b>三种模型里对象模型是最基本、最核心、最重要的，另外两个模型都得拿对象当主语。实体没定下来，状态机和数据流就没有落脚的地方。评审的顺序也照这个来，先过对象模型，再过后两张。</p>
+    <p class="pt"><b>判断依据</b>判断对象模型是否立住，看它能不能独立回答系统里有哪些东西、各自记什么、彼此什么关系。这三问答不上来，先去补对象模型，别急着画流程图。用户读不懂类图没关系，让他照着这三问把业务说一遍，缺哪一块当场就能听出来。</p>
+  </div>
+  <div class="blog">
+    <p>三种模型里，对象模型被摆在最前面，因为它定的是系统里有哪些东西，后面两张图都挂在这些东西上。实体没找对，动态模型画出来的状态机就没有主语，功能模型画出来的数据流也不知道从哪个对象流出、流进哪个对象，一处错了，另外两张图就得跟着重画大半。</p>
+    <p>一种常见的失败是跳过对象模型直接去画流程，图看着漂亮，落地时处处对不上。流程画得很顺，一落到代码就发现同一条数据在好几个地方各存一份，谁也不知道哪份是真的，对账的时候只能人工比对，一个月里能查出十几条不一致。先把实体和数据定下来，再去看这些实体在什么条件下动、动的时候算出什么，顺序反过来做，返工的量会大得多。</p>
+  </div>
+</section>
+
+<section class="row" id="u12">
+  <div class="slide">
+    <div class="tag">本章小结</div>
+    <h4>要点 5</h4>
+    <ol start="5">
+      <li>统一建模语言 UML 是国际对象管理组织 OMG 批准的基于面向对象技术的标准建模语言。使用 UML 的类图来建立对象模型，使用 UML 的状态图来建立动态模型，使用数据流图或 UML 的用例图来建立功能模型。在 UML 中把用用例图建立起来的系统模型称为用例模型。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>UML 与三种图</h3>
+    <p class="pt"><b>UML</b>UML 是国际对象管理组织 OMG 批准的、基于面向对象技术的标准建模语言，它的作用是统一记号，让不同团队画出来的图能互相读懂。标准建模语言这个身份意味着它只管怎么画，不管用什么过程去画。统一记号省下的正是沟通成本，换个团队不用重新学一套画法。</p>
+    <p class="pt"><b>对象模型用什么画</b>对象模型用 UML 的类图来建立，类图表达类、属性、操作以及类之间的关联和继承。图上一个方框就是一个类，方框之间连线的种类决定它们是什么关系。类图不表达时序，一件事什么时候发生它管不了。</p>
+    <p class="pt"><b>动态模型用什么画</b>动态模型用 UML 的状态图来建立，状态图表达一个对象在生命周期里经历哪些状态、被哪些事件推动着转换。一个对象配一张状态图，不把好几个对象混在一张图上。状态图里的状态指对象的状态，不是整个系统的状态。</p>
+    <p class="pt"><b>功能模型用什么画</b>功能模型用数据流图或 UML 的用例图来建立，用例图建起来的模型叫用例模型。用例图站在系统外面看，说谁能用系统做什么；数据流图站在系统里面看，说数据怎么流动和被加工。两种画法可以并用，用例图说清谁用，数据流图说清怎么算。</p>
+  </div>
+  <div class="blog">
+    <p>九十年代中期以前，面向对象的画法有好几套，Booch 一套、Rumbaugh 一套、Jacobson 一套，同一张图换个团队就看不懂，招人进来先得培训一阵子记号。OMG 后来把这几家并成 UML 作为标准，今天说给系统建对象模型，默认就是用 UML 的类图画。</p>
+    <p>三种模型在 UML 里各自有对应的图，日常用到的就那么几种。对象模型用类图，动态模型用状态图，功能模型用数据流图或者用例图，用例图画出来的那套东西又叫用例模型。选哪张图跟个人风格无关，图画错了，交付出去的文档就只能当摆设，谁也没法拿它去核对系统到底做成了什么样。</p>
+  </div>
+</section>
+<nav class="chnav"><b>其他章节</b><a href="/qut/se/ch01.html">第 1 章 软件工程学概述</a><a href="/qut/se/ch02.html">第 2 章 可行性研究</a><a href="/qut/se/ch03.html">第 3 章 需求分析</a><a href="/qut/se/ch05.html">第 5 章 总体设计</a><a href="/qut/se/ch06.html">第 6 章 详细设计</a><a href="/qut/se/ch07.html">第 7 章 实现</a><a href="/qut/se/ch08.html">第 8 章 维护</a><a class="cur" href="/qut/se/ch09.html">第 9 章 面向对象方法学引论</a><a href="/qut/se/ch10.html">第 10 章 面向对象分析</a><a href="/qut/se/ch11.html">第 11 章 面向对象设计</a><a href="/qut/se/ch12.html">第 12 章 面向对象实现</a></nav>
+<footer>
+  左栏文字取自课件原片，图形按原图重画；右栏是解释，措辞与课件原文不同。
+</footer>
+<script>
+(function(){
+  var p = document.getElementById('prog');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    p.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需求分析 · 课件对照</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f2ea;color:#1a1815;line-height:1.85;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+a{color:#8a4b16}
+header{position:sticky;top:0;z-index:50;background:rgba(245,242,234,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid #e2dccd}
+.bar{max-width:1880px;margin:0 auto;padding:9px 26px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap}
+.brand small{font-weight:400;color:#7b7365;margin-left:8px;font-size:12px}
+.nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#5a5348;text-decoration:none;padding:4px 11px;border-radius:999px}
+.nav a:hover{background:#e6e0d1;color:#1a1815}
+#prog{position:fixed;top:0;left:0;height:2px;background:#b4622a;width:0;z-index:60}
+
+.hero{max-width:1880px;margin:0 auto;padding:52px 26px 8px}
+.hero h1{font-size:clamp(28px,3vw,40px);margin:0 0 10px;line-height:1.3;
+  font-family:"Songti SC","SimSun",serif;font-weight:700}
+.hero .sub{margin:0;color:#7b7365;font-size:14px}
+.intro{max-width:76ch;margin:26px 0 0;font-size:16.5px;line-height:1.95;color:#2c2820}
+.intro p{margin:0 0 14px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 4px;max-width:1100px}
+.map .m{background:#fffdf8;border:1px solid #e5dfd1;border-radius:8px;padding:12px 14px;font-size:14px;color:#4a443a;line-height:1.7}
+.map .m b{display:block;color:#2b3a6b;font-size:13.5px;margin-bottom:3px}
+
+h2.sec{max-width:1880px;margin:0 auto;padding:42px 26px 2px;font-size:13px;letter-spacing:.12em;color:#9a7a52;
+  font-weight:600;display:flex;align-items:center;gap:14px}
+h2.sec::after{content:"";flex:1;height:1px;background:#ded7c7}
+h2.sec span{font-size:20px;letter-spacing:0;color:#241f16;font-family:"Songti SC","SimSun",serif}
+
+.row{max-width:1880px;margin:0 auto;padding:34px 26px;
+  display:grid;grid-template-columns:minmax(0,31%) minmax(0,31%) minmax(0,1fr);
+  gap:clamp(20px,2.2vw,42px);align-items:start;border-top:1px dashed #e0d9c9;scroll-margin-top:62px}
+
+/* 左：课件原文 */
+.slide{background:#fffdf8;border:1px solid #e5dfd1;border-radius:10px;padding:18px 20px;
+  box-shadow:0 14px 32px -26px rgba(60,45,20,.55);font-size:14.5px;line-height:1.75}
+.tag{font-size:11.5px;letter-spacing:.08em;color:#a99c85}
+.slide h4{font-size:15.5px;margin:3px 0 12px;color:#2b3a6b;font-weight:700;line-height:1.4}
+.slide ol,.slide ul{margin:0;padding-left:1.3em}
+.slide li{margin-bottom:8px}
+.slide li:last-child{margin-bottom:0}
+.slide li b{font-weight:600}
+.slide li p{margin:4px 0 0;color:#3d372d;font-size:14px}
+.lq{border-left:2px solid #e2a97a;padding:2px 0 2px 11px;margin:0 0 10px;color:#3d372d;font-size:14px}
+.lnote{background:#f8f3e8;border-radius:6px;padding:8px 11px;font-size:13.5px;color:#4a443a;margin-top:10px}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:12px;color:#8b8373;text-align:center;margin-top:6px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:#8b7a5f;white-space:nowrap}
+.kv dd{margin:0}
+
+/* 中：逐条解释 */
+.note{font-size:15px}
+.note h3{font-size:16.5px;margin:0 0 10px;line-height:1.45;font-weight:700;
+  font-family:"Songti SC","SimSun",serif;color:#241f16}
+.note p{margin:0 0 12px;color:#332e26}
+.note p:last-child{margin-bottom:0}
+.note .lead{color:#5f584b}
+.note .pt{border-left:2px solid #e8dcc4;padding:0 0 0 11px;margin:0 0 11px;color:#332e26}
+.note .pt b{display:block;color:#8a4b16;font-weight:600;font-size:13.5px;line-height:1.55;margin-bottom:1px}
+
+/* 右：博客 */
+.blog{font-size:15.5px;line-height:2.0;color:#2c2820;max-width:64ch}
+.blog p{margin:0 0 14px}
+.blog p:first-child::first-letter{font-size:1.05em}
+.blog em{font-style:normal;background:linear-gradient(transparent 62%,#ffe3b0 62%);padding:0 .1em}
+
+.tbl-wrap{overflow-x:auto;margin:8px 0 20px}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+table.cmp th,table.cmp td{border-bottom:1px solid #e3ddd0;padding:9px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:#efe9dc;font-weight:600;color:#4a443a;font-size:13px}
+table.cmp td:first-child{white-space:nowrap;color:#1a1815;font-weight:600}
+
+footer{max-width:1880px;margin:36px auto 70px;padding:24px 26px;border-top:1px dashed #ded7c7;
+  color:#8b8373;font-size:13.5px}
+
+@media (max-width:1180px){
+  .row{grid-template-columns:1fr;gap:16px}
+  .bar{padding:8px 16px}
+  .nav{display:none}
+  .hero,.row,h2.sec,footer{padding-left:16px;padding-right:16px}
+  .map{grid-template-columns:1fr}
+}
+@media print{
+  header,#prog{display:none}
+  .row{page-break-inside:avoid;grid-template-columns:29% 31% 1fr}
+  body{background:#fff}
+}
+
+.mobile-tip{display:none}
+@media (max-width:1179px){
+.mobile-tip{display:block;margin:0 0 18px;padding:10px 14px;border-left:2px solid #c98a4b;
+background:rgba(201,138,75,.08);font-size:14px;line-height:1.7}
+}
+.chnav{margin:44px auto 0;padding:18px 0 0;border-top:1px dashed #ded7c7;font-size:14px;line-height:2.2}
+.chnav b{display:block;font-size:13px;color:#8b8373;font-weight:600;letter-spacing:.06em;margin-bottom:6px}
+.chnav a{display:inline-block;margin:0 10px 6px 0;padding:2px 10px;border:1px solid #e0d9c9;border-radius:999px;
+color:#4a443a;text-decoration:none}
+.chnav a:hover{border-color:#c9a06a;color:#8a4b16}
+.chnav a.cur{border-color:#c9a06a;color:#8a4b16;font-weight:600}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header><div class="bar">
+  <div class="brand"><a class="brand" href="/" style="color:inherit;text-decoration:none">← 返回博客<small>第 3 章 需求分析</small></a></div>
+  <nav class="nav"><a href="#u1">分析方法的准则</a><a href="#u2">获取需求的方法</a><a href="#u3">实体联系图</a><a href="#u9">状态转换图</a><a href="#u18">验证需求</a></nav>
+</div></header>
+
+<section class="hero">
+  <p class="mobile-tip">这一页是三栏对照，手机上会自动堆成一列，读起来很挤。建议在电脑上打开。</p><h1>第 3 章　需求分析</h1>
+  <p class="sub">左栏课件原文，中栏逐条解释，右栏讲解。</p>
+  <div class="intro">
+    <p>假设学院让你做一个图书管理系统，你去问图书馆的老师，老师想了半天给你一句话：能借、能还、能查。你觉得挺清楚，回去画了两个月的界面，做出来第一天就被问住了，借书证丢了怎么办，超期一天罚多少钱，老师最多能借几本，毕业班的学生还能不能借。</p>
+    <p>这些问题没有一条写在需求里，因为老师说的“能借能还”是他脑子里的那套流程，那套流程他用了十几年，早就觉得不必解释了。你按字面做，做出来的是另一套流程，两套之间差着几十个细节。</p>
+    <p>需求分析要干的事，就是把这些“不必解释”的部分一句句挖出来，变成能写在纸上、能拿给别人核对的东西：系统里存哪些数据，对外提供哪些处理，遇到什么情况做什么反应。</p>
+    <p>挖出来的东西还得画成图，图比文字好核对，用户看不懂数据字典，看得懂方框和连线。这一章讲的正是三张图、一套问法，以及最后怎么把这些需求验一遍。</p>
+  </div>
+  <div class="map">
+    <div class="m"><b>引言　结构化分析方法的准则</b>做需求分析要建哪几个模型</div>
+    <div class="m"><b>3.2 与用户沟通获取需求的方法</b>怎么问，用户才说得出来</div>
+    <div class="m"><b>3.4 实体联系图</b>数据怎么组织成模型</div>
+    <div class="m"><b>3.6 状态转换图</b>系统的行为怎么画</div>
+    <div class="m"><b>3.8 验证软件需求</b>写完的需求怎么查</div>
+  </div>
+</section>
+
+<h2 class="sec"><span>引言　结构化分析方法的准则</span></h2>
+
+<section class="row" id="u1">
+  <div class="slide">
+    <div class="tag">第 3 章　需求分析</div>
+    <h4>结构化分析方法共同遵守的准则</h4>
+    <p class="lq">尽管目前有许多不同的用于需求分析的结构化分析方法，但是，所有这些分析方法都遵守下述准则。</p>
+    <ol>
+      <li><b>必须理解并描述问题的信息域</b>，根据这条准则应该建立数据模型。</li>
+      <li><b>必须定义软件应完成的功能</b>，这条准则要求建立功能模型。</li>
+      <li><b>必须描述作为外部事件结果的软件行为</b>，这条准则要求建立行为模型。</li>
+      <li><b>必须对描述信息、功能和行为的模型进行分解</b>，用层次的方式展示细节。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>四条准则</h3>
+    <p class="pt"><b>适用范围</b>结构化分析方法有很多种，下面这几条是所有方法共同遵守的，规定的是必须建哪几个模型。它们不规定记号怎么画，也不规定先做哪一个，所以换一套方法，这几条照样成立。</p>
+    <p class="pt"><b>信息域</b>先弄清系统里有哪些数据、它们之间怎么关联，据此建数据模型。数据模型回答“系统要记住什么”，是另外两个模型的地基。数据模型没定，功能模型里就会冒出一堆没有归属的数据。</p>
+    <p class="pt"><b>功能</b>定义软件必须完成哪些处理，据此建功能模型。功能模型回答“系统要做什么”，通常用数据流图表达，一层一层往下拆。拆到每一条输入怎么变成输出都说得清，这个模型才算合格。</p>
+    <p class="pt"><b>行为</b>描述外部事件引起的反应，据此建行为模型。行为模型回答“什么时候做什么”，状态转换图是它最常见的载体。</p>
+    <p class="pt"><b>分解</b>三个模型都要一层层往下拆，用层次展示细节。不分层，读的人一上来就被满屏的方框淹掉，评审也无从下手。</p>
+  </div>
+  <div class="blog">
+    <p>接手一个陌生系统，最难受的往往是手里只有一份几十页的文字说明，代码倒在其次。从头读到尾，你说不清系统里到底存了哪些东西、谁会来用它、出了故障该有什么反应，拿去跟用户核对，双方各读各的理解，等做出来才发现分歧。</p>
+    <p>所以分析阶段要先把这些说不清的地方变成几张能对着看的图。系统里有哪些数据对象、它们之间怎么连，定下来是数据模型；系统对外要做哪些事、一件事从哪个输入走到哪个输出，画出来是功能模型；系统在什么情况下从一种状态跳到另一种状态，那是行为模型。</p>
+    <p>三张图各回答一个问题，缺了哪一张，另外两张都解释不完整。同一个图书系统，数据模型里是数据对象和它们之间的连线，功能模型里是层层拆开的处理，行为模型里只剩状态和事件，三者颗粒度差得很远，谁也替不了谁。</p>
+    <p>图还要一层层往下拆，最上面一层只画大块，往下每展开一层多露出一点细节。不分层的话，读的人一上来就被满屏的方框淹掉，而分层的代价是每次改动都要保证上下两层的接口对得上。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>3.2　与用户沟通获取需求的方法</span></h2>
+
+<section class="row" id="u2">
+  <div class="slide">
+    <div class="tag">3.2.1　访谈</div>
+    <h4>情景分析技术</h4>
+    <p class="lq">在访问用户的过程中使用情景分析技术往往非常有效。所谓情景分析就是对用户将来使用目标系统解决某个具体问题的方法和结果进行分析。</p>
+    <p>情景分析技术的用处主要体现在下述两个方面。</p>
+    <ol>
+      <li>它能在某种程度上演示目标系统的行为，从而便于用户理解，而且还可能进一步揭示出一些分析员目前还不知道的需求。</li>
+      <li>由于情景分析较易为用户所理解，使用这种技术能保证用户在需求分析过程中始终扮演一个积极主动的角色。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>情景分析</h3>
+    <p class="pt"><b>是什么</b>挑一件具体的任务，分析用户将来会怎么用目标系统把它做完、做完之后希望看到什么结果。它分析的是一件事的完整过程，起因、经过和结果连着看。场景选得越具体，用户越容易想起自己当时是怎么绕过去的。</p>
+    <p class="pt"><b>用处一</b>把目标系统的行为演一遍，用户容易理解，还可能揭示出分析员原来不知道的需求。用户讲到卡住的地方，往往就是需求缺口所在，缺口常常藏在“这里我一般找谁签字”这类细节里。</p>
+    <p class="pt"><b>用处二</b>门槛低，用户能一直主动参与，不会变成一问一答。参与感强的时候，用户会自己补充细节，等你把问题一条条列出来反而问不出东西。</p>
+    <p class="pt"><b>容易混的地方</b>情景分析不是编故事，选的场景要真实发生过，或者一定会发生。编出来的场景再顺，也验不出真问题，还会让用户觉得你在替他设计流程。</p>
+  </div>
+  <div class="blog">
+    <p>直接问用户“你们需要什么功能”，多数人答不上来，他能说清楚的是自己每天怎么干活，因为具体的活儿有细节、有顺序，而“功能”这个词对他来说太抽象。换成让他讲一件刚发生过的事，比如上周三那笔报销从填单到钱到账中间经过了谁的手，讲出来的东西就有用了。</p>
+    <p>这种问法叫情景分析，做法是挑一个具体的任务，让用户描述他将来会怎么用新系统把它做完，以及做完之后希望看到什么结果。用户一边讲一边就把系统该有的行为演示了一遍，比如让他走一遍新生报到，从查录取名单讲到发校园卡，中间一串环节全冒出来，讲到卡住的地方，往往就是分析员原来没想到的需求。</p>
+    <p>它还有个附带的好处，用户讲的是自己的活儿，理解起来没有门槛，参与的意愿也就高得多。同样花半天时间，一问一答只能记下零星几条，让他顺着自己的流程讲一遍，能记下的东西多得多，而且每一条背后都有一个他亲手办过的例子。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>3.4　实体联系图</span></h2>
+
+<section class="row" id="u3">
+  <div class="slide">
+    <div class="tag">3.4　实体联系图</div>
+    <h4>数据模型与数据对象</h4>
+    <p class="lq">数据模型中包含 3 种相互关联的信息：数据对象、数据对象的属性及数据对象彼此间相互连接的关系。</p>
+    <p><b>3.4.1　数据对象</b></p>
+    <p>数据对象是对软件必须理解的复合信息的抽象。</p>
+    <p>数据对象可以是外部实体（例如产生或使用信息的任何事物）、事物（例如报表）、行为（例如打电话）、事件（例如响警报）、角色（例如教师、学生）、单位（例如会计科）、地点（例如仓库）或结构（例如文件）等。</p>
+    <p>总之，可以由一组属性来定义的实体都可以被认为是数据对象。</p>
+    <div class="lnote">数据对象只封装了数据而没有对施加于数据上的操作的引用，这是数据对象与面向对象范型中的“类”或“对象”的显著区别。</div>
+  </div>
+  <div class="note">
+    <h3>数据对象</h3>
+    <p class="pt"><b>数据模型三样</b>数据对象、属性、对象之间的连接关系。三样齐了，一个数据模型才算完整，缺一样就只能算零散的信息。</p>
+    <p class="pt"><b>数据对象</b>软件必须理解的那类复合信息的抽象。它由一组属性来定义，属性相同的一组实例就构成同一个数据对象。</p>
+    <p class="pt"><b>可以是</b>外部实体、事物、行为、事件、角色、单位、地点、结构，范围比“业务里的名词”宽得多。仓库是地点，响警报是事件，打电话是行为，都能用属性刻画，所以都算。判断一个东西算不算，看它能不能被一组属性说清楚，跟它在业务里重不重要无关。</p>
+    <p class="pt"><b>判定标准</b>凡是能用一组属性描述清楚的实体，都可以算数据对象。反过来，如果一件事说不清它有哪些属性，通常说明它还不需要单独建模。</p>
+    <p class="pt"><b>与类的区别</b>数据对象只封装数据，不引用施加于数据上的操作。同一个“病人”，在数据对象里是病历号、姓名、性别几项，在类里还要带上入院、转科这些方法。这一条差别决定了数据模型阶段不必讨论方法，讨论了只会拖慢进度。</p>
+  </div>
+  <div class="blog">
+    <p>做住院管理系统的时候，你先要决定系统里到底有哪些东西值得单独记一笔。病人、病房、医生都好说，可是“一次住院”算不算，如果它有自己的入院日期、出院日期和诊断结论，那就得单独记，不然这些信息没地方挂。</p>
+    <p>判断的依据只有一条，能不能用一组属性把它描述清楚。数据对象这个词容易被误会成数据库里的表，它指的是软件必须理解的那类复合信息，来源可以很杂，仓库是一个地点，响警报是一个事件，打电话是一个行为，报表是一个事物，它们都能被一组属性刻画。</p>
+    <p>一套中等规模的系统，数据对象通常只有几十个这个量级，数得太多就该回头看看，是不是把属性也当成了对象。它跟面向对象里的类还有一处不同，数据对象只把数据装在一起，至于这些数据能做什么操作，要等到设计阶段再另外考虑。</p>
+  </div>
+</section>
+
+<section class="row" id="u4">
+  <div class="slide">
+    <div class="tag">3.4.2　属性</div>
+    <h4>属性与标识符</h4>
+    <p>属性定义了数据对象的性质。</p>
+    <p>必须把一个或多个属性定义为“标识符”，也就是说，当人们希望找到数据对象的一个实例时，用标识符属性作为“关键字”（通常简称为“键”）。</p>
+  </div>
+  <div class="note">
+    <h3>属性</h3>
+    <p class="pt"><b>是什么</b>属性定义数据对象的性质，比如姓名、性别、年龄。一个数据对象通常有好几项属性，属性名和它的值合起来描述一个实例。属性写得太粗，后面建表会反复改列；写得太细，又容易把算出来的值混进来。</p>
+    <p class="pt"><b>标识符</b>能唯一指认一个实例的属性，也叫关键字、键。学号唯一指向一个学生，所以学号是标识符；姓名不行，一个年级可能有两个张伟。</p>
+    <p class="pt"><b>一条要求</b>每个数据对象至少要定一个标识符，否则将来没法把它的某个实例挑出来。标识符可以由一个属性充当，也可以由几个属性组合而成。组合标识符要在数据字典里单独标出，否则建表的人会漏掉其中一列。</p>
+    <p class="pt"><b>易错点</b>标识符不一定是天然存在的编号，姓名加出生日期也能凑出一个，只是它不稳定，人改了名字或者录错了日期就失效。实际系统更愿意用系统自己发的号，因为它不受人改动的影响。</p>
+  </div>
+  <div class="blog">
+    <p>学校里重名的人不少，你按姓名去查，查出来两条记录，还是不知道该改哪一条，这时候起作用的是学号，它唯一地指向一个具体的学生。属性干的就是这件事，把数据对象的性质一条条写下来，其中能唯一指认一个实例的那一条被定成标识符。</p>
+    <p>标识符不一定是天然存在的编号，如果没有学号，姓名加出生日期也能凑出一个，撞车的概率不高，但是不稳定，人改了名字或者录错了日期就失效。所以实际系统里更愿意用系统自己发的号，它不会被改名和录入错误搅乱。</p>
+    <p>一个数据对象至少要有一个标识符，否则将来没法把它的某个实例挑出来。一张病人表如果没有病历号，想找其中某一个人就只剩逐行比对，比对出来的结果还未必唯一，碰上同名同姓，你甚至不知道改的是不是那一行。</p>
+  </div>
+</section>
+
+<section class="row" id="u5">
+  <div class="slide">
+    <div class="tag">3.4.3　联系</div>
+    <h4>联系的三种类型</h4>
+    <p class="lq">客观世界中的事物彼此间往往是有联系的。数据对象彼此之间相互连接的方式称为联系，也称为关系。联系可分为以下 3 种类型。</p>
+    <ol>
+      <li><b>一对一联系（1∶1）</b>
+        <p>例如，一个部门有一个经理，而每个经理只在一个部门任职，则部门与经理的联系是一对一的。</p></li>
+      <li><b>一对多联系（1∶N）</b>
+        <p>例如，某校教师与课程之间存在一对多的联系“教”，即每位教师可以教多门课程，但是每门课程只能由一位教师来教。</p></li>
+      <li><b>多对多联系（M∶N）</b>
+        <p>例如，学生与课程间的联系（“学”）是多对多的，即一个学生可以学多门课程，而每门课程可以有多个学生来学。</p></li>
+    </ol>
+    <div class="lnote">联系也可能有属性。例如，学生“学”某门课程所取得的成绩，既不是学生的属性也不是课程的属性。由于“成绩”既依赖于某名特定的学生又依赖于某门特定的课程，所以它是学生与课程之间的联系“学”的属性。</div>
+
+    <div class="fig"><svg viewBox="30 40 750 462" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif" font-size="18" fill="currentColor">
+      <rect x="172" y="225" width="96" height="50" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="220" y="256" text-anchor="middle">教师</text>
+      <rect x="552" y="225" width="96" height="50" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="600" y="256" text-anchor="middle">学生</text>
+      <rect x="352" y="400" width="96" height="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="400" y="431" text-anchor="middle">课程</text>
+      <polygon points="220,319 272,345 220,371 168,345" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="220" y="352" text-anchor="middle">教</text>
+      <polygon points="600,319 652,345 600,371 548,345" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="600" y="352" text-anchor="middle">学</text>
+
+      <line x1="220" y1="225" x2="220" y2="116" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="220" cy="95" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="220" y="101" text-anchor="middle">职称</text>
+      <line x1="185" y1="232" x2="142" y2="174" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="110" cy="155" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="110" y="161" text-anchor="middle">性别</text>
+      <line x1="265" y1="232" x2="300" y2="175" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="330" cy="155" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="330" y="161" text-anchor="middle">职务</text>
+      <line x1="172" y1="250" x2="126" y2="250" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="84" cy="250" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="84" y="256" text-anchor="middle">姓名</text>
+      <line x1="180" y1="268" x2="142" y2="328" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="110" cy="345" rx="46" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="110" y="351" text-anchor="middle">教工号</text>
+
+      <line x1="578" y1="225" x2="572" y2="102" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="570" cy="80" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="570" y="86" text-anchor="middle">姓名</text>
+      <line x1="556" y1="240" x2="518" y2="170" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="484" cy="150" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="484" y="156" text-anchor="middle">学号</text>
+      <line x1="625" y1="225" x2="638" y2="162" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="642" cy="140" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="642" y="146" text-anchor="middle">性别</text>
+      <line x1="642" y1="232" x2="712" y2="128" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="736" cy="110" rx="28" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="736" y="116" text-anchor="middle">系</text>
+      <line x1="648" y1="255" x2="706" y2="212" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="740" cy="200" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="740" y="206" text-anchor="middle">年级</text>
+
+      <line x1="220" y1="275" x2="220" y2="317" stroke="currentColor" stroke-width="1.2"/>
+      <text x="234" y="301" font-size="17">1</text>
+      <line x1="220" y1="373" x2="365" y2="400" stroke="currentColor" stroke-width="1.2"/>
+      <text x="252" y="394" font-size="17">N</text>
+      <line x1="600" y1="275" x2="600" y2="317" stroke="currentColor" stroke-width="1.2"/>
+      <text x="614" y="301" font-size="17">N</text>
+      <line x1="600" y1="373" x2="435" y2="400" stroke="currentColor" stroke-width="1.2"/>
+      <text x="548" y="394" font-size="17">M</text>
+
+      <line x1="652" y1="345" x2="672" y2="345" stroke="currentColor" stroke-width="1.2"/>
+      <ellipse cx="708" cy="345" rx="36" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="708" y="351" text-anchor="middle">成绩</text>
+
+      <line x1="372" y1="446" x2="316" y2="458" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="300" cy="478" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="300" y="484" text-anchor="middle">课程号</text>
+      <line x1="395" y1="446" x2="390" y2="458" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="390" cy="478" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="390" y="484" text-anchor="middle">课名</text>
+      <line x1="420" y1="446" x2="470" y2="458" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="486" cy="478" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="486" y="484" text-anchor="middle">学时</text>
+      <line x1="440" y1="446" x2="550" y2="460" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="576" cy="478" rx="42" ry="21" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <text x="576" y="484" text-anchor="middle">学分</text>
+    </svg></div>
+    <div class="figcap">图 3.2　某校教学管理 ER 图</div>
+  </div>
+  <div class="note">
+    <h3>联系</h3>
+    <p class="pt"><b>是什么</b>数据对象之间相互连接的方式，也叫关系。联系本身可以有属性，这是它跟普通属性最容易混的地方。</p>
+    <p class="pt"><b>一对一</b>一个部门只有一个经理，经理也只在一个部门任职。判断的时候两边各取一个实例，看是不是互相唯一。一对一在实际系统里很少见，多数时候它其实可以合并成一个对象。</p>
+    <p class="pt"><b>一对多</b>一位教师可以教多门课，每门课只由一位教师来教。一端的数量放开了，另一端还锁着，这种联系在两边不对称。判断谁是多端，看哪一边的数量不设上限。</p>
+    <p class="pt"><b>多对多</b>一个学生学多门课，一门课有多个学生学。两端都放开，这种联系在关系数据库里没法用一列外键表示，必须单独建表。</p>
+    <p class="pt"><b>联系的属性</b>成绩既不属于学生也不属于课程，它依赖于某个学生选某门课这一件事，所以只能挂在“学”这条联系上。判断属性归属，看它同时依赖几个对象。属性挂错位置，后面建表时就会多出一张本不该有的表。</p>
+  </div>
+  <div class="blog">
+    <p>学生成绩往哪儿放，是建数据模型时第一个会卡住的地方。挂在学生身上不行，一个学生一学期修好几门课，那些成绩没处摆；挂在课程上也不行，一门课有很多人选，那些分数同样摆不下。真正说得通的位置在“学”这条联系上，它一头连学生一头连课程，一条记录正好对应一个学生对一门课。</p>
+    <p>联系说的是数据对象之间怎么连，连法按两端的数量分，一端锁着一端放开，或者两端都锁着，或者两端都放开。一个部门只有一个经理，经理也只在一个部门任职，这种叫一对一；换成教师和课程，一位教师可以教好几门课，每门课却只由一位教师来教，一端的数量就放开了。</p>
+    <p>学生选课再把另一端也放开，一个学生能学很多门课，一门课也有很多人学，这就是多对多。连法决定了后面建表的方式，一对多可以把一方的编号塞进多方的表里，多对多必须单独建一张表，因为任何一边都放不下对方的多条记录。</p>
+  </div>
+</section>
+
+<section class="row" id="u6">
+  <div class="slide">
+    <div class="tag">3.4.4　实体-联系图的符号</div>
+    <h4>ER 图的三种成分</h4>
+    <p class="lq">通常，使用实体-联系图（entity-relationship diagram）来建立数据模型。可以把实体-联系图简称为 ER 图，相应地可把用 ER 图描绘的数据模型称为 ER 模型。</p>
+    <p>ER 图中包含了实体（即数据对象）、关系和属性 3 种基本成分，通常用矩形框代表实体，用连接相关实体的菱形框表示关系，用椭圆形或圆角矩形表示实体（或关系）的属性，并用直线把实体（或关系）与其属性连接起来。</p>
+    <p>ER 模型可以作为用户与分析员之间有效的交流工具。</p>
+    <div class="fig"><svg viewBox="30 10 440 248" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif" font-size="17" fill="currentColor">
+      <ellipse cx="100" cy="46" rx="52" ry="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="100" y="52" text-anchor="middle">姓名</text>
+      <line x1="100" y1="70" x2="100" y2="116" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="42" y="116" width="116" height="52" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="100" y="148" text-anchor="middle">教师</text>
+      <line x1="158" y1="142" x2="206" y2="142" stroke="currentColor" stroke-width="1.2"/>
+      <polygon points="250,108 296,142 250,176 204,142" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="250" y="148" text-anchor="middle">教</text>
+      <line x1="296" y1="142" x2="344" y2="142" stroke="currentColor" stroke-width="1.2"/>
+      <rect x="344" y="116" width="116" height="52" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="402" y="148" text-anchor="middle">课程</text>
+      <line x1="402" y1="116" x2="402" y2="70" stroke="currentColor" stroke-width="1.2"/>
+      <ellipse cx="402" cy="46" rx="58" ry="24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <text x="402" y="52" text-anchor="middle">课程名</text>
+      <text x="230" y="238" text-anchor="middle" font-size="15">矩形画实体，菱形画关系，椭圆画属性</text>
+    </svg></div>
+  </div>
+  <div class="note">
+    <h3>ER 图</h3>
+    <p class="pt"><b>是什么</b>画数据模型用的图，全称实体-联系图，简称 ER 图，用 ER 图描绘的模型叫 ER 模型。它只画数据，不画处理。</p>
+    <p class="pt"><b>三种成分</b>实体、关系和属性。实体就是数据对象，关系是实体之间的连接，属性挂在实体或者关系上。实体名用名词，关系名用动词，属性名用名词，这几条约定能挡掉大半歧义。</p>
+    <p class="pt"><b>图形约定</b>矩形画实体，菱形画关系，椭圆或圆角矩形画属性，直线把属性和它所属的实体或关系连起来。关系的属性要连在菱形上，连到两边的实体上就说不清它属于谁。</p>
+    <p class="pt"><b>用途</b>用户和分析员之间能对着核对的交流工具。它不表达处理顺序，所以只能回答系统里有什么，回答不了系统先做什么。</p>
+  </div>
+  <div class="blog">
+    <p>把一份几十页的数据字典摊在科室主任面前，他翻了翻就放下了，换成一张画着方框和连线的图，他能指着问这个菱形是什么意思，问完就懂了。ER 图起的就是这个作用，它把数据对象、属性和它们之间的连接画成固定的形状，用户不需要学任何记号就能读。</p>
+    <p>画法很固定，实体用矩形，关系用菱形，属性用椭圆或者圆角矩形，再用直线把实体和它的属性、关系和它的属性接起来。一张教学管理的 ER 图，实体、联系、属性加起来画满一页纸就够，多一样都不必加，缺一样就读不全。</p>
+    <p>正因为读起来没有门槛，它常常被当成用户和分析员之间的底稿。同一份需求，文字版写成长长的一份文档没人读完，ER 图画在一页上，双方能逐条指着问，后面起了争执也有东西可翻。</p>
+  </div>
+</section>
+
+<section class="row" id="u7">
+  <div class="slide">
+    <div class="tag">3.4.3　联系</div>
+    <h4>例 1　某医院病房计算机管理中心</h4>
+    <dl class="kv">
+      <dt>科室</dt><dd>科名、科地址、科电话</dd>
+      <dt>病房</dt><dd>病房号、床位号</dd>
+      <dt>医生</dt><dd>姓名、职称、年龄、工号</dd>
+      <dt>病人</dt><dd>病历号、姓名、性别、诊断</dd>
+    </dl>
+    <p style="margin:10px 0 0">一个科室有多个病房、多个医生；一个病房只能属于一个科室，可以入住多个病人；一个医生只属于一个科室，但可负责多个病人的诊治；一个病人的主管医生只有一个，也只能入住一个病房。</p>
+    <div class="lnote">请完成如下处理：1、设计满足上述要求的 E-R 图。2、将该 E-R 图转换为等价的关系模式。3、用下划线标明每个关系中的主键。</div>
+    <p><b>关系模式结构如下：</b></p>
+    <ul>
+      <li>科室（<u>科名</u>，科地址，科电话）</li>
+      <li>病房（<u>病房号</u>，床位号，科名）</li>
+      <li>医生（<u>工号</u>，姓名，职称，年龄，科名）</li>
+      <li>病人（<u>病历号</u>，姓名，性别，工号，病房号）</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>例 1　病房管理</h3>
+    <p class="pt"><b>四个数据对象</b>科室、病房、医生、病人，各自的属性在左边的清单里已经列全。数据对象找齐的标志是，需求里每一件事都能挂到其中一个上。</p>
+    <p class="pt"><b>四条联系</b>病房对科室、医生对科室、病人对病房、病人对医生，四条都是一对多。判断的关键在一端唯一、另一端复数，比如一个科室有多个病房，反过来就不成立。四条联系全落在一对多上，转换时不用为任何一条单独建表。</p>
+    <p class="pt"><b>转换规则</b>一对多的联系，把“一”那端的主键搬到“多”那端的表里当外键。科室的主键是科名，病房、医生两张表里就都存一个科名。</p>
+    <p class="pt"><b>主键</b>科名、病房号、工号、病历号，各表取那个能唯一指认一行的属性。病人表里同时存工号和病房号，是为了保证一个病人只有一个主管医生、只住一间病房。</p>
+  </div>
+  <div class="blog">
+    <p>病人表里为什么要存病房号，这个问题在实际建表的时候绕不过去。一间住着多人的病房，要是让病房表去记病人，一行就放不下，只能拆成好几行，同一间病房的科名和电话跟着重复好几遍，改一次床号要动同一间病房的每一行。</p>
+    <p>反过来在病人表里放一个病房号，一个病人一行，病房换了就改这一格。规则只有一条，一对多的联系把“一”那端的主键搬到“多”那端当外键，科室和病房是一对多，病房表里放科名，病房和病人是一对多，病人表里放病房号。</p>
+    <p>病人表里因此多了两列外来信息，看起来有点冗余，但它保证了一个病人只对应一个病房、一个主管医生，一次换床改的就是一行。改漏一行，同一个病人就会同时出现在两间病房里，而这种事在病人表里根本发生不了。</p>
+  </div>
+</section>
+
+<section class="row" id="u8">
+  <div class="slide">
+    <div class="tag">3.4.3　联系</div>
+    <h4>例 2　销售部门子系统</h4>
+    <dl class="kv">
+      <dt>职工</dt><dd>职工号、姓名、地址</dd>
+      <dt>部门</dt><dd>部门号、部门名、经理</dd>
+      <dt>产品</dt><dd>产品编号、产品名</dd>
+      <dt>制造商</dt><dd>制造商号、制造商名、地址</dd>
+    </dl>
+    <p style="margin:10px 0 0">一个部门可以有很多职工，一个职工仅在一个部门工作；一个部门可销售多种产品，这些产品也在其它部门销售；制造商生产多种产品，其它制造商也制造这些产品。不同的制造商制造的相同产品，型号和价格可能不同。</p>
+    <div class="lnote">请完成如下处理：1、设计满足上述要求的 E-R 图。2、将该 E-R 图转换为等价的关系模式。3、用下划线标明每个关系中的主键。</div>
+    <p><b>关系模式：</b></p>
+    <ul>
+      <li>职工（<u>职工号</u>，姓名，地址，部门号）</li>
+      <li>部门（<u>部门号</u>，部门名，经理）</li>
+      <li>产品（<u>产品编号</u>，产品名）</li>
+      <li>制造商（<u>制造商号</u>，制造商名，地址）</li>
+      <li>销售（<u>部门号，产品编号</u>）</li>
+      <li>生产（<u>产品编号，制造商号</u>，型号，价格）</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>例 2　销售子系统</h3>
+    <p class="pt"><b>一对多</b>部门对职工，一个部门有很多职工，一个职工只在一个部门。职工表里放部门号，就能查出他属于哪个部门。</p>
+    <p class="pt"><b>多对多</b>部门对产品、制造商对产品，两端都放开。这类联系在关系模型里各自拆出一张表，表里放两边的编号。拆表的时候把联系的属性一并带过去，留在原来的表里就会重复。</p>
+    <p class="pt"><b>联系的属性</b>型号和价格属于“生产”这条联系，因为不同厂家造同一种产品，型号和价格可能不同。挂在产品上会丢掉厂家差异，挂在制造商上会丢掉产品差异。</p>
+    <p class="pt"><b>主键</b>多对多拆出的表拿两个外键合起来当主键，因为这一对组合才唯一确定一行。销售表的主键是部门号加产品编号，生产表是产品编号加制造商号。</p>
+  </div>
+  <div class="blog">
+    <p>同一款打印机，两家厂的报价差着一截，价格到底该记在哪儿，这是销售系统里最容易出错的一处。记在产品表里，一个产品只能有一个价格，两家厂就冲突；记在制造商表里，一家厂造很多产品又摆不下。</p>
+    <p>价格真正依附的是某家厂造某种产品这一件事，所以它得挂在两者之间的那条联系上。这类联系是多对多，多对多的关系在关系数据库里没法直接用一列外键表示，只能单独建一张表，把两边的编号都放进去，再附上属于这条联系的属性。</p>
+    <p>单独建出来的表没有天然的主键，通常拿两个外键合起来当主键，因为它俩的组合才唯一确定一行。销售记录里，部门号加产品编号这一对不会重复出现，拿它当主键，同一部门把同一产品重复登记这种情况也就被挡在了表外。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>3.6　状态转换图</span></h2>
+
+<section class="row" id="u9">
+  <div class="slide">
+    <div class="tag">3.6　状态转换图</div>
+    <h4>状态转换图</h4>
+    <p>状态转换图（简称为状态图）通过描绘系统的状态及引起系统状态转换的事件，来表示系统的行为。此外，状态图还指明了作为特定事件的结果系统将做哪些动作。</p>
+    <p>因此，状态图提供了行为建模机制。</p>
+  </div>
+  <div class="note">
+    <h3>状态转换图</h3>
+    <p class="pt"><b>画什么</b>系统的状态，以及引起状态转换的事件。状态是系统停留的那一段，事件是某一刻发生的事。</p>
+    <p class="pt"><b>表示什么</b>系统的行为，还写明某个事件发生后系统做什么动作。动作可以挂在状态里，也可以挂在转换上，位置不同，执行的时机也不同。</p>
+    <p class="pt"><b>定位</b>行为建模机制，跟数据模型、功能模型各管一面。数据模型回答有什么，功能模型回答做什么，行为模型回答什么时候做。三张图凑齐，一个系统有什么、做什么、什么时候做才算说全。</p>
+    <p class="pt"><b>易错点</b>状态图画的是“处在什么状态时对事件怎么反应”，不画处理内部的计算步骤。把算法流程图塞进来，图上的状态就成了语句，读的人再也看不出系统的行为模式。</p>
+  </div>
+  <div class="blog">
+    <p>用文字描述一个系统的行为，写的人很容易漏，读的人也很难查。比如写“用户按下取款键就出钞”，这句话本身没错，可它没说余额不足的时候怎么办、没说密码连错会怎样，等测试的时候才发现这些情况根本没写。</p>
+    <p>状态图画的是另一套东西，它先把系统可能处在的情况列出来，再把什么事件会让它从这一种跳到那一种标在箭头上。箭头走到哪儿，系统在那种情况下做什么动作也一并写上，读图的人顺着一条箭头就能看出一次完整的响应。</p>
+    <p>一台取款机的状态图，状态数得过来，箭头也不多，比大段文字好查得多，因为漏掉一种情况在图上就是一个没有出路的框，一眼就能看见。它管的是行为这一面，数据模型记录数据长什么样，功能模型描述处理怎么拆，三者各管一段，谁也替不了谁。</p>
+  </div>
+</section>
+
+<section class="row" id="u10">
+  <div class="slide">
+    <div class="tag">3.6.1　状态</div>
+    <h4>状态</h4>
+    <p>状态是任何可以被观察到的系统行为模式，一个状态代表系统的一种行为模式。状态规定了系统对事件的响应方式。</p>
+    <p>在状态图中定义的状态主要有：初态（即初始状态）、终态（即最终状态）和中间状态。在一张状态图中只能有一个初态，而终态则可以有 0 至多个。</p>
+    <p>状态图既可以表示系统循环运行过程，也可以表示系统单程生命期。</p>
+  </div>
+  <div class="note">
+    <h3>状态</h3>
+    <p class="pt"><b>是什么</b>能被观察到的系统行为模式，它规定了系统对事件怎么响应。同一个按键在不同状态下会有不同结果，所以状态换个说法就是“响应方式的集合”。</p>
+    <p class="pt"><b>三种</b>初态、终态、中间状态。初态是系统启动后所处的位置，终态是系统结束的位置，中间状态是运行中停留的那些。</p>
+    <p class="pt"><b>数量</b>一张状态图只能有一个初态，终态可以有零个到多个。终态为零，表示这个系统会一直循环运行，没有真正的结束。</p>
+    <p class="pt"><b>两种用法</b>画循环运行过程，或者画单程生命期。洗衣机从开机到洗完只走一遍，是单程；取款机一天被插很多次卡，是循环。分不清循环和单程，初态和终态就会画错，图上的路径也跟着断。</p>
+  </div>
+  <div class="blog">
+    <p>复印机卡纸的时候，你按任何键它都不复印，只会响，这时候说它处在卡纸状态是准确的，因为它对同一个按键的反应跟平时完全不同。状态描述的就是这么一件事，系统此刻处在哪种行为模式，以及在这种模式下它对某个事件会怎么响应。</p>
+    <p>在状态图上，初态只能有一个，那是系统刚启动、还没接收任何事件的位置；终态可以有零个，也可以有好几个。复印机按下开机键进入闲置，按下关机键才算完，所以它有一个初态一个终态。</p>
+    <p>换成一台一直通着电的取款机，终态一个也没有，图就停在中间状态上，因为它随时准备接下一张卡。画图之前先想清楚要描述的是循环还是单程，洗衣机从按下开机到洗完停机只走一遍，是单程，两种画法在起止符号上不一样。</p>
+  </div>
+</section>
+
+<section class="row" id="u11">
+  <div class="slide">
+    <div class="tag">3.6.2　事件</div>
+    <h4>事件</h4>
+    <p>事件是在某个特定时刻发生的事情，它是对引起系统做动作或（和）从一个状态转换到另一个状态的外界事件的抽象。</p>
+    <p>事件就是引起系统做动作或（和）转换状态的控制信息。</p>
+  </div>
+  <div class="note">
+    <h3>事件</h3>
+    <p class="pt"><b>是什么</b>在某个特定时刻发生的事情，是对引起系统做动作或转换状态的外界事件的抽象。它没有持续时间，发生即完成。</p>
+    <p class="pt"><b>作用</b>让系统做一个动作，或者让它从一个状态转到另一个状态，也可以两件事同时发生。投币既让屏幕亮起，也把机器从待机推到可选购。动作挂在转换上还是状态里，取决于它只执行一次，还是在整个状态期间持续。</p>
+    <p class="pt"><b>本质</b>控制信息，本身不带数据。带上参数的事件才携带数据，参数写在事件名后面的括号里，比如“输入密码”。</p>
+    <p class="pt"><b>与状态的区别</b>事件是某一刻发生的事，状态是这件事发生之后系统停留的那一段。把两者混起来，图上就会出现指向瞬间的箭头，落不到一个状态框上。</p>
+  </div>
+  <div class="blog">
+    <p>投一枚硬币进去，自动售货机从待机跳到可选购，这一下发生得很快，快到没有持续时间，它就是一个事件。事件和状态的区别在时间尺度上，事件是某一刻发生的事，状态是这件事发生之后系统停留的那一段。</p>
+    <p>事件带来的结果分两类，一类是让系统做个动作，比如响一声、吐一张票，另一类是让它换到另一个状态。一次投币既让屏幕亮起请选择，也把机器从待机推到可选购，动作和状态同时变，所以事件可以被看成一股控制信息，它本身不存数据。</p>
+    <p>把事件找全，状态图才有内容可画。漏掉退币这个事件，图上就少一条回到待机的箭头，用户按下退币键，系统在那条路上没有任何反应，而这种漏在图上表现为某个状态只有进没有出。</p>
+  </div>
+</section>
+
+<section class="row" id="u12">
+  <div class="slide">
+    <div class="tag">3.6.3　符号</div>
+    <h4>状态的画法与活动表</h4>
+    <p>在状态图中，初态用实心圆表示，终态用一对同心圆（内圆为实心圆）表示。中间状态用圆角矩形表示，可以用两条水平横线把它分成上、中、下 3 个部分。</p>
+    <p>上面部分为状态的名称，这部分是必须有的；中间部分为状态变量的名字和值，这部分是可选的；下面部分是活动表，这部分也是可选的。</p>
+    <p><b>活动表的语法格式：</b>事件名（参数表）/ 动作表达式</p>
+    <p>其中，“事件名”可以是任何事件的名称。在活动表中经常使用下述 3 种标准事件：entry, exit 和 do。entry 事件指定进入该状态的动作，exit 事件指定退出该状态的动作，而 do 事件则指定在该状态下的动作。需要时可以为事件指定参数表。活动表中的动作表达式描述应做的具体动作。</p>
+  </div>
+  <div class="note">
+    <h3>符号与活动表</h3>
+    <p class="pt"><b>初态终态</b>初态是实心圆，终态是一对同心圆，内圆实心。两个符号都只表示起点和终点，不写名字。</p>
+    <p class="pt"><b>中间状态</b>圆角矩形，两条横线把它分成上中下三格。三格各管一件事，位置不能调换。三格之间的横线不能省，省了就看不出哪一部分是活动表。</p>
+    <p class="pt"><b>三格写什么</b>上格是状态名，必须有；中格是状态变量的名字和值，可选；下格是活动表，也可选。中格空着，说明这个状态没有需要记住的中间结果。</p>
+    <p class="pt"><b>活动表格式</b>事件名（参数表）/ 动作表达式，一行写一条。斜杠前面是触发条件，斜杠后面是真正执行的动作。</p>
+    <p class="pt"><b>三个标准事件</b>entry 在进入该状态时做一次，exit 在退出时做一次，do 在待在这个状态期间一直做。do 动作在状态被中断时会停下来，重新进入时从头再开始。</p>
+  </div>
+  <div class="blog">
+    <p>画一个中间状态的时候，框里到底写什么，初学者常常只写一个名字就交上去了，评审的时候有人指着框问，机器停在这儿的时候到底在干什么，写框的人答不上来。圆角矩形其实被两条横线分成三格，最上面一格写状态名，这一格不能空。</p>
+    <p>中间一格写状态变量和它当前的值，可有可无，最下面一格写活动表，一行一条，格式是事件名加括号里的参数，斜杠后面跟动作表达式。常用的标准事件是 entry、exit 和 do，entry 后面写刚进入这个状态时做一次的动作，exit 写离开时做一次的动作。</p>
+    <p>do 写待在里面一直做着的动作，比如电话的拨号音状态，do 后面跟的就是响起拨号音并开始计时。把这三格填满，一张状态图就不只是名词的堆叠，同一张图只写名字的时候得配大段说明，三格填满以后，读的人当场就能看出系统在每一种状态下忙些什么。</p>
+  </div>
+</section>
+
+<section class="row" id="u13">
+  <div class="slide">
+    <div class="tag">3.6.3　符号</div>
+    <h4>状态转换与事件表达式</h4>
+    <p>状态图中两个状态之间带箭头的连线称为状态转换，箭头指明了转换方向。状态变迁通常是由事件触发的，在这种情况下应在表示状态转换的箭头线上标出触发转换的事件表达式；如果在箭头线上未标明事件，则表示在源状态的内部活动执行完之后自动触发转换。</p>
+    <p>事件表达式的语法如下：事件说明［守卫条件］／动作表达式</p>
+    <p>其中，事件说明的语法为：事件名（参数表）。</p>
+    <div class="fig"><svg viewBox="10 20 700 168" xmlns="http://www.w3.org/2000/svg" font-family="SimSun, Songti SC, serif" font-size="19" fill="currentColor">
+      <defs><marker id="ah3" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 z" fill="currentColor"/></marker></defs>
+      <circle cx="30" cy="100" r="7" fill="currentColor"/>
+      <line x1="37" y1="100" x2="136" y2="100" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah3)"/>
+      <text x="86" y="82" text-anchor="middle">初始事件</text>
+      <rect x="140" y="40" width="160" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="140" y1="80" x2="300" y2="80" stroke="currentColor" stroke-width="1"/>
+      <line x1="140" y1="120" x2="300" y2="120" stroke="currentColor" stroke-width="1"/>
+      <text x="220" y="66" text-anchor="middle">状态 1</text>
+      <text x="220" y="106" text-anchor="middle">状态变量 1</text>
+      <text x="220" y="146" text-anchor="middle">活动表 1</text>
+      <line x1="300" y1="100" x2="406" y2="100" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah3)"/>
+      <text x="353" y="82" text-anchor="middle">事件表达式</text>
+      <rect x="420" y="40" width="160" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <line x1="420" y1="80" x2="580" y2="80" stroke="currentColor" stroke-width="1"/>
+      <line x1="420" y1="120" x2="580" y2="120" stroke="currentColor" stroke-width="1"/>
+      <text x="500" y="66" text-anchor="middle">状态 2</text>
+      <text x="500" y="106" text-anchor="middle">状态变量 2</text>
+      <text x="500" y="146" text-anchor="middle">活动表 2</text>
+      <line x1="580" y1="100" x2="652" y2="100" stroke="currentColor" stroke-width="1.2" marker-end="url(#ah3)"/>
+      <text x="616" y="82" text-anchor="middle">结束事件</text>
+      <circle cx="672" cy="100" r="15" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="672" cy="100" r="8" fill="currentColor"/>
+    </svg></div>
+    <div class="figcap">图 3.3　状态图中使用的主要符号</div>
+  </div>
+  <div class="note">
+    <h3>状态转换</h3>
+    <p class="pt"><b>是什么</b>两个状态之间带箭头的连线，箭头指方向。一条转换只有一个源状态和一个目标状态，不会从一个状态分叉出两条同向的线。</p>
+    <p class="pt"><b>触发</b>一般由事件触发，事件表达式标在箭头上。同一个事件从不同状态出发可以走到不同的目标，这不算矛盾。标事件的时候写事件名，写“按下按钮之后”那种描述，读图的人没法判断触发源。</p>
+    <p class="pt"><b>不标事件</b>表示源状态的内部活动做完之后自动转换。这种转换不需要外界推，靠的是 do 活动结束或者内部条件成立。</p>
+    <p class="pt"><b>表达式</b>事件说明［守卫条件］／动作表达式，后两项可以省略。守卫条件写在方括号里，条件不成立这条箭头就走不通。</p>
+    <p class="pt"><b>守卫条件与事件的区别</b>事件是“发生了什么”，守卫条件是“当时条件满不满足”，两者同时成立才会转换。把条件塞进事件名里，同一个事件会分裂成好几个，图就没法读了。</p>
+  </div>
+  <div class="blog">
+    <p>电梯门正在关，有人伸手挡了一下，门立刻退回打开，这个动作背后除了关门这个事件，还多了一个条件，门中间有东西。门关到底要几秒，这几秒里只要有人经过，条件就成立。</p>
+    <p>状态图上把这类条件写在方括号里，跟在事件名后面，只有条件成立，这条箭头才走得通。状态之间那条带箭头的线叫状态转换，箭头指的方向就是转换的方向，线上最多标三段信息，触发它的事件、方括号里的守卫条件、斜杠后面的动作。</p>
+    <p>如果一条线上什么事件都没标，意思是从前一个状态的内部活动干完之后自己往下走，不需要外界推一把。画的时候容易漏掉的是返回的箭头，门被挡住退回打开之后，还得有一条从打开再走到关门的线，少了这一条，图上的状态就走进去出不来。</p>
+  </div>
+</section>
+
+<section class="row" id="u14">
+  <div class="slide">
+    <div class="tag">3.6.4　例子</div>
+    <h4>例　电话系统的状态图</h4>
+    <p class="lq">为了具体说明怎样用状态图建立系统的行为模型，下面举一个例子。下图是人们非常熟悉的电话系统的状态图。</p>
+    <div class="lnote">没有人打电话时电话处于闲置状态；有人拿起听筒则进入拨号音状态，到达这个状态后，电话的行为是响起拨号音并计时；这时如果拿起听筒的人改变主意不想打了，他把听筒放下（挂断），电话重又回到闲置状态；如果拿起听筒很长时间不拨号（超时），则进入超时状态……</div>
+    <div class="lnote">图 3.4 从闲置出发：拿起听筒进拨号音状态（timer=0，动作是响拨号音并增加 timer）；拨号音状态下超时进超时状态，拨数字进拨号状态；拨号后号码无效进存储的信息状态，号码有效进接通中；接通中遇占线进忙音，接通成功进振铃，受话人回话进通话，受话人挂断进断线；各状态都能经挂断电话回到闲置。</div>
+  </div>
+  <div class="note">
+    <h3>电话系统</h3>
+    <p class="pt"><b>目的</b>演示怎样用状态图建立系统的行为模型，选的是大家都熟悉的电话。读的人不需要额外背景，注意力可以放在画法上。</p>
+    <p class="pt"><b>状态</b>闲置、拨号音、超时，以及后面还没展开的拨号、接通中、忙音、振铃、通话、断线。状态找得全不全，看有没有漏掉某种响应方式不同的情况。状态列全了，箭头才有地方落，漏掉一个状态往往连带漏掉两三条转换。</p>
+    <p class="pt"><b>事件</b>拿起听筒、挂断、超时，以及拨号、受话人回话。事件写在箭头上，同一个事件可以出现在好几条箭头上。</p>
+    <p class="pt"><b>动作</b>到了拨号音状态就响拨号音并计时，timer 随时间长，超时就转走。动作挂在状态里，用 entry 或 do 标明什么时候做。</p>
+  </div>
+  <div class="blog">
+    <p>拿起听筒，耳边马上响起连续的低音，这个声音同时告诉你有信号了、可以开始拨号，系统在这一刻还悄悄开始计时，十几秒不拨号就转进超时状态。电话是大家最熟的系统，用它来讲状态图，读的人不需要额外的背景。</p>
+    <p>没有人打电话的时候电话停在闲置状态，听筒被拿起这个事件把它推到拨号音状态，到了这个状态系统做两件事，响拨号音、开始计时。如果这时人改了主意把听筒放回去，挂断这个事件把它送回闲置状态。</p>
+    <p>如果听筒一直举着不拨号，计时到了就转到超时状态，这条支路很容易被漏掉，因为它在现实里发生得少。这些路画完，一台电话在没人拨号的那段时间里到底怎么反应，就不用再写文字说明了。</p>
+  </div>
+</section>
+
+<section class="row" id="u15">
+  <div class="slide">
+    <div class="tag">3.6.4　例子</div>
+    <h4>例 3　用状态转换图描绘复印机的行为</h4>
+    <p class="lq">复印机工作过程如下：</p>
+    <p>未接到复印命令时处于闲置状态，一旦接到复印命令则进入复印状态，完成一个复印命令规定的工作后又回到闲置状态，等待下一个复印命令。</p>
+    <p>如果执行复印命令时发现没纸，则进入缺纸状态，发出警告，等待装纸，装满纸后进入闲置状态，准备接收复印命令。</p>
+    <p>如果复印时发生卡纸故障，则进入卡纸状态，发出警告，等待维修人员来排除故障，故障排除后回到闲置状态。</p>
+    <p><b>分析步骤：</b></p>
+    <p>1. 分析复印机的需求说明，找出系统中可能出现的状态：闲置状态，复印状态，缺纸状态，卡纸状态。</p>
+  </div>
+  <div class="note">
+    <h3>例 3　第一步找状态</h3>
+    <p class="pt"><b>题目</b>用状态转换图描绘复印机的行为，需求里给了正常工作、缺纸、卡纸三种情形。三种情形对同一个按键的反应不同，这正是状态的来源。</p>
+    <p class="pt"><b>第一步</b>读需求说明，把系统可能出现的状态挑出来。挑的依据是对同一个事件反应不同的那几种情况，各算一个状态。需求里不会写着“状态”两个字，状态得从描述行为的句子里自己提炼。</p>
+    <p class="pt"><b>四个状态</b>闲置、复印、缺纸、卡纸。它们对按键命令的反应各不相同，所以不能合并。</p>
+    <p class="pt"><b>易错点</b>挑完先别急着连线，把名字并排写下来确认互不重叠。如果某个状态对任何事件的反应都和另一个一样，就该合成一个，图上少一个框。</p>
+  </div>
+  <div class="blog">
+    <p>维修师傅到了以后先看面板，灯在闪，纸卡在通道里，把纸抽出来，机器又回到能复印的样子。把这几段经历分开看，机器其实只在少数情况下停留，每种情况下它对同一个按键的反应都不一样，这些情况就是状态。</p>
+    <p>从需求说明里把状态挑出来，是画图的第一步，挑的时候盯着句子里“处于”“进入”这类词，它们后面跟的往往就是状态名。这段需求总共没几句话，挑出来就是闲置、复印、缺纸、卡纸四个状态，多一个也没有。</p>
+    <p>挑完先别急着连线，把名字并排写在纸上，确认它们互不重叠。假设还有个预热状态，它对任何事件的反应都和闲置一样，那就该合成一个，图上少一个框，箭头也跟着少，否则读图的人会以为这两处有什么区别。</p>
+  </div>
+</section>
+
+<section class="row" id="u16">
+  <div class="slide">
+    <div class="tag">3.6.4　例子</div>
+    <h4>第二步与第三步</h4>
+    <p><b>2. 找出每个状态下的动作</b></p>
+    <dl class="kv">
+      <dt>闲置状态</dt><dd>do/ 等待</dd>
+      <dt>缺纸状态</dt><dd>do/ 警报</dd>
+      <dt>卡纸状态</dt><dd>do/ 警报</dd>
+      <dt>复印状态</dt><dd>do/ 复印</dd>
+    </dl>
+    <p style="margin:10px 0 0"><b>3. 在状态之间画事件：</b></p>
+    <p>① 未接到复印命令时处于闲置状态，一旦接到复印命令则进入复印状态，完成一个复印命令规定的工作后又回到闲置状态，等待下一个复印命令。</p>
+    <p class="lq" style="margin-top:8px">复印命令：闲置状态 → 复印状态；完成：复印状态 → 闲置状态。</p>
+  </div>
+  <div class="note">
+    <h3>第二步与第三步</h3>
+    <p class="pt"><b>第二步</b>给每个状态配一个 do 动作，写它停在这里时在做什么。动作要写成动词，等待、复印、警报都属于这一类。动作配不出来，通常说明这个状态本身还没想清楚。</p>
+    <p class="pt"><b>四个动作</b>等待、复印、警报、警报，缺纸和卡纸写的都是警报。动作相同不代表状态相同，判断两个状态该不该合并，看的是对事件的反应。</p>
+    <p class="pt"><b>第三步</b>在状态之间画事件，箭头标上触发它的事件名。先画最平常的那条路，剩下的支路从这个骨架上长出来。</p>
+    <p class="pt"><b>①这条</b>接到复印命令就从闲置进入复印，一份印完再回到闲置。这是主干，另外两条支路都从复印状态分出去。</p>
+  </div>
+  <div class="blog">
+    <p>缺纸和卡纸的起因不同，可机器在这两种情况下的反应一样，都是响警报等人来处理，活动表里写的都是同一个 do 警报。状态不同、动作相同，这在状态图上很常见。</p>
+    <p>判断两个状态该不该合并，依据是它们对事件的反应是否一致，跟当前在做什么动作无关。给每个状态配动作的时候，问一句它停在这里的时候在忙什么，闲置状态忙着等待，复印状态忙着复印，答案通常就是一个动词。</p>
+    <p>配完动作再画事件，先画最平常的一条路，接到复印命令就从闲置进入复印，一份印完再回到闲置。主干上只有起止两端，剩下的支路都从这个骨架上长出来，先画主干的好处是骨架对不对一眼就能看出来。</p>
+  </div>
+</section>
+
+<section class="row" id="u17">
+  <div class="slide">
+    <div class="tag">3.6.4　例子</div>
+    <h4>第三步续与第四步</h4>
+    <p>② 如果执行复印命令时发现没纸，则进入缺纸状态，发出警告，等待装纸，装满纸后进入闲置状态，准备接收复印命令。</p>
+    <p class="lq" style="margin-top:6px">没纸：复印状态 → 缺纸状态；装纸：缺纸状态 → 闲置状态。</p>
+    <p>③ 如果复印时发生卡纸故障，则进入卡纸状态，发出警告，等待维修人员来排除故障，故障排除后回到闲置状态。</p>
+    <p class="lq" style="margin-top:6px">卡纸：复印状态 → 卡纸状态；排除故障：卡纸状态 → 闲置状态。</p>
+    <p><b>4. 分析系统标注开始与终止状态</b></p>
+    <p class="lq" style="margin-top:6px">Turn on：进入闲置状态；Turn off：从闲置状态离开。</p>
+  </div>
+  <div class="note">
+    <h3>补完支路与端点</h3>
+    <p class="pt"><b>②没纸</b>复印时发现没纸就进缺纸状态，发出警告等人装纸，装满纸后回闲置。支路的起点是复印，终点是闲置。</p>
+    <p class="pt"><b>③卡纸</b>复印时卡纸就进卡纸状态，发出警告等维修，故障排除后回闲置。两条支路都不回到复印，因为复印任务已经中断了。</p>
+    <p class="pt"><b>第四步</b>标出开始和终止，加上开机与关机两个端点。初态连到闲置，终态从闲置连出去。端点用两个专门的符号，不写成普通状态，否则读图的人会以为它也能停留。</p>
+    <p class="pt"><b>为什么加</b>补上端点，图描述的才是从开机到关机的整个生命期。不加端点，读图的人不知道机器有没有“结束”这回事，也就分不清循环和单程。</p>
+  </div>
+  <div class="blog">
+    <p>几条支路都画完，图上会有好几个箭头同时指向闲置状态，从复印回来、从缺纸回来、从卡纸回来。这不算乱，反而说明机器无论出什么岔子，处理完都能回到同一个起点重新开始。</p>
+    <p>最后一步是给图补上出入口，机器总得先开机才能用，关机之后也就不再响应任何命令。所以最前面加一个初态，用 Turn on 连到闲置，最后面加一个终态，从闲置用 Turn off 连出去。</p>
+    <p>加上这两个端点，图描述的才是复印机从开机到关机的一整个生命期。复印机每天要开关，端点都得画；换成取款机那种一直通着电、可以反复插卡取卡的系统，终态就不该有，图会停在中间状态上，让人一看就知道它还能继续转。</p>
+  </div>
+</section>
+
+<h2 class="sec"><span>3.8　验证软件需求</span></h2>
+
+<section class="row" id="u18">
+  <div class="slide">
+    <div class="tag">3.8.1　从哪些方面验证软件需求的正确性</div>
+    <h4>验证软件需求</h4>
+    <p>需求分析阶段的工作结果是开发软件系统的重要基础，大量统计数字表明，软件系统中 15% 的错误起源于错误的需求。为了提高软件质量，确保软件开发成功，降低软件开发成本，一旦对目标系统提出一组要求之后，必须严格验证这些需求的正确性。一般说来，应该从下述 4 个方面进行验证。</p>
+    <ol>
+      <li><b>一致性</b>：所有需求必须是一致的，任何一条需求不能和其他需求互相矛盾。</li>
+      <li><b>完整性</b>：需求必须是完整的，规格说明书应该包括用户需要的每一个功能或性能。</li>
+      <li><b>现实性</b>：指定的需求应该是用现有的硬件技术和软件技术基本上可以实现的。</li>
+      <li><b>有效性</b>：必须证明需求是正确有效的，确实能解决用户面对的问题。</li>
+    </ol>
+  </div>
+  <div class="note">
+    <h3>四个方面</h3>
+    <p class="pt"><b>为什么要验</b>大量统计表明，软件系统里相当一部分错误起源于错误的需求，而改一句需求比改一个模块便宜得多。验的对象是需求文档本身，这个时候代码还没开始写。</p>
+    <p class="pt"><b>一致性</b>所有需求必须一致，任何一条不能和其他需求互相矛盾。查的时候要把相关的几条摆在一起看，单看每条都合理，合起来才出问题。矛盾的来源常常是两份需求分别由两个人写，谁也没看过对方那一份。</p>
+    <p class="pt"><b>完整性</b>规格说明书要包括用户需要的每一个功能和每一项性能。性能要求漏了和功能漏了一样致命，因为没写下来就等于没要求。完整不等于把所有想得到的功能都写进去，写进去的必须是用户真要的。</p>
+    <p class="pt"><b>现实性</b>指定的需求用现有的硬件技术和软件技术基本上可以实现的。要求毫秒级响应跨省查询这类话，多半是实现不了的愿望。</p>
+    <p class="pt"><b>有效性</b>必须证明需求确实能解决用户面对的问题。一个没人会用的功能实现得再准，也换不来任何收益。</p>
+  </div>
+  <div class="blog">
+    <p>需求写完不检查，问题会一直躺到验收那天。规格说明里写着报表当天生成，另一处又写着统计口径以上月最后一天为准，两条单看都合理，放在一起就做不出来，因为当天生成要求数据实时，而上月口径要求等结账。</p>
+    <p>这种矛盾只有把整份文档摊开对着看才发现，检查通常从几个方向过一遍。一致性和完整性是一组，前者看需求之间有没有打架，后者看用户要的每一样东西有没有写进去，性能也算一样，比如多少人同时查这种话不落纸，做出来就会被当成没做。</p>
+    <p>现实性和有效性是另一组，前者问现有技术能不能做到，说要毫秒级响应跨省查询，多半是空话。后者问做出来到底解不解决用户的问题，一个没人会用的功能，实现得再准也换不来任何收益。</p>
+    <p>统计上说，软件系统里相当一部分错误的源头在需求，而在需求阶段改一句话，比在代码里改一个模块便宜得多。这条理由也是验证要趁早的原因，越往后拖，同样的错误要牵动的文档和代码就越多。</p>
+  </div>
+</section>
+<nav class="chnav"><b>其他章节</b><a href="/qut/se/ch01.html">第 1 章 软件工程学概述</a><a href="/qut/se/ch02.html">第 2 章 可行性研究</a><a class="cur" href="/qut/se/ch03.html">第 3 章 需求分析</a><a href="/qut/se/ch05.html">第 5 章 总体设计</a><a href="/qut/se/ch06.html">第 6 章 详细设计</a><a href="/qut/se/ch07.html">第 7 章 实现</a><a href="/qut/se/ch08.html">第 8 章 维护</a><a href="/qut/se/ch09.html">第 9 章 面向对象方法学引论</a><a href="/qut/se/ch10.html">第 10 章 面向对象分析</a><a href="/qut/se/ch11.html">第 11 章 面向对象设计</a><a href="/qut/se/ch12.html">第 12 章 面向对象实现</a></nav>
+<footer>
+  左栏文字取自课件原片，图形按原图重画；右栏是解释，措辞与课件原文不同。
+</footer>
+<script>
+(function(){
+  var p = document.getElementById('prog');
+  function upd(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    p.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
+</body>
+</html>

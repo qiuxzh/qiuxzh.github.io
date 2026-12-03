@@ -16,6 +16,24 @@ script.
   setTimeout(function(){preloader.endLoading();},10000)
 
   if (!{theme.pjax && theme.pjax.enable}) {
-    document.addEventListener('pjax:send', () => { preloader.initLoading() })
-    document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+    let loadingTimer = null
+    const clearLoadingTimer = () => {
+      loadingTimer && clearTimeout(loadingTimer)
+      loadingTimer = null
+    }
+
+    document.addEventListener('pjax:send', () => {
+      preloader.initLoading()
+      clearLoadingTimer()
+      // 兜底计时器：请求悬住或被中断时也能收起加载动画
+      loadingTimer = setTimeout(() => preloader.endLoading(), 12000)
+    })
+    document.addEventListener('pjax:complete', () => {
+      clearLoadingTimer()
+      preloader.endLoading()
+    })
+    document.addEventListener('pjax:error', () => {
+      clearLoadingTimer()
+      preloader.endLoading()
+    })
   }

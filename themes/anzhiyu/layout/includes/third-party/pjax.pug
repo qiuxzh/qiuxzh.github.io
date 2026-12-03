@@ -18,7 +18,9 @@ script.
     selectors: pjaxSelectors,
     cacheBust: false,
     analytics: !{theme.google_analytics ? true : false},
-    scrollRestoration: false
+    scrollRestoration: false,
+    // 请求超时兜底：避免 XHR 悬住时 pjax:complete/error 都不触发，加载动画卡死
+    timeout: 10000
   })
 
   document.addEventListener('pjax:send', function () {

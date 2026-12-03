@@ -60,7 +60,7 @@
   isHome: true,
   isHighlightShrink: false,
   isToc: false,
-  postUpdate: '2026-12-03 04:26:49',
+  postUpdate: '2026-12-03 08:40:57',
   postMainColor: '',
 }</script><noscript><style type="text/css">
   #nav {
@@ -201,19 +201,31 @@ window.addEventListener('load',()=> { preloader.endLoading() })
 setTimeout(function(){preloader.endLoading();},10000)
 
 if (true) {
-  document.addEventListener('pjax:send', () => { preloader.initLoading() })
-  document.addEventListener('pjax:complete', () => { preloader.endLoading() })
+  let loadingTimer = null
+  const clearLoadingTimer = () => {
+    loadingTimer && clearTimeout(loadingTimer)
+    loadingTimer = null
+  }
+
+  document.addEventListener('pjax:send', () => {
+    preloader.initLoading()
+    clearLoadingTimer()
+    // 兜底计时器：请求悬住或被中断时也能收起加载动画
+    loadingTimer = setTimeout(() => preloader.endLoading(), 12000)
+  })
+  document.addEventListener('pjax:complete', () => {
+    clearLoadingTimer()
+    preloader.endLoading()
+  })
+  document.addEventListener('pjax:error', () => {
+    clearLoadingTimer()
+    preloader.endLoading()
+  })
 }</script><link rel="stylesheet" href="https://cdn.cbd.int/anzhiyu-theme-static@1.1.10/progress_bar/progress_bar.css"/><script async="async" src="https://cdn.cbd.int/pace-js@1.2.4/pace.min.js" data-pace-options="{ &quot;restartOnRequestAfter&quot;:false,&quot;eventLag&quot;:false}"></script><div class="page" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><div id="nav-group"><span id="blog_name"><a id="site-name" href="/" accesskey="h"><div class="title">qiuxz's Blog</div><i class="anzhiyufont anzhiyu-icon-house-chimney"></i></a></span><div class="mask-name-container"><div id="name-container"><a id="page-name" href="javascript:anzhiyu.scrollToDest(0, 500)">PAGE_NAME</a></div></div><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 文章</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/archives/"><i class="anzhiyufont anzhiyu-icon-box-archive faa-tada" style="font-size: 0.9em;"></i><span> 隧道</span></a></li></ul></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><span> 关于</span></a><ul class="menus_item_child"><li><a class="site-page child faa-parent animated-hover" href="/other/about/"><i class="anzhiyufont anzhiyu-icon-paper-plane faa-tada" style="font-size: 0.9em;"></i><span> 关于本人</span></a></li><li><a class="site-page child faa-parent animated-hover" href="javascript:toRandomPost()"><i class="anzhiyufont anzhiyu-icon-shoe-prints1 faa-tada" style="font-size: 0.9em;"></i><span> 随便逛逛</span></a></li></ul></div></div></div><div id="nav-right"><div class="nav-button" id="randomPost_button"><a class="site-page" onclick="toRandomPost()" title="随机前往一个文章" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-dice"></i></a></div><input id="center-console" type="checkbox"/><label class="widget" for="center-console" title="中控台" onclick="anzhiyu.switchConsole();"><i class="left"></i><i class="widget center"></i><i class="widget right"></i></label><div id="console"><div class="console-card-group-reward"><ul class="reward-all console-card"><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png" target="_blank"><img class="post-qr-code-img" alt="微信" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-weichat.png"/></a><div class="post-qr-code-desc">微信</div></li><li class="reward-item"><a href="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png" target="_blank"><img class="post-qr-code-img" alt="支付宝" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" onerror="this.onerror=null,this.src=&quot;/img/404.jpg&quot;" data-lazy-src="https://npm.elemecdn.com/anzhiyu-blog@1.1.6/img/post/common/qrcode-alipay.png"/></a><div class="post-qr-code-desc">支付宝</div></li></ul></div><div class="console-card-group"><div class="console-card-group-left"><div class="console-card" id="card-newest-comments"><div class="card-content"><div class="author-content-item-tips">互动</div><span class="author-content-item-title"> 最新评论</span></div><div class="aside-list"><span>正在加载中...</span></div></div></div><div class="console-card-group-right"><div class="console-card tags"><div class="card-content"><div class="author-content-item-tips">兴趣点</div><span class="author-content-item-title">寻找你感兴趣的领域</span><div class="card-tags"><div class="item-headline"></div><div class="card-tag-cloud"><a href="/tags/AI/" style="font-size: 1.05rem;">AI <sup>2</sup></a><a href="/tags/YJango%E8%A7%86%E9%A2%91%E6%95%B4%E7%90%86/" style="font-size: 1.05rem;">YJango视频整理<sup>11</sup></a><a href="/tags/%E4%B8%AA%E4%BA%BA%E6%88%90%E9%95%BF/" style="font-size: 1.05rem;">个人成长<sup>3</sup></a><a href="/tags/%E5%AD%A6%E4%B9%A0/" style="font-size: 1.05rem;">学习<sup>13</sup></a><a href="/tags/%E6%84%9F%E6%82%9F/" style="font-size: 1.05rem;">感悟<sup>1</sup></a><a href="/tags/%E6%95%99%E7%A8%8B/" style="font-size: 1.05rem;">教程<sup>8</sup></a><a href="/tags/%E6%9C%AA%E5%88%86%E7%B1%BB/" style="font-size: 1.05rem;">未分类<sup>6</sup></a><a href="/tags/%E6%9E%B6%E6%9E%84/" style="font-size: 1.05rem;">架构<sup>1</sup></a><a href="/tags/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1/" style="font-size: 1.05rem;">知识图谱<sup>10</sup></a><a href="/tags/%E8%80%83%E8%AF%95/" style="font-size: 1.05rem;">考试<sup>8</sup></a></div></div><hr/></div></div><div class="console-card history"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-box-archiv"></i><span>文章</span></div><div class="card-archives"><div class="item-headline"><i class="anzhiyufont anzhiyu-icon-archive"></i><span>归档</span><a class="card-more-btn" href="/archives/" title="查看更多">
     <i class="anzhiyufont anzhiyu-icon-angle-right"></i></a></div><ul class="card-archive-list"><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/12/"><span class="card-archive-list-date">十二月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/11/"><span class="card-archive-list-date">十一月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">21</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/10/"><span class="card-archive-list-date">十月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">3</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/09/"><span class="card-archive-list-date">九月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">16</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/08/"><span class="card-archive-list-date">八月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/06/"><span class="card-archive-list-date">六月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">4</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/05/"><span class="card-archive-list-date">五月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li><li class="card-archive-list-item"><a class="card-archive-list-link" href="/archives/2026/03/"><span class="card-archive-list-date">三月 2026</span><div class="card-archive-list-count-group"><span class="card-archive-list-count">1</span><span>篇</span></div></a></li></ul></div><hr/></div></div></div><div class="button-group"><div class="console-btn-item"><a class="darkmode_switchbutton" title="显示模式切换" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-moon"></i></a></div><div class="console-btn-item" id="consoleHideAside" onclick="anzhiyu.hideAsideBtn()" title="边栏显示控制"><a class="asideSwitch"><i class="anzhiyufont anzhiyu-icon-arrows-left-right"></i></a></div></div><div class="console-mask" onclick="anzhiyu.hideConsole()" href="javascript:void(0);"></div></div><div class="nav-button" id="nav-totop"><a class="totopbtn" href="javascript:void(0);"><i class="anzhiyufont anzhiyu-icon-arrow-up"></i><span id="percent" onclick="anzhiyu.scrollToDest(0,500)">0</span></a></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);" title="切换"><i class="anzhiyufont anzhiyu-icon-bars"></i></a></div></div></div></nav></header><main id="blog-container"><div class="layout" id="content-inner"><div class="recent-posts" id="recent-posts"><div id="categoryBar"><div class="category-bar" id="category-bar"><div id="catalog-bar"><div id="catalog-list"><div class="catalog-list-item" id="首页"><a href="/">首页</a></div>
     <div class="catalog-list-item" id="/categories/开发/">
       <a href="/categories/开发/">
         开发
-      </a>
-    </div>
-    
-    <div class="catalog-list-item" id="/categories/agent开发/">
-      <a href="/categories/agent开发/">
-        agent开发
       </a>
     </div>
     
@@ -226,6 +238,12 @@ if (true) {
     <div class="catalog-list-item" id="/categories/随笔/">
       <a href="/categories/随笔/">
         随笔
+      </a>
+    </div>
+    
+    <div class="catalog-list-item" id="/categories/agent开发/">
+      <a href="/categories/agent开发/">
+        agent开发
       </a>
     </div>
     
@@ -270,22 +288,18 @@ if (true) {
         个人成长
       </a>
     </div>
-    </div><div class="category-bar-next" id="category-bar-next" onclick="anzhiyu.scrollCategoryBarToRight()"><i class="anzhiyufont anzhiyu-icon-angle-double-right"></i></div><a class="catalog-more" href="/categories/">更多</a></div></div></div><div class="recent-post-item lastestpost-item" onclick="pjax.loadUrl('/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/')"><div class="recent-post-info no-cover"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">QUT</div><span class="newPost">最新</span><a class="unvisited-post" href="/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/" title="软件工程 课件对照复习">未读</a></div><a class="article-title" href="/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/" title="软件工程 课件对照复习">软件工程 课件对照复习</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-03T00:00:00.000Z" title="发表于 2026-12-03 00:00:00" time="2026-12-03 00:00:00">2026-12-03</time><time class="time_hidden" datetime="2026-12-03T00:00:00.000Z" title="更新于 2026-12-03 00:00:00" time="2026-12-03 00:00:00">2026-12-03</time></span></div><div class="content">课件按章整理成三栏：左边是原文，中间逐条解释，右边是讲解，图形按原图重画。每章一个独立页面。
-建议在电脑上打开。 三栏在手机上会堆成一列，读起来很挤。
+    </div><div class="category-bar-next" id="category-bar-next" onclick="anzhiyu.scrollCategoryBarToRight()"><i class="anzhiyufont anzhiyu-icon-angle-double-right"></i></div><a class="catalog-more" href="/categories/">更多</a></div></div></div><div class="recent-post-item lastestpost-item" onclick="pjax.loadUrl('/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/')"><div class="recent-post-info no-cover"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">QUT</div><span class="newPost">最新</span><a class="unvisited-post" href="/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/" title="软件工程 课件对照复习">未读</a></div><a class="article-title" href="/other/QUT/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%B5%84%E6%96%99/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%20%E8%AF%BE%E4%BB%B6%E5%AF%B9%E7%85%A7%E5%A4%8D%E4%B9%A0/" title="软件工程 课件对照复习">软件工程 课件对照复习</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">发表于</span><time datetime="2026-12-03T00:00:00.000Z" title="发表于 2026-12-03 00:00:00" time="2026-12-03 00:00:00">2026-12-03</time><time class="time_hidden" datetime="2026-12-03T00:00:00.000Z" title="更新于 2026-12-03 00:00:00" time="2026-12-03 00:00:00">2026-12-03</time></span></div><div class="content">11 章课件整理成一页：左边是课件原文，原文下面是逐条解释，右边是讲解，图形按原图重画。
+建议在电脑上打开。 两栏在手机上会堆成一列，读起来很挤。
+打开整册 →
 
-第 1 章 软件工程学概述 — 从软件危机讲到生命周期与过程模型，全书的框架
-第 2 章 可行性研究 — 值不值得做，系统流程图怎么画
-第 3 章 需求分析 — 需求获取、结构化分析、数据流图与数据字典
-第 5 章 总体设计 — 模块化、耦合与内聚、启发规则
-第 6 章 详细设计 — 结构化程序设计、过程设计工具、人机界面
-第 7 章 实现 — 编码风格、软件测试的层次与方法
-第 8 章 维护 — 四类维护、可维护性、软件再工程
-第 9 章 面向对象方法学引论 — 对象、类、继承、多态与面向对象建模
-第 10 章 面向对象分析 — 用例建模、对象模型、动态模型、功能模型
-第 11 章 面向对象设计 — 设计准则、启发规则、子系统划分
-第 12 章 面向对象实现 — 面向对象语言、测试与调试
-
-</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/')"><div class="recent-post-info no-cover"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">QUT</div><a class="unvisited-post" href="/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/" title="Java Web 期末考试题型与复习重点">未读</a></div><a class="article-title" href="/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/" title="Java Web 期末考试题型与复习重点">Java Web 期末考试题型与复习重点</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">发表于</span><time datetime="2026-11-26T00:00:00.000Z" title="发表于 2026-11-26 00:00:00" time="2026-11-26 00:00:00">2026-11-26</time><time class="time_hidden" datetime="2026-11-26T00:00:00.000Z" title="更新于 2026-11-26 00:00:00" time="2026-11-26 00:00:00">2026-11-26</time></span></div><div class="content">注:本篇资料由AI整理
+第 1 章 第 1 章　软件工程学概述 — 1.2 软件工程、1.3 软件生命周期、1.4 软件过程、两张对照表
+第 2 章 第 2 章　可行性研究 — 2.1 可行性研究的任务、2.2 可行性研究过程、2.4 数据流图、一张对照表
+第 3 章 第 3 章　需求分析 — 引言　结构化分析方法的准则、3.2　与用户沟通获取需求的方法、3.4　实体联系图、3.6　状态转换图 等
+第 5 章 第 5 章　总体设计 — 5.1 设计过程、5.2 设计原理、5.3 启发规则、本章小结
+第 6 章 第 6 章　详细设计 — 6.3 过程设计的工具、6.3.1 程序流程图、6.3.2 盒图、6.3.3 PAD 图 等
+第 7 章 第 7 章　实现 — 7.2 软件测试基础、7.6 白盒测试技术、7.6.1 逻辑覆盖、本章小结
+第 8 章 第 8 章　维护 — 8.1 软件维护的定义、本章小结
+第 9 章 第 9 章　面向对象方法学引论 — ...</div></div></div><div class="recent-post-item" onclick="pjax.loadUrl('/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/')"><div class="recent-post-info no-cover"><div class="recent-post-info-top"><div class="recent-post-info-top-tips"><div class="article-categories-original">QUT</div><a class="unvisited-post" href="/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/" title="Java Web 期末考试题型与复习重点">未读</a></div><a class="article-title" href="/other/QUT/web%E6%9C%9F%E6%9C%AB%E8%B5%84%E6%96%99/Java%20Web%20%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E5%9E%8B%E4%B8%8E%E5%A4%8D%E4%B9%A0%E9%87%8D%E7%82%B9/" title="Java Web 期末考试题型与复习重点">Java Web 期末考试题型与复习重点</a></div><div class="article-meta-wrap"><span class="post-meta-date"><i class="anzhiyufont anzhiyu-icon-calendar-days" style="font-size: 15px; display:none"></i><span class="article-meta-label">发表于</span><time datetime="2026-11-26T00:00:00.000Z" title="发表于 2026-11-26 00:00:00" time="2026-11-26 00:00:00">2026-11-26</time><time class="time_hidden" datetime="2026-11-26T00:00:00.000Z" title="更新于 2026-11-26 00:00:00" time="2026-11-26 00:00:00">2026-11-26</time></span></div><div class="content">注:本篇资料由AI整理
 Java Web 期末考试题型与复习重点一、考试题型（总分 100 分）
 
 
@@ -843,7 +857,9 @@ var pjax = new Pjax({
   selectors: pjaxSelectors,
   cacheBust: false,
   analytics: false,
-  scrollRestoration: false
+  scrollRestoration: false,
+  // 请求超时兜底：避免 XHR 悬住时 pjax:complete/error 都不触发，加载动画卡死
+  timeout: 10000
 })
 
 document.addEventListener('pjax:send', function () {
